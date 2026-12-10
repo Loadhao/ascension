@@ -1,0 +1,37 @@
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_bc6cc286a71300 2253
+src/content/docs/guide/interview-cheatsheet.md
+  s_8b4a2a9f7f4e67::t_c7244076f77772 494
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_99bb1d9ba32e58 953-972
+  s_8b4a2a9f7f4e67::t_011b34e6d34d70 397-402
+src/content/docs/ai/advanced/agent/index.mdx
+  s_8b4a2a9f7f4e67::t_63528669dad7e6 21-23
+  s_8b4a2a9f7f4e67::t_02d4f86d0820b0 17-18
+src/content/docs/ai/advanced/agent/17-voice-agent-runtime.md
+  s_8b4a2a9f7f4e67::t_cb5757aefb97fc 1-221
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_94b69075fe6943 226-227
+  s_8b4a2a9f7f4e67::t_61c1f0e1f2cba1 270-283
+  s_8b4a2a9f7f4e67::t_af86d1795204db 239
+  s_8b4a2a9f7f4e67::t_e82847eccc4efc 256-257
+  s_8b4a2a9f7f4e67::t_d024a97270f529 259
+src/data/quiz/ai.json
+  s_8b4a2a9f7f4e67::t_19a8e4e589073e 1159-1175
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "dc2c30702dc8fa286ca02019943c9176b77e1173",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
