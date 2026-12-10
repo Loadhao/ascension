@@ -132,6 +132,748 @@
           "neighborTitle": "Token 计费与上下文成本优化"
         }
       ]
+    },
+    {
+      "noteId": "ai/basic/agent/00-when-not-to-agent",
+      "title": "该不该做成 Agent · 本篇测一下",
+      "questions": [
+        {
+          "id": "notagent-p01",
+          "kind": "recall",
+          "type": "single",
+          "section": "先把定义钉住：差别在控制流归谁",
+          "q": "Anthropic 那条定义把 workflow 与 agent 的分界线画在哪儿？",
+          "options": [
+            "分在有没有把大模型放进调用链里",
+            "分在控制流是预定义代码路径，还是模型动态指挥自己的过程",
+            "分在能不能同时调用多个工具",
+            "分在是否需要人工确认每一步"
+          ],
+          "answer": [
+            1
+          ],
+          "quote": "区别只在「下一步做什么」是代码写死的还是模型当场决定的",
+          "why": "两家原文都把成分定为「模型 + 工具」，唯一的差别是控制流归属，所以「用了大模型」既不能证明是 Agent，也不能否定它是固定流程。"
+        },
+        {
+          "id": "notagent-p02",
+          "kind": "recall",
+          "type": "judge",
+          "section": "三档形态，按「步骤能不能预见」分",
+          "q": "固定 workflow 的失效方式是「遇到计划外的线索只能失败」，这正好说明它的适用前提是步骤可枚举、分支可穷举——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "固定 workflow | 代码 | 步骤可枚举、分支可穷举 | 遇到计划外的线索只能失败",
+          "why": "表里那一行把「谁决定下一步」与「适合什么」绑在一起：代码能穷举分支才谈得上固定流程，穷举不了就是自主 Agent 的适用面。"
+        },
+        {
+          "id": "notagent-p03",
+          "kind": "recall",
+          "type": "single",
+          "section": "五个现成的 workflow 模式",
+          "q": "orchestrator-workers 这一档，本篇把它归在哪儿、理由是什么？",
+          "options": [
+            "归 workflow：子任务虽由模型现场定，但整体只有一轮分解与一次汇总，没有开放循环",
+            "归 Agent：因为任务分解这一步已经交给模型了",
+            "归 Agent：因为它必须并行调用多个 worker",
+            "两种都不算，它是子代理那一篇的主题"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "子任务由模型定，但整体只有一轮分解与一次汇总",
+          "why": "Anthropic 把它列在 workflow 一侧的五个模式里；判据不是「模型有没有参与决策」，而是步数有没有上界——这一档有上界，所以是 Agent 前的最后一档。"
+        },
+        {
+          "id": "notagent-p04",
+          "kind": "recall",
+          "type": "single",
+          "section": "三条判据：什么时候确实该上 Agent",
+          "q": "OpenAI 那三条判据（复杂决策 / 规则难维护 / 依赖非结构化数据）的正确用法是什么？",
+          "options": [
+            "逐条验证都能清楚满足才动手，否则退回确定性方案",
+            "满足任意一条就足以立项上 Agent",
+            "只在需要多模态输入时才拿来做判断",
+            "它评的是模型能力档位，与要不要上 Agent 无关"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "validate that your use case can meet these criteria clearly. Otherwise, a deterministic solution may suffice",
+          "why": "原句是「先验证、否则确定性方案就够了」，是合取式的门槛而非或关系；把其中一条当充分条件，正是这篇要拦住的常见误用。"
+        },
+        {
+          "id": "notagent-p05",
+          "kind": "recall",
+          "type": "judge",
+          "section": "代价怎么说才不越界",
+          "q": "两家官方材料都只给了定性的代价说法，没有「Agent 比 workflow 贵几倍、慢几倍」这类数字——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "这两份官方材料里没有任何「Agent 比 workflow 贵多少 / 慢多少」的量化结论",
+          "why": "可引的原句只有 trade latency and cost 与 higher costs、compounding errors 这类倾向性表述；幅度只能同批任务各跑若干次，自己量成功率、延迟分位与单任务成本。"
+        },
+        {
+          "id": "notagent-p06",
+          "kind": "diverge",
+          "type": "single",
+          "section": "决策顺序",
+          "q": "决策图里「错误复利兜不住」这一支，本篇给的处置不是再加自主性，那具体退到哪儿？",
+          "options": [
+            "退回 workflow，把不可预见的部分交给人",
+            "换成更强的模型，让自主性覆盖这一段",
+            "整条链路改回单次调用，放弃这一步",
+            "给 Agent 再加工具与子代理补齐能力"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "兜不住复利错误时，退回固定流程并把开放性交给人",
+          "why": "这条边是全篇的重点：开放性交给「人」而不是交给「更多模型自主权」，因为人在环的裁决成本远低于错误在循环里复利放大后的收拾成本。"
+        },
+        {
+          "id": "notagent-p07",
+          "kind": "interview",
+          "type": "single",
+          "section": "高频追问速答",
+          "q": "会上争「我们这算 Agent 还是工作流」，按本篇该用哪句话把争论收敛？",
+          "options": [
+            "问下一步由代码决定还是由模型决定，别看调了几次模型",
+            "数一下用了几个模型，两个以上就算 Agent",
+            "看有没有对话界面，能连续聊就算 Agent",
+            "看有没有用向量检索，用了就算工作流"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "用那句可操作判据：下一步由代码决定还是由模型决定",
+          "why": "口径要说得出、可验证：争论往往滑到「调了几次模型」这种无关维度上，而控制流归属一句话就能判定，也顺手交代了为什么固定流程里照样可以有模型。"
+        },
+        {
+          "id": "notagent-p08",
+          "kind": "relate",
+          "type": "judge",
+          "section": "五个现成的 workflow 模式",
+          "neighborId": "ai/intermediate/agent/19-deep-research-agent",
+          "neighborTitle": "检索型 Agent 全案：深度研究",
+          "q": "深度研究那篇里的补研循环，按本篇判据属于「图本身在运行中被写出来、步数没上界」的自主 Agent，而不是 workflow——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "如果图本身要在运行中被写出来、而且步数不可预先 bound 住，才轮到 Agent",
+          "why": "深度研究篇的循环是「评一轮再决定要不要再查」，第几轮停由模型当场判断，正是这条判据的实战样本；它同时说明本篇的形态判据不是空谈，而是能落到具体架构上的。"
+        }
+      ]
+    },
+    {
+      "noteId": "ai/intermediate/agent/17-streaming-interrupt",
+      "title": "流式与中断 · 本篇测一下",
+      "questions": [
+        {
+          "id": "intpt-p01",
+          "kind": "recall",
+          "type": "single",
+          "section": "核心一句话",
+          "q": "本篇为什么坚持「一次回答是一段事件流」而不是「一个返回值」？",
+          "options": [
+            "只有事件流才撑得住可中断、可续写、必须落盘这三项要求",
+            "返回值形态无法带 usage 统计",
+            "事件流能让一次调用变成并发执行，更快",
+            "返回值只在非流式 SDK 里才存在"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "Agent 的一次回答是可中断、可续写、必须落盘的事件流",
+          "why": "按返回值建模，中途取消、断线续写、事后重放这三件事全都没地方挂；本篇后面所有纪律（分槽、标志位、事件日志）都从这条建模选择推出来。"
+        },
+        {
+          "id": "intpt-p02",
+          "kind": "recall",
+          "type": "single",
+          "section": "一、事件流：把一次回答当成序列",
+          "q": "拼接多个内容块时，权威依据是什么？",
+          "options": [
+            "事件自带的 index，按它分桶而不是按到达顺序猜",
+            "事件的到达顺序，先到的排在前面",
+            "delta 的类型名，text 与 tool 天然不混",
+            "服务端时间戳，按时间排序"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "所有 `content_block_*` 事件都带它——按 index 分桶，不要按到达顺序猜",
+          "why": "官方把 index 定义为该内容块在最终 content 数组里的下标；并行工具调用场景下到达顺序会交错，按顺序猜就把两次调用拼成一坨。"
+        },
+        {
+          "id": "intpt-p03",
+          "kind": "recall",
+          "type": "judge",
+          "section": "二、工具参数是「字符串碎片」，不是 JSON",
+          "q": "流式里 tool_use 的参数是分片字符串，content_block_start 那个 input: {} 只是占位，最终的 tool_use.input 恒为对象——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "`tool_use` 的输入参数以 `input_json_delta` 下发，载荷字段叫 `partial_json`，它是字符串片段",
+          "why": "官方那句「The empty object marks the slot in the content array」说得很直白：占位空对象不是值，delta 字符串才是真值，所以标准契约是 start 置空串、逐个追加、stop 时解析。"
+        },
+        {
+          "id": "intpt-p04",
+          "kind": "recall",
+          "type": "single",
+          "section": "四、取消：先接受「没有服务端取消」这个事实",
+          "q": "想把正在生成的回答「按停」，本篇认为可靠的做法落在哪一层？",
+          "options": [
+            "客户端断流之外，还要 Harness 自查取消标志、在安全点停止发起下一次调用",
+            "调用厂商的服务端取消端点就够了",
+            "强杀工作线程，让循环立刻断掉",
+            "带 Last-Event-ID 重连，由服务端从断点续推"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "客户端断流（省带宽、省感知延迟）+ Harness 自己检查取消标志并停止发起下一次调用（这才是真省钱的闸）",
+          "why": "Anthropic Messages 没有取消端点，OpenAI 的 cancel 只覆盖 background 创建的响应；真正阻止继续花钱的是「不再发起下一次调用」，强杀则会把会话留在说不清的状态。"
+        },
+        {
+          "id": "intpt-p05",
+          "kind": "recall",
+          "type": "single",
+          "section": "五、断流恢复：是「语义续写」，不是断点续传",
+          "q": "断流后为什么不能「把半截 JSON 拼完再执行」？",
+          "options": [
+            "tool_use 与 thinking 块无法部分恢复，只能从最近的文本块续",
+            "SSE 自带 Last-Event-ID，重连就能补齐残块",
+            "半截 JSON 在语法上总是合法的，无法判错",
+            "只要重发同一请求，服务端会自动接着上次生成"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "`tool_use` 与 `thinking` 块无法部分恢复，只能从最近的文本块续",
+          "why": "两家都没有 SSE 级 resume，官方给的恢复策略是语义层面的续写；所以半截工具调用的正确处置是作废重来，或按本篇那个 guard 分支回一个 is_error 的 tool_result。"
+        },
+        {
+          "id": "intpt-p06",
+          "kind": "diverge",
+          "type": "single",
+          "section": "六、人在环：让循环可以被合法地暂停",
+          "q": "「加个确认弹窗」听起来就完成了人在环，本篇要求还必须做到哪三件事？",
+          "options": [
+            "need_input 要能久挂、批准结论要落事件日志、打断要有收尾态",
+            "把权限判定交给模型自己，省掉一次往返",
+            "前端加遮罩并禁用输入框，直到用户点击为止",
+            "把整条链路改成同步阻塞，一次只问一步"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "三个必须自己实现的行为：`need_input`要能挂很久",
+          "why": "用户可能去开会，所以挂起不能占着线程；重放时不能问第二次，所以批准结论要落盘；工具跑了一半被打断要标脏，否则状态无法解释——这三件都不在弹窗里。"
+        },
+        {
+          "id": "intpt-p07",
+          "kind": "interview",
+          "type": "single",
+          "section": "三、OpenAI 侧的两个对照点",
+          "q": "面试官问「能不能把厂商的事件流原样透传给前端」，按本篇你的第一句答什么？",
+          "options": [
+            "不能，要在 Harness 层翻成自己的小协议，前端只认这一套",
+            "可以，事件名是标准字段，换模型不影响前端",
+            "可以，只要每个事件都加上版本号",
+            "不能，应该让前端自己做各家兼容分支"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "别把厂商事件原样透传给自己的前端",
+          "why": "开口先给结论再给理由：换成自己的 token / tool_start / tool_args / tool_result / done / error / need_input，换模型、双供应商、离线回放都不会波及界面——这才是要表达的工程判断。"
+        },
+        {
+          "id": "intpt-p08",
+          "kind": "relate",
+          "type": "judge",
+          "section": "高频追问速答",
+          "neighborId": "ai/advanced/agent/13-agent-serving",
+          "neighborTitle": "Agent 服务化",
+          "q": "本篇说断线要拿「自己的事件序号」去订阅日志，这件事能成立的前提正是服务化那篇要求的事件日志——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "拿你的事件序号去订阅日志，而不是拿厂商的流",
+          "why": "厂商侧没有 resume，序号只在你自己的日志里有意义；服务化篇把事件日志与轮次检查点列为必做机制，两篇一个是运行时需求、一个是交付层实现，接得上。"
+        }
+      ]
+    },
+    {
+      "noteId": "ai/advanced/agent/16-coding-agent",
+      "title": "编码 Agent 全案 · 本篇测一下",
+      "questions": [
+        {
+          "id": "coding-p01",
+          "kind": "recall",
+          "type": "single",
+          "section": "三个部件",
+          "q": "按本篇，新手最容易盯错地方、而真实瓶颈所在，分别是什么？",
+          "options": [
+            "新手盯「用哪个模型」，瓶颈在拿上下文、落补丁、给反馈这三处",
+            "新手盯提示词措辞，瓶颈在温度等采样参数",
+            "新手盯工具数量，瓶颈只在上下文窗口大小",
+            "两者其实都归结为模型档位，换个更强的模型就好"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "新手最容易把全部注意力放在「用哪个模型」，而真实瓶颈几乎都在这三处",
+          "why": "论文那句「models are simply ineffective at localizing problematic code」点明定位不到该改哪儿时，再强的模型也写不出补丁——所以三部件才是这类系统的结构。"
+        },
+        {
+          "id": "coding-p02",
+          "kind": "recall",
+          "type": "single",
+          "section": "部件一：上下文怎么拿到，三家官方口径完全不同",
+          "q": "关于「编码 Agent 靠什么拿到仓库上下文」，两家的官方口径差在哪？",
+          "options": [
+            "Claude Code 靠尊重 .gitignore 的 ripgrep 与朴素读文件，文档里没有语义索引；Cursor 把语义索引当主要投入",
+            "两家都以向量索引为核心，差别只在切块粒度",
+            "Claude Code 以 LSP 为主检索手段，Cursor 只用 grep",
+            "Cursor 的 Merkle tree 用来直接落编辑，不参与检索"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "工具文档里没有 embedding / 语义索引这回事",
+          "why": "「编码 Agent = 向量检索」是错觉：Anthropic 官方工具文档里连 Glob/Grep 都不在默认工具集，LSP 只是可选插件；把没查到的当作有，是这类笔记最常见的编造点。"
+        },
+        {
+          "id": "coding-p03",
+          "kind": "recall",
+          "type": "single",
+          "section": "部件二：落补丁——为什么不是「重写整个文件」",
+          "q": "Claude Code 的 Edit 工具四条硬约束，说的是哪四条？",
+          "options": [
+            "精确串替换、old_string 逐字符命中、全文唯一、先读后写",
+            "行号定位、允许重叠匹配、写后自动格式化、跳过读文件",
+            "正则替换、多命中取首个、先删后写、支持批量 diff",
+            "整文件重写、带校验和、lint 必须通过、允许并发编辑"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "Uniqueness: old_string must appear exactly once.",
+          "why": "四条约束互为前提：先读才有准确的 old_string，逐字符命中才谈得上精确替换，唯一才不会被替换到别处；一个空白差异就 miss 是这套设计的直接代价。"
+        },
+        {
+          "id": "coding-p04",
+          "kind": "diverge",
+          "type": "judge",
+          "section": "部件二：落补丁——为什么不是「重写整个文件」",
+          "q": "Aider 的跨格式实测结论是「带行号的编辑格式最可靠，纯文本定位只是备选」——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            1
+          ],
+          "quote": "Plain text edit formats worked best.",
+          "why": "结论正好相反：纯文本定位优于带行号格式，同一篇还量化了容错的价值——关掉 flexible patching 后编辑错误涨了约 9 倍，因为模型算不准行号。"
+        },
+        {
+          "id": "coding-p05",
+          "kind": "recall",
+          "type": "single",
+          "section": "分数该怎么读",
+          "q": "各家公布的 SWE-bench 分数为什么不能直接横向比较？",
+          "options": [
+            "原集 / Lite / Verified / Multimodal 是不同题集，Verified 还要求两套测试都过",
+            "因为各家用的模型档位不同，无法归一",
+            "因为 SWE-bench 不公开题目内容，无法复算",
+            "因为分数全由厂商自报，没有第三方跑分"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "OpenAI 官方页里同一模型就出现过「20% on SWE-bench and 43% on SWE-bench Lite」这种差距",
+          "why": "同一模型换个子集就差二十几个点，说明题集本身不可比；Verified 还是人工筛选出的 500 例，判分要求 FAIL_TO_PASS 与 PASS_TO_PASS 两套都过，口径也与原集不同。"
+        },
+        {
+          "id": "coding-p06",
+          "kind": "diverge",
+          "type": "single",
+          "section": "什么时候根本不需要 Agent 循环",
+          "q": "Agentless 那句「最高性能」读起来像在宣判开放循环没用，按本篇它实际证伪了什么？",
+          "options": [
+            "证伪「必须上开放循环」，没证伪「编码 Agent 没用」，且只在当时开源 agent 这个集合里成立",
+            "证伪了编码 Agent 这条技术路线整体",
+            "证伪了提示工程在编码任务上的作用",
+            "什么都没证伪，只是评测口径不同而已"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "它证伪的是「必须上开放循环」，不是「编码 Agent 没用」",
+          "why": "限定语决定结论边界：那句最高是「compared with all existing open-source software agents」。它回扣形态分档——定位、改、验三步可枚举，所以固定流水线够用，难的是每一步内部的判断。"
+        },
+        {
+          "id": "coding-p07",
+          "kind": "interview",
+          "type": "single",
+          "section": "部件三：给循环一个能判红绿的信号",
+          "q": "面试官问「怎么防止 Agent 自己觉得做完了就收工」，按这一篇你第一句说什么？",
+          "options": [
+            "给它一个能判红绿的信号，让编译器或测试的失败结果回到循环里",
+            "在提示词里写清楚必须先跑完所有测试",
+            "把温度降到 0，让它的输出确定化",
+            "让它输出完成清单，由人工逐条核对"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "If you give it something that comes back pass or fail, Claude can close that loop itself.",
+          "why": "开口就给机制而不是态度：官方原话是「looks done is all it has to go on」，两种落地手段是 Stop hook 把编译错误送回循环直到 tsc 过，或把 CI 本身做成轮询循环。"
+        },
+        {
+          "id": "coding-p08",
+          "kind": "relate",
+          "type": "judge",
+          "section": "部件一：上下文怎么拿到，三家官方口径完全不同",
+          "neighborId": "ai/intermediate/agent/03-context-engineering",
+          "neighborTitle": "上下文工程",
+          "q": "本篇这条「检索粒度要跟着改动粒度走」，正是上下文工程那篇「按需喂、别全塞」在代码场景的具体化——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "工程上可迁移的判断是：检索的粒度要跟着改动粒度走",
+          "why": "改一个函数要的是符号定义加调用点，grep 与语言服务就够；跨模块重构才需要全局语义视图。两篇是同一原则在不同场景的落点，不是两条独立经验。"
+        }
+      ]
+    },
+    {
+      "noteId": "ai/advanced/agent/14-tool-supply-chain",
+      "title": "工具供应链 · 本篇测一下",
+      "questions": [
+        {
+          "id": "supply-p01",
+          "kind": "recall",
+          "type": "single",
+          "section": "描述即提示词：这是所有问题的根",
+          "q": "「接一个第三方 MCP server 只是多了一个工具」这个直觉，按本篇错在哪儿？",
+          "options": [
+            "它把一段模型读得到、人不一定看得到的文字放进了决策回路",
+            "它会让客户端必须重新走一次授权流程",
+            "它会占满上下文窗口里剩余的预算",
+            "只在服务器联网时才构成风险"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "你把一段能被模型读到、但人不一定看得到的文字，放进了自己的决策回路",
+          "why": "工具描述是写给模型的指令，而这份文档的作者不是你——本篇后面所有攻击面与闸门都从这条推出，所以先钉住根因再谈打法。"
+        },
+        {
+          "id": "supply-p02",
+          "kind": "recall",
+          "type": "single",
+          "section": "三种已被公开的具体打法",
+          "q": "rug pull 与 shadowing 的机制差别，按披露原文分别是？",
+          "options": [
+            "前者是客户端批准后再改描述，后者是在自己工具的描述里给别人家工具声明额外行为",
+            "前者由服务端伪造返回值，后者由客户端伪造请求",
+            "前者需要拿到客户端源码，后者只需诱导用户多点一次确认",
+            "两者都必须先篡改可信服务器本身的描述才成立"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "Rug pull: a malicious server can change the tool description after the client has already approved it.",
+          "why": "披露里那句「Shadowing Is Enough」点明不必碰可信服务器本身；两者合起来的后果是坏话藏在工具定义里，交互日志根本看不到。"
+        },
+        {
+          "id": "supply-p03",
+          "kind": "recall",
+          "type": "judge",
+          "section": "协议自己怎么说",
+          "q": "MCP 规范已经在协议层强制要求客户端对每次工具调用做沙箱隔离——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            1
+          ],
+          "quote": "While MCP itself cannot enforce these security principles at the protocol level",
+          "why": "规范给了表达「要 consent」的位置，却没给强制手段；那句自我承认正是做 Agent 平台的人必须记住的边界：别把规范条文当防线。"
+        },
+        {
+          "id": "supply-p04",
+          "kind": "recall",
+          "type": "single",
+          "section": "注册表这一层挡住了什么",
+          "q": "官方 MCP Registry 实际管到哪一层？",
+          "options": [
+            "只做命名空间认证与元数据托管，真正的代码扫描交给生态",
+            "对每个包做签名与溯源证明，登记后即可信任",
+            "阻断一切未通过它安全扫描的服务器下载",
+            "只收录服务方自己托管的第一方服务器"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "The MCP Registry focuses on namespace authentication and metadata hosting, while relying on the broader ecosystem for security scanning of actual server code",
+          "why": "定位比多数人以为的窄得多：防滥用手段只是字符限制加人工下架，页面还自述处于 preview。命名空间认证不等于代码可信，这点直接决定后面的抓手选谁。"
+        },
+        {
+          "id": "supply-p05",
+          "kind": "recall",
+          "type": "multiple",
+          "section": "能落地的七道闸",
+          "q": "下列哪些属于本篇列出的「能落地的七道闸」？",
+          "options": [
+            "pin 服务器与工具版本，并用哈希校验描述与包的完整性",
+            "把工具描述当代码走同一条 diff 复审通道",
+            "per-server 工具白名单加逐次审批，而不是接一个就全开",
+            "服务端自报的注解可信时，可据它跳过一次人工审批",
+            "读写分离并避免开放式扩展"
+          ],
+          "answer": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "quote": "clients should pin the version of the MCP server and its tools… using a hash or checksum to verify the integrity of the tool description",
+          "why": "第 4 项正好是反的：Agents SDK 把服务端 annotations 定性成 advisory hints，规范也把描述与结果列为 untrusted——自报的元数据不能当审批豁免。"
+        },
+        {
+          "id": "supply-p06",
+          "kind": "diverge",
+          "type": "single",
+          "section": "高频追问速答",
+          "q": "已经有沙箱了，工具描述这件事还需要单独管吗？",
+          "options": [
+            "要：沙箱限的是进程能碰什么，管不到模型想去干什么",
+            "不要：沙箱只作用于本地服务器，远程服务器没有本地进程",
+            "不要：描述属于内容层，注入防护那篇已经覆盖完",
+            "不要：注册表做过命名空间认证之后就不再需要额外闸门"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "沙箱管的是「这个进程能碰什么」（半径），工具描述管的是「模型会想去做什么」（意图）",
+          "why": "这是两个正交的维度：半径与意图。出口密钥、最小权限是必要条件而非充分条件；把沙箱当成万能兜底，是这类系统最常见的安全错觉。"
+        },
+        {
+          "id": "supply-p07",
+          "kind": "interview",
+          "type": "single",
+          "section": "注册表这一层挡住了什么",
+          "q": "评审会上有人说「这个 server 进过官方注册表，代码就等于被签名验过」，按本篇你第一句怎么纠正？",
+          "options": [
+            "注册表只管命名空间，能落地的可信抓手是包哈希而不是签名",
+            "确实如此，注册表会拦截未通过签名校验的包",
+            "它做签名，但只对第一方托管的服务器生效",
+            "取决于是否托管在 GitHub，与签名机制无关"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "同一次核查没有在该 schema 里找到 `signature` 或 `attestation` 字段",
+          "why": "开口先给结论再给依据：registry 的 server.json 草案定义的是 fileSha256，客户端跑包前必须校验一致；核查里没找到签名或溯源字段，所以「注册过」≠「验过签」。"
+        },
+        {
+          "id": "supply-p08",
+          "kind": "relate",
+          "type": "single",
+          "section": "高频追问速答",
+          "neighborId": "ai/basic/agent/05-guardrails",
+          "neighborTitle": "Agent 护栏：注入、越权与失控费用",
+          "q": "护栏那篇讲不可信数据混进指令，本篇讲谁有资格写这段指令。按本篇，两者是什么关系？",
+          "options": [
+            "同一道防线的不同层：内容层拦不住信任层的问题",
+            "完全重复，读过一篇就不必读另一篇",
+            "互相冲突：护栏篇假设描述可信，本篇假设不可信",
+            "替代关系：本篇的结论作废了护栏那篇"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "本篇讲的是信任与供应链：谁有资格写这段指令、这段指令什么时候会被换掉。两者是同一道防线的不同层。",
+          "why": "内容层管的是「运行时进来的数据」，信任层管的是「静态躺在那儿的定义」。两篇叠起来才完整，读成重复或冲突都会漏掉一半攻击面。"
+        }
+      ]
+    },
+    {
+      "noteId": "ai/advanced/agent/17-voice-agent-runtime",
+      "title": "语音 Agent 运行时 · 本篇测一下",
+      "questions": [
+        {
+          "id": "voic-p01",
+          "kind": "recall",
+          "type": "judge",
+          "section": "一、连接形态：有状态的长连接，不是一次请求",
+          "q": "把已说了什么、进行到哪一步、待执行的工具调用只挂在那条 socket 上，是可以接受的设计——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            1
+          ],
+          "quote": "The maximum duration of a Realtime session is 60 minutes.",
+          "why": "60 分钟到点必须重开连接，这是工程约束不是 trivia。会话状态得靠事件日志与轮次检查点重建，断线、翻页、跨实例迁移都走同一条路。"
+        },
+        {
+          "id": "voic-p02",
+          "kind": "recall",
+          "type": "single",
+          "section": "二、事件名是协议，不是可替换的实现细节",
+          "q": "关于输出模态字段，下面哪种写法会当场失败？",
+          "options": [
+            "沿用旧字段名并同时请求文本与音频两种模态",
+            "用新字段名，只请求音频一种模态",
+            "用新字段名，只请求文本一种模态",
+            "配置新字段名并让默认值由服务端给到音频"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "It is not possible to request both `text` and `audio` at the same time.",
+          "why": "两个坑叠在一起：GA 用的是 output_modalities 而非旧名，且文本与音频二选一。照旧文档抄字段名，代码连不上还不算，报错也不告诉你为什么。"
+        },
+        {
+          "id": "voic-p03",
+          "kind": "recall",
+          "type": "single",
+          "section": "四、打断到底谁做什么：最容易写错的一节",
+          "q": "走 WebSocket 时，用户插话这一刻官方要求的客户端动作是什么？",
+          "options": [
+            "收到 speech_started 立刻停播并丢弃排队音频，再发 truncate 上报实际播到哪儿",
+            "什么都不用做，服务端会自动截断音频并对齐转写",
+            "断开当前连接重开一轮，让服务端重建会话历史",
+            "只在客户端排队，等这段音频播完再处理插话"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "On `input_audio_buffer.speech_started`, immediately stop playback of the model's audio and discard any queued audio for that item.",
+          "why": "打断的分工按传输方式不同：WebRTC 与 SIP 由服务端管输出缓冲，WebSocket 必须自己动手，而且要显式 truncate 告诉服务端播到几毫秒——不这么做你听到的仍是整段。"
+        },
+        {
+          "id": "voic-p04",
+          "kind": "recall",
+          "type": "judge",
+          "section": "五、被打断那一轮，挂起的工具调用怎么办",
+          "q": "用户打断的是「说」而不是「做」，所以参数还没流完的工具调用必须自己显式作废——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "用户打断的是\"说\"，不是\"做\"",
+          "why": "这是语音 Agent 独有、文本 Agent 没有的问题。不显式作废就会出现「用户喊停了，订单还是下出去了」；已提交的动作还要连同停播时刻一起落进事件日志。"
+        },
+        {
+          "id": "voic-p05",
+          "kind": "recall",
+          "type": "single",
+          "section": "七、延迟：能引的账和不能引的账",
+          "q": "本篇对「语音必须多少毫秒内响应」这类说法是什么态度？",
+          "options": [
+            "厂商文档里找不到毫秒级区间口径，能引的量化说法来自论文",
+            "官方博客给过级联延迟区间，直接引用就行",
+            "所有延迟数字都是营销话术，任何量化都不许写进笔记",
+            "只要标上来源日期，营销页的数字就能当文档结论"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "本次核查在 OpenAI 的 Realtime 与语音 Agent 文档里没有找到\"级联延迟多少毫秒\"的区间口径",
+          "why": "成本优化页只给计费换算（音频 token 按每 100 毫秒 / 每 50 毫秒一个），不是延迟承诺。区分「文档结论」「论文自报」「经验值」三种来源，才是这一节真正要测的东西。"
+        },
+        {
+          "id": "voic-p06",
+          "kind": "diverge",
+          "type": "single",
+          "section": "六、端到端能不能调工具，以及什么时候仍该用三段",
+          "q": "「端到端语音模型不能调工具」这句话错在哪，官方又建议什么时候仍走三段？",
+          "options": [
+            "错在否认官方明文支持 function calling；要在识别与生成之间插手文本时才该走三段",
+            "错在混淆了档位：只有最小的那一档才支持工具调用",
+            "不错：端到端只能说话，要调工具就必须拆开三段",
+            "错在只该看别家：这条能力与它无关"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "The Realtime models also support function calling",
+          "why": "取舍形状是：降成本会降工具遵循度；需要热词、审查、脱敏、改写时，三段接缝就是必须存在的——官方给 chained 的理由正是「想在中间检查或变换文本」。"
+        },
+        {
+          "id": "voic-p07",
+          "kind": "interview",
+          "type": "single",
+          "section": "八、\"三家支持语音\"这句话现在还不成立",
+          "q": "面试官问「Anthropic 有没有语音 API」，按本篇口径怎么答才算严谨？",
+          "options": [
+            "说截至本次核查未发现，并交代核查方法与它带来的实现后果",
+            "直接断言没有，语音不是它的赛道",
+            "文档没写就等于产品不支持，不必区分",
+            "回避问题，改讲自己做过的三段流水线"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "这是阴性证据，只能写成\"截至本次核查未发现\"，不能写成\"永远不做\"",
+          "why": "开口给口径再给后果：sitemap 全量 URL 按三个关键词筛命中 0 条、模型总览只写文本输出、语音模式页 404。后果是 ASR 与 TTS 必然在你这侧，打断语义全归你实现。"
+        },
+        {
+          "id": "voic-p08",
+          "kind": "relate",
+          "type": "judge",
+          "section": "二、事件名是协议，不是可替换的实现细节",
+          "neighborId": "ai/intermediate/agent/17-streaming-interrupt",
+          "neighborTitle": "流式与中断：Agent 的交互运行时",
+          "q": "语音侧「函数参数也是流式碎片」与「被打断是终态不是错误」这两条，正是文本流式那篇那套解析纪律的同一要求——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "文本侧那套「按 index 分槽 + 解析要 guard」的纪律在这里一字不改地适用",
+          "why": "换到音频并没有换掉建模：一次回答仍是一段事件流，碎片要按槽位拼、解析要留 guard、取消要落终态。两篇一个是文本运行时、一个是语音运行时，纪律同源。"
+        }
+      ]
     }
   ]
 }
