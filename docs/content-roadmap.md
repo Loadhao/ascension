@@ -234,10 +234,10 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | 阶段 | 读者要能做到 | 现有覆盖 | 缺口 |
 | --- | --- | --- | --- |
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
-| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；缺口收敛为**本层 19 篇里 9 篇配了本篇卷**（17 流式、03 上下文、09 子智能体、16 工具设计、04 记忆、02 系统提示、07 错误恢复、08 MCP、05 技能加载），其余 10 篇的考点还没吃到能成套做题 |
+| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；**本层 19 篇已全部配上本篇卷**（第十六/十七轮收掉最后四篇：13 视觉、18 可测试性、01 待办规划、19 检索型全案），本层配卷面缺口清空，余量转到 L3 协作层的 12 篇未配卷（`advanced/agent/01~11` 与 `15`） |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补）+ 第十一轮 `20-multi-agent-eval`（**多 Agent 的评测与失败模式**已成稿，AG-14 销号） | 本层下一处可勘察的缺口：**跨 Agent 的知识与记忆共享**（`shared memory`/`知识共享`/`scratchpad` 在 `ai` 方向零命中，`05-agent-teams` 只给了「协调不需要共享内存，异步消息就够了」这句立场，没展开何时该共享）→ 未立候选，待勘察 |
 | L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget`、`19-agent-identity` | 四条（沙箱 / 服务化 / 供应链 / 身份）已齐，**本层缺口清空**；余量转为「每篇配本篇卷」 |
-| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** → 已立 **AG-15** |
+| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）、可验证奖励最小实现已落（AG-15）；本层余量转为 `advanced/eval/01` 与 `advanced/eval/02` 两篇未配本篇卷 |
 
 **AG 批次（当前 15 条，优先级自上而下）**。证据为 2026-12-10 现算：
 在 `src/content/docs` 全库对关键词做大小写不敏感检索，「零命中」即全站无专篇专节。
@@ -498,3 +498,40 @@ java testcontainers 新篇仍未 stage。下一轮最近可取：L2 余 4 篇全
 testcontainers 新篇全程未 stage。下一轮最近可取：L2 余 4 篇纯出题轮，
 `13-computer-use`（80 行）最短、先出它；若要再补 L3 新知，需先立「跨 Agent 的知识与记忆共享」
 那条未立案候选，或按 §1 只登记不做。
+
+第十六轮 + 第十七轮（连续两轮纯出题，L2 配卷面收口）：第十六轮 `cuse-p01~p08` 挂
+`13-computer-use`、`agtest-p01~p08` 挂 `18-agent-testing`；第十七轮 `todo-p01~p10` 挂
+`01-todo-planning`、`dres-p01~p10` 挂 `19-deep-research-agent`。至此
+`intermediate/agent` 十九篇**全部**有卷（前一轮记的「余 4 篇」即这四篇，本轮销尽，
+该旧句保留不改），L2 配卷面缺口清空，缺口转到 L3 协作层十二篇（`advanced/agent/01~11`
+与 `15`）与 L5 的 `advanced/eval/01`、`02` 两篇。
+
+**登记一条本轮自造的读数错误（教训级，值得下轮先查）**：出卷前我按「图谱节点 id ==
+noteId」现算邻居，用完整路径去查 `src/data/graphs/ai.json` 的 `nodes[].id`，四篇宿主全部
+得 0 邻居，于是按第 273 轮 java 那条「挂不出就不挂」的处置出了 relate=0 的卷。实际该图谱
+节点 id 是短 slug（`planning`/`compuse`/`agenttest`/`deepres`），笔记路径在 `href` 字段上，
+按 `href` 重算得 `planning` 3 条、`compuse` 2 条、`agenttest` 5 条、`deepres` 8 条
+note↔note 边——**四篇都有邻居，只是我的键取错了**。处置：`cuse`/`agtest` 两卷的 relate
+本来就正确挂在 `structout`、`multimodal`、`sandbox`、`posttrain` 四条既有边上（出卷时是按
+`add-papers.mjs` 的邻居校验现算，不是按我这次的手工脚本），无需返修；`todo`/`dres` 两卷
+各补到 10 题、每卷挂 2 条既有边（`planning → subagent`「大任务拆小」、`planning ← hooks`
+「先计划再动手」、`deepres ← rag`「单次召回→自主多轮」、`deepres ← ageval`「终态评测与判
+分器」），本轮**未新增任何图谱边**。口径固化为一条：现算邻居一律按 `href` 反查节点 id，
+不得用 noteId 直接当 `nodes[].id`。
+
+引文侧新增两条形状读数：① 宿主正文里 `**bold**` 与被引用片段交错时，`norm()` 剥星号后
+跨换行仍算连续，故 `todo-p04`/`dres-p04` 这类「引文起于粗体之后」的取法可过第 5 项；
+② 直双引号是硬约束而非风格——`13-computer-use` 表格里 `（认得"登录按钮"长什么样）`
+经 `cat -A` 现算确认是 U+0022 而非「」，该句因此不能作引文，改取同节「价值在泛化」那句；
+`01-todo-planning` 的 nag 句里 `"3 轮"` 同理被绕开，引文止于该串之前。另记 `01-todo-planning`
+是 `ai` 方向**第一篇以 .mdx 为宿主的本篇卷**（全站 mdx 宿主此前只出现在 java 三卷），
+引文一律取散文段、不取 `import` 与 `<AlgorithmVizIsland />` 行，`section` 仍逐字命中 `##` 标题。
+
+现算收尾读数：`src/data/papers/ai.json` 31→**35 卷/283 题**（247→263→283，逐卷 8/8/10/10 题），
+全站本篇卷 50→**54 卷/424 题**，`ai.json` 内带 multiple 的卷 24→**28 卷**。验证：`pnpm build` 772 页
+exit 0；`pnpm verify:docs` 48 项全绿 exit 0（第 1 项 4 文件/54 卷、第 2 项 424 个题 id、
+第 8 项 762 题参与比对、空转守卫读数不变「方向 33｜已有卷 4｜存量待补 29」）；
+`git diff --stat` 对 `src/data/papers/ai.json` 纯增 386 行 0 删除。他人未提交的
+linux/python 两篇改动与 java testcontainers 新篇全程未 stage。下一轮最近可取：L3 协作层
+`advanced/agent/01~11` + `15` 共 12 篇未配卷（最短的先出），或按 §1 只登记不做；
+若要再补 L3 新知，仍需先立「跨 Agent 的知识与记忆共享」那条未立案候选。
