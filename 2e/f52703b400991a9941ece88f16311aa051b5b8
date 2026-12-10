@@ -1,0 +1,19 @@
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_d93803c5b1db5a 4656-4969
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "2ef52703b400991a9941ece88f16311aa051b5b8",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
