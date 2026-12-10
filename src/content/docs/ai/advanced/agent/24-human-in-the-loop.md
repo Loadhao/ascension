@@ -114,7 +114,7 @@ Temporal 的官方设计模式页已经把这套形状写成代码，四条值�
 
 判据落在**可逆性与影响面**，不是步骤数：改本地草稿可以批计划，删生产数据必须
 批动作，读文件根本不该问。站内
-[任务规划 TodoWrite](/ai/intermediate/agent/01-todo-planning.mdx)的清单在这里
+[任务规划 TodoWrite](/ai/intermediate/agent/01-todo-planning/)的清单在这里
 多了一个用途——它就是「批计划」那档的载体：没有结构化计划，人只能逐工具看，
 退化成批动作。
 

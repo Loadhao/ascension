@@ -928,4 +928,22 @@ java testcontainers 新篇全程未 stage；工作区那笔 `stash@{0}: autostas
 
 下一轮最近可取：L4 余量 `14-tool-supply-chain`／`19-agent-identity` 不在新篇入站清单内（与执行层零互引）；
 深度侧 `intermediate/agent/13/14/15` 三篇仍 65~79 行，是同层最明显的薄篇；L3 的沉淀草案仍无实测。
-新篇自身的题目已齐（阶梯 52 篇每篇有本篇卷、每篇有全局题），再靠加题推进目标的边际收益最低。
+新篇自身的题目已齐（阶梯 52 篇每篇有本篇卷、每篇有全局题），再靠加题推进目标的新篇侧题面增益最低（补记见下）。
+
+第二十六轮补记（提交后复跑闸门抓出本轮自有断链 1 处，并登一条闸门作用域形状）：按收尾顺序在提交
+`415d1cc` 之后复跑 `pnpm verify:docs`，第 5 项「笔记内绝对内链断链」由前面五次全绿转为**判红 1 处**——
+`ai/advanced/agent/24-human-in-the-loop.md:117` 把站内链接写成 `/ai/intermediate/agent/01-todo-planning.mdx`
+（带扩展名，路由里不存在）。根因不在漏跑闸门，而在**该项的笔记集取自 `execSync('git ls-files
+src/content/docs')`**（`scripts/consistency-verify.mjs:24`），未 stage 的新文件整篇不参与扫描，而本轮前五次
+复跑全在 `git add` 之前，所以新注自身的断链在提交前**结构上不可能被抓到**——这与候选表第 28 行那条
+假绿形状方向相反（那条是上一轮的已提交文件把本轮零产出放行，这条是本轮的新文件在本轮闸门里隐身），
+属站内第一例可测量的「新文件缺陷被提交前闸门系统性放过」。按 §1 不越界只改内容不改脚本：链接改成
+路由形式 `/ai/intermediate/agent/01-todo-planning/`；「闸门第 5 项是否把未跟踪新篇并入扫描」登记待裁决、
+本轮不动 `consistency-verify.mjs`。同时把该项手工前移成动作：对本轮八篇涉及文件现算 **495 条绝对内链**，
+扩展名后缀形状 0 处（首算命中即 24 这一处）、MISS 0 处。复跑：`pnpm build` 776 页不变、
+`pnpm verify:docs` 48 项全绿 exit 0。真机先证 served 与新鲜 dist sha256 逐字节同（`bb53d44b94b9aa7b`）
+再读该页：该句渲染 2 条锚点、href 均为 `/ascension/ai/intermediate/agent/01-todo-planning/`、
+fetch 目标路由 **200**、超宽 `pre` 0、console 0 条。另登一条探针口径教训：首跑用 `#sw-main a[href]`
+查锚点得空，实为页面**没有 `#sw-main` 这个 id**（Starlight 该版本的 `<main>` 不带它），作用域选错会把
+「查不到」误读成「没渲染」；断言一律改用 `main` 或全局选择器，本轮其余探针自始至终用的是 `main`／
+全局选择器，读数不受影响。
