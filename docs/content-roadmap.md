@@ -237,7 +237,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；**本层 19 篇已全部配上本篇卷**（第十六/十七轮收掉最后四篇：13 视觉、18 可测试性、01 待办规划、19 检索型全案），本层配卷面缺口清空，余量转到 L3 协作层（第十八~二十轮已收 6 篇，现余 **6 篇**未配卷：`advanced/agent/04`、`05`、`06`、`07`、`08`、`09`） |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补）+ 第十一轮 `20-multi-agent-eval`（**多 Agent 的评测与失败模式**已成稿，AG-14 销号） | 本层下一处可勘察的缺口：**跨 Agent 的知识与记忆共享**（`shared memory`/`知识共享`/`scratchpad` 在 `ai` 方向零命中，`05-agent-teams` 只给了「协调不需要共享内存，异步消息就够了」这句立场，没展开何时该共享）→ 未立候选，待勘察 |
 | L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget`、`19-agent-identity` | 四条（沙箱 / 服务化 / 供应链 / 身份）已齐，**本层缺口清空**；余量转为「每篇配本篇卷」 |
-| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）、可验证奖励最小实现已落（AG-15）；本层余量转为 `advanced/eval/01` 与 `advanced/eval/02` 两篇未配本篇卷 |
+| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）、可验证奖励最小实现已落（AG-15）；**本层配卷面已清空**（第二十一轮收掉 `eval/01`、`eval/02` 两篇），余量回到 L3 协作层的 6 篇与新知侧「跨 Agent 的知识与记忆共享」 |
 
 **AG 批次（当前 15 条，优先级自上而下）**。证据为 2026-12-10 现算：
 在 `src/content/docs` 全库对关键词做大小写不敏感检索，「零命中」即全站无专篇专节。
@@ -625,3 +625,36 @@ bgt 卷引下游 cron），把 task↔background 这条边留作后续可挂的�
 （`05-agent-teams` 218、`08-worktree-isolation` 215、`09-comprehensive-agent` 219、
 `06-team-protocols` 232、`07-autonomous-agents` 270、`04-cron-scheduler` 272）与 L5 的
 `advanced/eval/01`、`02` 两篇；新知侧「跨 Agent 的知识与记忆共享」仍未立案。
+
+第二十一轮（纯出题轮，首次清 L5 配卷面）：`align-p01~p08` 挂 `advanced/eval/01-evaluation-align`、
+`post-p01~p09` 挂 `advanced/eval/02-agentic-post-training`，**L5 两篇未配卷清零**，
+L3 未配卷仍为 6 篇。relate 共 2 题，各卷 1 题挂既有边（`eval → posttrain`「从评模型到练模型」、
+`posttrain → serving`「环境即 rollout 集群」），未新增图谱边；`01 ↔ 02` 那条边只由 01 卷引一次、
+02 卷不回引，避开上一轮记下的镜像形状。
+
+引文侧零判红——首版一次通过第 5、6 两项，靠的是把第二十轮那条读数当先验写进去：多选的正确项
+一律改写、不抄正文原句（`align-p05`、`post-p02`、`post-p03`、`post-p07` 的正确项都是口径改写或
+反命题），原句只在 `quote` 一处出现。另记一条可用性读数：`01` 篇正文多处用**直双引号**
+（前者回答"能力"、称为"回归"、模型变"温吞"）与表格竖线，这些句子整段不可作引文，
+本篇五处引文全部改取无引号的句子；`02` 篇里那句英文原引文同样被直双引号包住而弃用，
+改取同节的中文结论句。
+
+题面侧三清单复算：全局题库 `ai-eval-019` 已吃「互补分工／三件套／RLHF 主路线」三条、
+`ai-posttrain-059` 已吃「GRPO 不要 value model 且 KL 进 loss／pass^k 与 pass@k 相反／R1 回避神经
+奖励模型／三类不该练的症状」四条，故本轮十七题不复述这些口径，改吃站内首次被任何题考到的点：
+`回归`的定义、基座为何续写有害、RLHF 三条代价、RLAIF 只替代部分人工、DPO 不取消奖励模型，
+以及数据三条纪律、K2 不用 GRPO 的反例、Kubernetes 万级并发与 partial rollout、`hack-check`、
+τ-bench 的 POMDP 与终态判分与具体读数、小团队的退路。第 8 项以 762 题比对，0 命中。
+
+顺带订正一处已提交笔记的笔误：`advanced/eval/01` 小结首条原写「评测和互为补充」（漏「对齐」
+二字，读不通），按同段与本篇标题补成「评测和对齐互为补充」；该文件是已提交状态、非他人未提交
+改动，1 行改 1 增 1 删。
+
+现算收尾读数：`src/data/papers/ai.json` 41→**43 卷/348 题**，全站本篇卷 60→**62 卷/489 题**。
+验证：`pnpm build` 772 页 exit 0、`pnpm verify:docs` 48 项全绿 exit 0（第 2 项 489 个题 id、
+第 8 项 762 题参与比对、空转守卫「方向 33｜已有卷 4｜存量待补 29」不变）；`git diff --stat`
+对 `src/data/papers/ai.json` 纯增 324 行 0 删除。他人未提交的 linux/python 两篇与 java
+testcontainers 新篇全程未 stage。下一轮最近可取：L3 余 6 篇（`04`/`05`/`06`/`07`/`08`/`09`）；
+新知侧「跨 Agent 的知识与记忆共享」的一手材料已核完（Anthropic 多 Agent 系统与 Agent SDK、
+Claude Code 的 memory/sub-agents/sessions、LangGraph persistence 与 memory、A2A spec、
+CrewAI memory、AutoGen teams 六处官方原句已取到），下一轮按四处同步立案成稿。
