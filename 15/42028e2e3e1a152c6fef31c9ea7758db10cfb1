@@ -1,0 +1,24 @@
+src/content/docs/ai/advanced/eval/01-evaluation-align.md
+  s_8b4a2a9f7f4e67::t_d1e77d42e58fec 53
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_665ffe1ba77e1c 240
+  s_8b4a2a9f7f4e67::t_2971420ba9debf 628-660
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_6097d6f6647ae5 6272-6595
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "1542028e2e3e1a152c6fef31c9ea7758db10cfb1",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
