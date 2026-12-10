@@ -1,0 +1,36 @@
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_9de8145da8f3c2 403-408
+  s_8b4a2a9f7f4e67::t_26e822a64e5c19 979-1003
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_4ab9468cb2da1a 2254
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_2308bff293d56d 270-271,273-277,279-280
+  s_8b4a2a9f7f4e67::t_357e843863b74d 257
+  s_8b4a2a9f7f4e67::t_b87be168f7b9ae 291-300
+  s_8b4a2a9f7f4e67::t_3cd266b67b89cd 282-283
+src/content/docs/ai/advanced/agent/18-agent-latency-budget.md
+  s_8b4a2a9f7f4e67::t_2e8e8506123694 1-30,33-248
+  s_8b4a2a9f7f4e67::t_9e7f911aa69415 31-32
+src/content/docs/guide/interview-cheatsheet.md
+  s_8b4a2a9f7f4e67::t_618f0768711203 497
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_952b46ecfc7715 1913-2063
+src/data/quiz/ai.json
+  s_8b4a2a9f7f4e67::t_7ec8d2c83d7d5d 1176-1192
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a1ffef149f9ec76d7824803b537ba31d049d933c",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
