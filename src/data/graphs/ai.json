@@ -1223,6 +1223,46 @@
       "source": "sandbox",
       "target": "hitl",
       "label": "卡片依据由执行器实测"
+    },
+    {
+      "source": "compuse",
+      "target": "agentobs",
+      "label": "留痕只能自己记"
+    },
+    {
+      "source": "compuse",
+      "target": "durable",
+      "label": "动作账本要能重放"
+    },
+    {
+      "source": "agentobs",
+      "target": "durable",
+      "label": "账本全量遥测抽样"
+    },
+    {
+      "source": "agentobs",
+      "target": "hitl",
+      "label": "审批看账不看 span"
+    },
+    {
+      "source": "supply",
+      "target": "durable",
+      "label": "重问结论要落盘"
+    },
+    {
+      "source": "supply",
+      "target": "hitl",
+      "label": "描述变了重问人"
+    },
+    {
+      "source": "identity",
+      "target": "durable",
+      "label": "主体要能重放出来"
+    },
+    {
+      "source": "identity",
+      "target": "hitl",
+      "label": "批准绑 run 不绑会话"
     }
   ]
 }

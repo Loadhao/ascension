@@ -244,6 +244,16 @@ activity is not backfilled." actor 是 8 类的判别联合（`user_actor` /
 他干的"——这正是把 Agent 做成有名工作负载（service account / workload
 identity）而不是借用个人凭据的理由。
 
+归因这层与**可观测性**那层不是一回事，别互相顶替：span 上的
+`gen_ai.agent.name`、`gen_ai.conversation.id` 是给聚合与告警看的，允许抽样、
+允许脱敏、允许丢（见 [Agent 可观测性](/ai/intermediate/agent/14-agent-observability/)）；
+身份归因要的是全量、按序、不可改写的那份账。落到执行侧就是
+[可恢复执行](/ai/advanced/agent/23-durable-execution/)的事件流——谁在什么时候
+换了令牌、这次运行是以哪个主体推进的，得能从磁盘上重放出来。还有一处必须分开
+记：**等人批准的那段时间里主体可能已经换过一轮**，所以批准记录要绑到具体的
+run 与 scope，而不是绑到"当时那个会话"（见
+[人在环路审批流](/ai/advanced/agent/24-human-in-the-loop/)）。
+
 ## 七、客户端侧：令牌存在哪、撤销为什么不算撤完
 
 以 Claude Code 为例（官方原文三条）：
