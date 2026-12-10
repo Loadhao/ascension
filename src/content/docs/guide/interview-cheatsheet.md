@@ -486,6 +486,7 @@ Docker、Nginx、Git 等全站方向。
 | [Agent 搬上服务端先补什么](/ai/advanced/agent/13-agent-serving/) | 把三条隐含假设换成机制：单写者（租约 + 写回版本条件）、可恢复（事件日志 + 轮次检查点）、有账本（每轮判定预算与轮次） |
 | [A2A 和 MCP 怎么分工](/ai/advanced/agent/15-agent-interop-a2a/) | 官方口径一竖一横——MCP 接工具与数据、A2A 委托其他 Agent，"Use both"；Task 九态含 INPUT_REQUIRED / AUTH_REQUIRED 两个「待人工」态 |
 | [Agentic 后训练先过哪道闸](/ai/advanced/eval/02-agentic-post-training/) | 私有知识、工具描述、Harness 结构三类问题练权重也解决不了；能练的是协议遵循与一致性，验收看 pass^k 不是 pass@1 |
+| [RLVR 落地卡在哪一步](/ai/advanced/eval/03-rlvr-minimal/) | 卡在判分器不在算法：verifier 要限时、跑在独立进程、只认 `\boxed{}`，标准答案解析不出就跳过、判分超时才记 0；GRPO 省的是 value model，规则奖励是 R1/Tülu 那条线；单张卡跑 0.8B 能跑通一步，但 8B 一轮 RL 是 8 卡 65 小时 |
 | [Agent 的一次回答该按什么建模](/ai/intermediate/agent/17-streaming-interrupt/) | 事件流不是返回值：按 index 分槽拼 `partial_json`、解析要 guard；没有服务端取消也没有 SSE resume，断流只能语义续写 |
 | [Agent 代码怎么写出能跑的测试](/ai/intermediate/agent/18-agent-testing/) | 三层：假模型单测 / cassette 集成 / 阈值评测；断结构、轨迹与终态而不断措辞——`temperature=0` 官方仍写「不完全确定」 |
 | [工具执行的隔离边界画在哪层](/ai/advanced/agent/12-tool-sandbox/) | 三档：共享内核 → gVisor（syscall 不透传宿主）→ Firecracker/Kata；密钥只在出口注真值；沙箱管半径、闸门管意图 |

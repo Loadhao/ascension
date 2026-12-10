@@ -2227,6 +2227,7 @@ export default defineConfig({
                         { label: '概览', link: '/ai/advanced/eval/' },
                         { label: '评测与对齐', link: '/ai/advanced/eval/01-evaluation-align/' },
                         { label: 'Agentic 后训练', link: '/ai/advanced/eval/02-agentic-post-training/' },
+                        { label: '可验证奖励最小实现', link: '/ai/advanced/eval/03-rlvr-minimal/' },
                       ],
                     },
                     {

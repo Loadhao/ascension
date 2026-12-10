@@ -1224,6 +1224,23 @@
       0
     ],
     "hint": "第 1 项正确：τ-bench 原文把 pass^k 定义为 the chance that all k i.i.d. task trials are successful, averaged across tasks，与 pass@k 的 at least one out of k 方向相反；估计量用的是组合数之比而非幂，十次中八次取 k=8 约 2.2%，误按 0.8 的八次方算会得到 16.8%。同节给出 pass^1 = pass@1 = E[r] = E[c/n]，即第 1 次两者才是同一个数。第 2 项方向错：论文提出 pass^k 正是为暴露可靠性与一致性，gpt-4o 在 retail 平均成功率超过 60% 而 pass^8 掉到 25% 以下。第 3 项两处越界：14 种是作者从 150 条专家标注轨迹（一致性 κ 达 0.88）归纳的模式、不宣称穷尽；占比图的原文定位是 illustrate system-specific failure profiles rather than to serve as a performance comparison across MAS，且分母是 1642 条轨迹，与摘要的 1600+ 不是同一口径。第 4 项被现算数据否定：MultiAgentBench 报出协调分 75.00 而任务分 0.21，作者结论句是 although coordination contributes to performance, it does not compensate for inherent deficiencies in task execution capabilities，另需注意其表格分数有乘 20 的处理，不能与百分比混读。"
-  }
+  },
+    {
+      "id": "ai-rlvr-072",
+      "noteId": "ai/advanced/eval/03-rlvr-minimal",
+      "type": "single",
+      "difficulty": 5,
+      "q": "关于可验证奖励（RLVR）的最小可跑实现，下列哪一项与本篇核到的一手材料一致？",
+      "options": [
+            "DeepSeekMath 的 RL 阶段用的是训练出来的奖励模型；把规则判分当奖励来源的是 DeepSeek-R1 与 Tülu 3 那条线",
+            "Tülu 3 用 PPO 优化 RLVR 目标，因此与 GRPO 一样不需要 value model，只是把 reward model 换成验证函数",
+            "参考实现里「标准答案解析不出来」与「单条判分超时」两种情况都返回 None 跳过，都不会折算成 0 分",
+            "在可验证奖励上再叠加奖励模型分数能同时抬高域内与全域均分，Tülu 3 的结论是叠分让噪声更小"
+      ],
+      "answer": [
+            0
+      ],
+      "hint": "第 1 项正确，第 2/3/4 项错。第 1 项：DeepSeekMath 训练段写的是「We construct the training set of reward models ... We train our initial reward model based on the DeepSeekMath-Base 7B」，它贡献的是 GRPO 这个省掉 value model 的算法，而「accuracy + format 的规则奖励」出自 DeepSeek-R1，Tülu 3 则说「replaces the reward model with a verification function」——算法与奖励来源是两回事。第 2 项错在把两者混为一谈：RLVR 换掉的是 reward model，Tülu 3 仍用 PPO 所以要养 value model，原文还有「Initializing RLVR's Value Function from a General RM Works Best」；GRPO 省 value model 的代价是必须同题采一组。第 3 项错在把两种分支合并：标准答案不可解析时确实 return None 跳过，但 TRL 的判分进程超时那条是「scores 0 and the grading process was restarted」，即判 0 分并重启进程。第 4 项与原文相反：「Do Not Use the Scores from RM ... using only the verifiable rewards outperforms using scores from the reward model. Training with verifiable rewards with the scores from RM seems to introduce more noise」。"
+}
   ]
 }

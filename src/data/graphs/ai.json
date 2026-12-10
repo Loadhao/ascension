@@ -354,6 +354,12 @@
       "group": "进阶"
     },
     {
+      "id": "rlvr",
+      "label": "可验证奖励最小实现",
+      "href": "/ai/advanced/eval/03-rlvr-minimal/",
+      "group": "进阶"
+    },
+    {
       "id": "sandbox",
       "label": "工具执行沙箱",
       "href": "/ai/advanced/agent/12-tool-sandbox/",
@@ -1063,6 +1069,26 @@
       "source": "maseval",
       "target": "budget",
       "label": "方差八成来自 token 用量"
+    },
+    {
+      "source": "posttrain",
+      "target": "rlvr",
+      "label": "把奖励落到判分函数"
+    },
+    {
+      "source": "rlvr",
+      "target": "sandbox",
+      "label": "代码判分要跑沙箱"
+    },
+    {
+      "source": "rlvr",
+      "target": "maseval",
+      "label": "都只认能核验的终态"
+    },
+    {
+      "source": "rlvr",
+      "target": "agentobs",
+      "label": "判分故障要留日志"
     }
   ]
 }

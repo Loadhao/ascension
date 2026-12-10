@@ -255,7 +255,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | **AG-09** | ai · `ai/basic/agent/00-when-not-to-agent.md` | 广度 | 拿到一个需求，先判它该做成单次调用、固定 workflow，还是真需要自主循环 | 「什么时候不用」全库零命中；`10-agent-frameworks` 只讲框架选型、不讲任务该不该自主 | done 2026-12-10 · `ai/basic/agent/00-when-not-to-agent.md`（三件套 + 速答行齐）|
 | **AG-10** | ai · `ai/advanced/agent/19-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | done 2026-12-10 · `ai/advanced/agent/19-agent-identity.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 18 顺延为 19）|
 | **AG-14** | ai · `ai/advanced/agent/20-multi-agent-eval.md`（拟） | 深度 | 多 Agent 系统怎么判「搭得对不对」：单 Agent 指标为什么不够、协作失败有哪些可命名的类别 | `tau-bench`/`τ²-bench` 全库零命中；「失败模式」在 `ai` 方向只有 `advanced/agent/01-multi-agent` 一句转述（引书第 10 章，无评测口径）；`intermediate/agent/10-agent-evaluation` 停在单次任务评估 | done 2026-12-10 · `ai/advanced/agent/20-multi-agent-eval.md`（三件套 + 速答行 + 本篇卷齐；落点即拟定的 20 号）|
-| **AG-15** | ai · `ai/advanced/eval/03-rlvr-minimal.md`（拟） | 深度 | 可验证奖励的最小可跑实现：verifier 怎么写、奖励怎么防 hack、单机能不能跑通一步 | `RLVR`/`可验证奖励` 只在 `eval/02-agentic-post-training` 出现（概念与取舍，无可跑实现）；`GRPO` 同篇只到「为什么省掉 value model」 | todo |
+| **AG-15** | ai · `ai/advanced/eval/03-rlvr-minimal.md`（拟） | 深度 | 可验证奖励的最小可跑实现：verifier 怎么写、奖励怎么防 hack、单机能不能跑通一步 | `RLVR`/`可验证奖励` 只在 `eval/02-agentic-post-training` 出现（概念与取舍，无可跑实现）；`GRPO` 同篇只到「为什么省掉 value model」 | done（第十五轮成稿，落点即拟定的 `advanced/eval/03-rlvr-minimal.md`） |
 | **AG-11** | ai · `ai/advanced/agent/18-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | done 2026-12-10 · `ai/advanced/agent/18-agent-latency-budget.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 19 提前到 18，AG-10 随之顺延为 19）|
 | **AG-12** | ai · `ai/advanced/agent/16-coding-agent.md` | 均衡 | 一个会改代码的 Agent，怎么拿上下文、怎么落补丁、怎么靠反馈闭环收敛 | `SWE-bench` 全库零命中；`intermediate/agent/13-computer-use` 讲的是看屏幕操作 GUI | done 2026-12-10 · `ai/advanced/agent/16-coding-agent.md`（三件套 + 速答行齐）|
 | **AG-13** | ai · `ai/advanced/agent/17-voice-agent-runtime.md` | 广度 | 语音 Agent 的运行时契约：实时传输、服务端 VAD、打断时挂起的工具调用怎么收 | `实时语音` 全库零命中；`intermediate/llm/09-voice` 讲三段流水线与延迟账，不含事件流与工具交错 | done 2026-12-10 · `ai/advanced/agent/17-voice-agent-runtime.md`（三件套 + 速答行齐；落点由计划的 19 改为 17，AG-10/AG-11 顺延 18/19）|
@@ -272,14 +272,14 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-13 共 14 条已成稿
 并按纪律接线（本句枚举的是 13 条，写下时候选表 `done` 行亦为 13，「共 14 条」多算一条，
 读数差登记在此、不改旧句以免重写既有措辞；AG-14 已于第十一轮落笔成稿，表内 `done` 现算为 14）。
-AG-15 仍未落笔。落点按「目录内第一个空号」定，
+AG-15 已于第十五轮落笔成稿（`ai/advanced/eval/03-rlvr-minimal.md`），本批候选表内 `done` 现算 15 条、无遗留 todo。落点按「目录内第一个空号」定，
 与计划编号有四处差异：AG-12 由
 `18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
 `17-voice-agent-runtime`，AG-11 由 `19-agent-latency-budget` 提前为
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **30 卷/239 题**，分十四轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+由 1 卷/7 题增至 **31 卷/247 题**，分十五轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
 三篇亦各有 8 题，L2 能力层十五篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
@@ -337,7 +337,7 @@ DWD 与 service account `subject` 三条取文通道全失败、OpenAI 无任何
 ——DCR 从 06-18 的 SHOULD 降到 11-25 的 MAY，引用协议必须带版本号，这条已写成
 正文第八节。**待复算**同 AG-11 一条：AWS 那两个 MCP 条件键与 Anthropic 的
 Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-15
-一条新立候选（AG-14 已于第十一轮成稿），与 L2「19 篇仅 15 篇配卷、余 4 篇」（未配：01 待办规划、
+已于第十五轮成稿销号（AG-14 已于第十一轮成稿），候选表 15 条全部 done、唯一未立案的是「跨 Agent 的知识与记忆共享」那条候选；因此当前缺口收敛为 L2 配卷面「19 篇仅 15 篇配卷、余 4 篇」（未配：01 待办规划、
 13 computer use、18 可测试性、19 检索型全案）。
 
 第十一轮（AG-14 成稿）落 `ai/advanced/agent/20-multi-agent-eval.md`：365 行 / 14 个二级小节，
@@ -449,3 +449,52 @@ java testcontainers 新篇仍未 stage。下一轮最近可取：L2 余 4 篇全
 （`13-computer-use` 80 行、`19-deep-research-agent` 164 行、`18-agent-testing` 183 行、
 `01-todo-planning` 188 行且是 `.mdx`），出题成本高一档但仍是纯出题轮；若要回到「补新知」这条
 主线，得先有 `AG-15` 的取证材料，或立「跨 Agent 的知识与记忆共享」那条未立案候选。
+
+**第十五轮（2026-12-10）——AG-15 销号，L3 首次落到「造模型」侧的实现层**。取点不是再补一篇
+概念篇，而是把 `eval/02-agentic-post-training` 停在「该不该练」的那条链路接到能被照着写的
+颗粒度：verifier 的三种写法、判分器自身的三条工程约束、防黑客的奖励组合、一张卡能跑到哪一步、
+以及 pass@k 之争该怎么读。成稿 `ai/advanced/eval/03-rlvr-minimal.md`（15 个小节），与 02 的分工
+在正文开头写死（那篇答「该不该练、练什么数据、拿什么判」，本篇答「判分器怎么写、会不会把自己
+跑挂、一张卡跑到哪一步」），避免两篇被读成重复。
+
+取证全部走本机一手：五份论文正文（DeepSeekMath / DeepSeek-R1 / Tülu 3 / Yue et al. 2504.13837 /
+反方 2506.14245）与四份实现源（TRL `accuracy_rewards.py` 与 GRPO 文档页、open-r1 的奖励实现与
+`config_demo.yaml`、verl 的 `extract_solution`、open-instruct 的单卡调试脚本）。三条纪律本轮登记：
+
+1. **子代理摘要的作者归属要回读原页**——上一轮的研究子代理把反方论文记作「Yuan et al.」，
+   本轮抓到的正文里同等贡献作者行是 Xumeng Wen / Zihan Liu / Shun Zheng，正文与延伸阅读均已
+   按原页改回；同一条摘要还给出 arXiv 编号缺失，本轮从页面尾部的版本行
+   `arXiv:2506.14245v2 [cs.AI] 02 Oct 2025` 取到编号，上一版写的「编号未核到、只给标题」随之删除。
+2. **路径不写死在自己没二次确认过的地方**——本轮两次抓取中 open-r1 奖励实现的确切目录
+   （`src/open_r1/rewards.py` 还是 `src/open_r1/utils/rewards.py`）未取到 200 回执（后者 404、
+   前者超时），verl 侧则是 `verl/utils/reward_score/gsm8k.py` 已 404、函数体在 `reward_loop/`
+   一路下取到，而网络随后超时无法二次确认最终层级。故正文一律按**函数名与文件名**引用
+   （`extract_solution` / `accuracy_rewards.py` / `rewards.py`），并把这两条不可指认写进
+   「本篇不写的东西」，不给读者一条会 404 的路径。
+3. **一条容易被写反的准确性陷阱**——DeepSeekMath 的 RL 阶段用的是**训练出来的奖励模型**
+   （原文 4.2「We train our initial reward model based on the DeepSeekMath-Base 7B」），
+   规则判分是 R1/Tülu 3 那条线；两件事在二手材料里被高频合并成「GRPO = 可验证奖励」。
+   本轮把它单独设成一个小节，并让 `rlvr-p02` 专门考这条。
+
+新形状一条：**L3 的实现级笔记首次以「代码块 + 官方日志原文」而非结论句支撑考点**——
+`GRADE_TIMEOUT = 30` 那条分支（标准答案不可解析→跳过，判分超时→记 0 并重启判分进程）
+在站内是第一次被写清，也是最容易被读者默认「两者都跳过」的地方，故 `rlvr-p03` 与题库
+`ai-rlvr-072` 双点覆盖。图谱侧新增 1 节点 4 条边（`posttrain→rlvr`、`rlvr→sandbox`、
+`rlvr→maseval`、`rlvr→agentobs`），relate 两题的邻居全部走这批新边；三清单复算时
+`rlvr` 前缀跨 `src/data/papers/*.json` 现算 0 撞号，8 题题面与 762 题全局题库 0 重合
+与 762 题全局题库的题面侧重合现算取**纯中文最长 11 字**
+（`rlvr-p03` 题干「解析不出来与单条判分超」撞上本轮新入库的 `ai-rlvr-072`，未触 12 字红线，
+但已登记为「同一事实被两处考」的最近邻，下轮再写判分分支时先读这两题）；另有一条
+**讲解↔讲解共享**：两处讲解各自引用同一句英文日志原文（规范化后 39 字符），按既有口径
+「两句讲解各自引用同一句正文属可接受的教学冗余」只计数不判红。规范化含 ASCII 时最长公共段
+是「：DeepSeekMath」这类同域必撞标识符，非考点重合。
+
+现算收尾读数：`src/data/papers/ai.json` 30→**31 卷/247 题**，全站本篇卷 49→**50 卷/388 题**；
+带 multiple 的卷 23→**24 卷**（18 卷各 1 道、6 卷各 2 道），余 7 卷只用单选/判断；
+`intermediate/agent` 已配卷宿主仍为 **15 篇**、余 **4 篇**（本轮增的是 L3 新笔记的卷，不动 L2 面）。
+验证：`pnpm build` 772 页 exit 0（+1 即本篇），`pnpm verify:docs` 48 项全绿 exit 0
+（第 1 项 4 文件/50 卷、第 2 项 388 个题 id、第 8 项 762 题参与比对、空转守卫读数不变
+「方向 33｜已有卷 4｜存量待补 29」）。他人未提交的 linux/python 两篇改动与 java
+testcontainers 新篇全程未 stage。下一轮最近可取：L2 余 4 篇纯出题轮，
+`13-computer-use`（80 行）最短、先出它；若要再补 L3 新知，需先立「跨 Agent 的知识与记忆共享」
+那条未立案候选，或按 §1 只登记不做。
