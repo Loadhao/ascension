@@ -979,8 +979,115 @@
         1,
         2
       ],
-      "hint": "第 4 项把 V1 的形状安到了 V2 上：V2 是文件持久化（tasks 目录下每个任务一份 json）、blockedBy 依赖图、proper-lockfile 并发锁、四个独立工具 Create/Get/Update/List，再挂 TaskCreated 与 TaskCompleted 两个 hooks；内存 AppState 退出清空、平铺列表、无锁、一个 TodoWrite，那才是 V1。第 5 项正好说反——本篇的关键洞察是 todo_write 不给 Agent 增加任何执行能力，它不能读文件也不能跑命令，增加的是规划能力，dispatch 照旧按工具名走同一张映射表。前三项是本篇对源码的核查结论：三轮 nag 只活在教学版，CC 里最接近的一条针对的是「清单全绿却没有任何验证项」这种状态。",
-      "difficulty": 4
+      "hint": "第 4 项把 V1 的形状安到了 V2 上：V2 是文件持久化（tasks 目录下每个任务一份 json）、blockedBy 依赖图、proper-lockfile 并发锁、四个独立工具 Create/Get/Update/List，再挂 TaskCreated 与 TaskCompleted 两个 hooks；内存 AppState 退出清空、平铺列表、无锁、一个 TodoWrite，那才是 V1。第 5 项正好说反——本篇的关键洞察是 todo_write 不给 Agent 增加任何执行能力，它不能读文件也不能跑命令，增加的是规划能力，dispatch 照旧按工具名走同一张映射表。前三项是本篇对源码的核查结论：三轮 nag 只活在教学版，CC 里最接近的一条针对的是「清单全绿却没有任何验证项」这种状态。"
+    },
+    {
+      "id": "ai-serving-057",
+      "noteId": "ai/advanced/agent/13-agent-serving",
+      "type": "single",
+      "difficulty": 5,
+      "q": "把一个跑 8 分钟的 Agent 循环搬上多实例服务端，按本篇的交付面设计，下列理解正确的是？",
+      "options": [
+        "同一会话要保证单写者：租约给推进权且带 TTL 可续租，写回还要带版本条件（CAS）——只有租约挡不住停顿或分区后醒来的旧 holder；取消是写一个标志位由循环在安全点检查收尾，而不是从外部强杀线程",
+        "执行就跑在接入层的请求线程里，再靠长连接不断开撑住任务；客户端一断这条任务本就该失败，重跑一遍是最省事的恢复方式",
+        "有了带 TTL 的租约就无需写回版本条件：租约没过期时旧 holder 一定已经死透，不会有两个实例同时写同一条时间线",
+        "预算与轮次等任务结束后统一统计一次即可，避免每轮判定带来的开销；重放时对已人工审批过的危险动作重新问一次人更安全"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确。第 2 项把「连接」和「执行」焊死在一起，正是本篇要拆开的东西——接入层只做鉴权与入队，读面订阅可回放的事件日志，断线靠事件序号续传；「重跑一遍」也不成立，上一轮已经改过的文件与发过的消息不能二次副作用，恢复只能落在轮次边界的检查点上。第 3 项错在把租约当充分条件：GC 停顿、时钟漂移、网络分区都会让自认为还持有租约的旧 holder 醒过来继续写，所以写回的版本条件是最后一道闸。第 4 项两个方向都说反：账本要在每轮结束时判定，等结束再统计等于没有刹车；人工审批的结论必须落进事件日志，重放时直接读结论而不是再问一次人。"
+    },
+    {
+      "id": "ai-a2a-058",
+      "noteId": "ai/advanced/agent/15-agent-interop-a2a",
+      "type": "single",
+      "difficulty": 5,
+      "q": "要把一个目标委托给外部团队的 Agent，按本篇对 A2A 规范的梳理，下列理解正确的是？",
+      "options": [
+        "Task 是九态且含「等人」的两个态，产物走 Artifact 与过程 Message 分开，Part 必须四选一不混合",
+        "A2A 是 MCP 的升级版：工具注册换成 Agent 注册后，卡片路径沿用 /.well-known/agent.json 即可",
+        "流式通道会把对端模型的 token 逐字吐回，所以调用方不必再用 GetTask 做断线兜底",
+        "同一进程内的多 Agent 分工也应改走 A2A，用 taskId 状态机替掉子代理与自家消息总线以求统一"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：v1.0 的 TaskState 有 9 个带前缀枚举，其中 COMPLETED/FAILED/CANCELED/REJECTED 为终止态，INPUT_REQUIRED 与 AUTH_REQUIRED 承认任务中途要人补信息或授权；Artifact 的定义就是 represent task outputs，与聊天过程分离；Part 规范要求 MUST contain exactly one of text、raw、url、data。第 2 项两处错：agent.json 是 Google 主导期的旧写法，v1.0 规范取值以 agent-card.json 为准；且两者是互补而非取代，官方首页原话是 MCP 连接工具与数据、A2A 连接其他 Agent，Use both。第 3 项错在事件粒度：流式只有 TaskStatusUpdateEvent 与 TaskArtifactUpdateEvent 两类，传的是任务状态与产物，不是对端的原始输出流。第 4 项是本篇第六节标明的编者判断——同进程用子代理就够，加一层协议只增故障面，A2A 的主场是跨组织、跨语言、不可信对端。"
+    },
+    {
+      "id": "ai-posttrain-059",
+      "noteId": "ai/advanced/eval/02-agentic-post-training",
+      "type": "single",
+      "difficulty": 5,
+      "q": "想用自家 Harness 攒下的轨迹对模型做后训练，按本篇核实过的论文口径，下列正确的是？",
+      "options": [
+        "GRPO 的关键是不要 value model、用同题采样出的组内分数估基线算相对优势，并把 KL 直接加进 loss 而非塞进 reward",
+        "pass^k 与 pass@k 是同一指标的两种写法，都衡量 k 次尝试里至少成功一次的概率",
+        "R1 在大尺度强化学习里主推过程奖励模型，因为它能精确到每一步、天然免疫 reward hacking",
+        "该不该练模型先看预算：只要私有知识多就该练，RAG 只是省钱替代，练完权重就自带知识"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：DeepSeekMath 原文说 GRPO foregoes the value model、从 group scores 估基线，R1 的相对优势就是组内均值减标准差那一步；另一处常被忽略的改动是 KL 直接进 loss——R1 附录 A.3 的理由是放进 reward 会隐式惩罚不断累计的长度、抑制回答变长。第 2 项把两个方向相反的指标混了：pass@k 是 k 次里至少成一次，τ-bench 定义的 pass^k 是 k 次独立尝试全部成功的概率，论文用后者正是为了暴露抖动。第 3 项与原文相反：R1 明确 abstain from applying neural reward models 并单列 Reward Hacking 一节，附录 G.2 还判 PRM 不划算。第 4 项错在判据：本篇第一节给的门槛是「私有知识走 RAG、工具选错改描述、流程漏步骤改 Harness」，这三类问题练权重也解决不了。"
+    },
+    {
+      "id": "ai-sandbox-060",
+      "noteId": "ai/advanced/agent/12-tool-sandbox",
+      "type": "single",
+      "difficulty": 5,
+      "q": "要给 Agent 加一层工具执行隔离，按本篇核实的官方文档口径，下列理解正确的是？",
+      "options": [
+        "gVisor 的原则是系统调用绝不透传宿主、逃逸要同时打穿 Sentry 与宿主内核；但它不防硬件侧信道，且沙箱内 cgroup 只做记账不做限额强制",
+        "Firecracker 自带容器运行时与出站流量过滤，接上编排就能直接当多租户沙箱用",
+        "把厂商 Key 以固定环境变量名传进沙箱即可，只要模型不把它打印出来就不会泄露",
+        "上了沙箱之后权限闸门可以省掉，seccomp 会替你挡住「不该做」的业务动作"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：gVisor 官方定义自己是 application kernel 而非 syscall filter，核心原则是 never passes through any system call to the host，安全模型页同时列出不防护的三类，其中包含硬件侧信道，故不同客户负载应跑在不同 sandbox；兼容性页另写明沙箱内 cgroup 只做 accounting、限额要打在宿主 cgroup 上。第 2 项两条都反：Firecracker 不是容器运行时（编排与镜像要自己接），且官方原文是 does not perform any network traffic filtering，出站过滤必须做在宿主。第 3 项正是本篇第五节的主张——模型完全能把环境变量写进文件再由工具输出，三家托管平台与 Claude Code 的官方形状都是占位符进沙箱、真值只在出口按域名注入、回显再反向脱敏。第 4 项混淆了两种职责：沙箱管半径（真做了能伤到哪），闸门管意图（该不该做），「不许删生产库」永远不会由 seccomp 表达。"
+    },
+    {
+      "id": "ai-agenttest-061",
+      "noteId": "ai/intermediate/agent/18-agent-testing",
+      "type": "multiple",
+      "difficulty": 5,
+      "q": "关于给 Agent Harness 写测试，按本篇核实到的官方文档，下列哪些说法成立？（多选）",
+      "options": [
+        "Anthropic 官方在两处写明 temperature 为 0.0 时结果仍不完全确定、相同输入可能给出不同输出，因此不能把确定性当成测试前提",
+        "LangChain 官方单测配方里 GenericFakeChatModel 不实现 bind_tools，示例靠子类补一行才接得上 create_agent",
+        "Inspect AI 的 Scoring Policy 用 Score.unscored() 把「跑挂了」与「答错了」分开，避免基础设施故障污染模型分数",
+        "录 cassette 时把 authorization 原样存进仓库最省事，回放时人记得别提交就行",
+        "把最终回答的整段文案写进断言最稳，能同时守住措辞与逻辑"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "hint": "第 1、2、3 项成立。第 4 项错在方向：官方集成测试配方要求用 vcr_config 的 filter_headers 与 filter_query_parameters 把 authorization、x-api-key、api_key、key 洗成占位值，cassette 会进仓库，靠人记得等于没做。第 5 项与本篇断言纪律相反：断言要落在结构、轨迹与终态上，整段文案写进断言会在改提示时误红、在模型换版时假绿，只断必须出现的锚点（订单号、文件名、错误码）。补一句第 1 项的分量：连 OpenTelemetry 给 gen_ai.request.seed 的语义都只是 more likely to return same result，「更可能」不等于「一定」，所以采样型断言要按通过率判分而不是单次判分。"
+    },
+    {
+      "id": "ai-stream-062",
+      "noteId": "ai/intermediate/agent/17-streaming-interrupt",
+      "type": "multiple",
+      "difficulty": 5,
+      "q": "把一个 Agent 的回答做成流式并支持中断，按本篇核对的官方文档，下列哪些成立？（多选）",
+      "options": [
+        "content_block_start 里 tool_use 的 input 空对象只是占位，真值由 input_json_delta 的 partial_json 字符串碎片拼出来，最终 input 恒为对象",
+        "两家都没有 SSE 级的 resume；Anthropic 文档给的恢复是语义续写，且 tool_use 与 thinking 块无法部分恢复",
+        "OpenAI 的 delta.tool_calls 里 index 是 required 字段而 id/name/arguments 可选，不按 index 分槽会把并行调用拼成一坨",
+        "Anthropic 提供服务端取消端点，客户端 close() 之后模型一定停止生成并且不再计费",
+        "打开 eager_input_streaming 只是延迟更低，参数 JSON 的合法性仍由服务端保证"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "hint": "第 1、2、3 项成立。第 4 项两处都越界：Messages API 文档里没有服务端取消端点，SDK 的 close() 只是关闭响应并释放连接；断连后服务端是否停止生成、是否继续计费，两家均无官方说明，因此不能写进成本假设——真正省钱的闸是 Harness 自查取消标志位、停止发起下一次调用。第 5 项说反了：默认行为是服务端缓冲并校验每个 key/value 后再切块下发，而 eager_input_streaming 会跳过缓冲与校验，官方明确可能收到残缺甚至非法的 JSON，max_tokens 还会截断参数；配套做法是解析失败时回 tool_result 并带 is_error 与 INVALID_JSON，把它当一次可恢复的工具错误。"
     }
   ]
 }

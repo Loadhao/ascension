@@ -2208,6 +2208,8 @@ export default defineConfig({
                         { label: 'Agent 可观测性：给非确定性系统装仪表盘', link: '/ai/intermediate/agent/14-agent-observability/' },
                         { label: '企业知识库：RAG 落地全流程', link: '/ai/intermediate/agent/15-knowledge-base/' },
                         { label: '工具集设计：粒度、描述与错误返回', link: '/ai/intermediate/agent/16-tool-design/' },
+                        { label: '流式与中断', link: '/ai/intermediate/agent/17-streaming-interrupt/' },
+                        { label: 'Agent 代码的可测试性', link: '/ai/intermediate/agent/18-agent-testing/' },
                       ],
                     },
                   ],
@@ -2222,6 +2224,7 @@ export default defineConfig({
                       items: [
                         { label: '概览', link: '/ai/advanced/eval/' },
                         { label: '评测与对齐', link: '/ai/advanced/eval/01-evaluation-align/' },
+                        { label: 'Agentic 后训练', link: '/ai/advanced/eval/02-agentic-post-training/' },
                       ],
                     },
                     {
@@ -2240,6 +2243,9 @@ export default defineConfig({
                         { label: '综合 Harness', link: '/ai/advanced/agent/09-comprehensive-agent/' },
                         { label: 'Agent 框架版图', link: '/ai/advanced/agent/10-agent-frameworks/' },
                         { label: 'OpenClaw 个人助理', link: '/ai/advanced/agent/11-openclaw/' },
+                        { label: '工具执行沙箱', link: '/ai/advanced/agent/12-tool-sandbox/' },
+                        { label: 'Agent 服务化', link: '/ai/advanced/agent/13-agent-serving/' },
+                        { label: 'A2A 互操作', link: '/ai/advanced/agent/15-agent-interop-a2a/' },
                       ],
                     },
                   ],

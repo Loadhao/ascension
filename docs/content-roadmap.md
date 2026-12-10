@@ -210,8 +210,60 @@ K8s×JVM 之后的容量与弹性联动、单元化落地细节。
   k8s 零覆盖），第二题（停机预算相加）入 d 类。
   未采纳的未核实数字：探针三参数默认值、cAdvisor 指标名、JVM 按核数算
   GC 线程的具体公式——均改为"查当前版本"或只给机制不给数字。
+- 2026-12-10 · 用户定向「补充更多 Agent 开发知识库，从小白到大神之路」，
+  新增 **§7 AG 批次（8 条）**：`ai` 方向机制侧已厚，缺口在「把 Agent 当软件
+  系统交付」这条线（交互运行时、可测试性、沙箱、服务化、工具供应链、互操作、
+  Agentic 后训练、检索型全案）。勘察证据为现算零命中关键词，逐条附在表内。
 
 > **B1 已清空 → 触发 §0 规则 3 的复评。** 复评结论：B2 不自动展开，
 > §5 的三项待裁决（D7 工程方法论与 DDD 归属、这 12 篇是否补 `core` 星标、
 > B2 是否逐条细化）**均需用户拍板后才动**；在此之前，A 车道按配方
 > 退回脚本候选池（`scripts/evolution-candidates.mjs`），不再从本文件取点。
+
+## 7. Agent 开发能力地图与 AG 批次（用户 2026-12-10 定向）
+
+用户定向「补充更多 Agent 开发知识库，从小白到大神之路」，故为本方向另开一批。
+`ai` 方向现有 53 篇（foundation 8 · basic/agent 5 · llm 13 · intermediate/agent 16 ·
+advanced/agent 11 · eval 1 · 方向页与分类页另计），**机制侧（循环/工具/权限/规划/
+上下文/记忆/RAG/MCP/子代理/团队）已相当厚**，本批不重复；缺口集中在
+**把 Agent 当成一个软件系统来交付**的那几条线。
+
+阶梯与判定（判据同 §0：看主题有无专篇，不看篇数）：
+
+| 阶段 | 读者要能做到 | 现有覆盖 | 缺口 |
+| --- | --- | --- | --- |
+| L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/01~05` | 齐 |
+| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~16` | **交互运行时（流式/取消/人在环）**、**可测试性** |
+| L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` | 齐 |
+| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 仅 `10-agent-frameworks` 提了一句「沙箱/多租户」 | **沙箱执行**、**服务化与并发**、**工具供应链安全**、**互操作** |
+| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01` | **Agentic 后训练（SFT traces → 可验证奖励 RL）** |
+
+**AG 批次（当前 8 条，优先级自上而下）**。证据为 2026-12-10 现算：
+在 `src/content/docs` 全库对关键词做大小写不敏感检索，「零命中」即全站无专篇专节。
+
+| ID | 方向 · 落点 | 轴 | 教学问题 | 证据（现算关键词） | 状态 |
+| --- | --- | --- | --- | --- | --- |
+| **AG-01** | ai · `ai/intermediate/agent/17-streaming-interrupt.md` | 广度 | 模型逐 token 吐、工具边跑边报、用户中途按停——事件怎么设计、断流怎么恢复、审批怎么把循环暂停住 | `人在环` 全库零命中；`HITL` 仅 `spring-ai/advanced/mcp/01` 命中；`ai` 方向内无 SSE 事件流专节 | done 2026-12-10 · `ai/intermediate/agent/17-streaming-interrupt.md`（三件套 + 速答行齐）|
+| **AG-02** | ai · `ai/intermediate/agent/18-agent-testing.md` | 广度 | Agent 输出不确定，怎么写出敢改敢发版的测试 | `record-replay` 全库零命中；`mock` 在 `ai` 方向零命中；`02-pytest` 讲的是通用 Python | done 2026-12-10 · `ai/intermediate/agent/18-agent-testing.md`（三件套 + 速答行齐）|
+| **AG-03** | ai · `ai/advanced/agent/12-tool-sandbox.md` | 广度 | Agent 要跑任意 shell 和代码，隔离边界画在哪一层、代价是什么 | `Firecracker`/`gVisor` 全库零命中；`沙箱` 在 `ai` 方向只有 4 处顺带提及（`05-guardrails`、`10-agent-frameworks`、`11-openclaw`、`13-computer-use`）均无实现级内容 | done 2026-12-10 · `ai/advanced/agent/12-tool-sandbox.md`（三件套 + 速答行齐）|
+| **AG-04** | ai · `ai/advanced/agent/13-agent-serving.md` | 广度 | 一百个用户同时挂着一个跑了 8 分钟的 Agent，服务端怎么接、怎么不炸、怎么不亏 | `多租户` 在 `ai` 方向零命中（仅 `distributed/26` 与 `spring-ai` 顺带）；Agent 侧会话状态/并发/幂等无专篇 | done 2026-12-10 · `ai/advanced/agent/13-agent-serving.md`（三件套 + 速答行齐） |
+| **AG-05** | ai · `ai/advanced/agent/14-tool-supply-chain.mdx` | 广度 | 装一个第三方 MCP server 到底把什么交给了它 | `工具投毒` 全库零命中；`05-guardrails` 讲的是注入攻击面，不含生态信任 | todo |
+| **AG-06** | ai · `ai/advanced/agent/15-agent-interop-a2a.md` | 广度 | Agent 之间怎么互相发现与委托任务，和 MCP 谁管谁 | `A2A`/`agent card` 全库零命中；`08-mcp` 只讲工具侧 | done 2026-12-10 · `ai/advanced/agent/15-agent-interop-a2a.md`（三件套 + 速答行齐） |
+| **AG-07** | ai · `ai/advanced/eval/02-agentic-post-training.md` | 广度 | 拿自家 Agent 的成功轨迹去练模型，最小可行路线是什么、什么时候根本不该练 | `GRPO`/`后训练`/`agentic RL` 全库零命中；`04-lora` 只到原理、`eval/01` 只到 RLHF 概念 | done 2026-12-10 · `ai/advanced/eval/02-agentic-post-training.md`（三件套 + 速答行齐） |
+| **AG-08** | ai · `ai/intermediate/agent/19-deep-research-agent.mdx` | 均衡 | 一个「查资料写到能引用」的 Agent 是怎么把检索、分支、汇总、引用缝起来的 | `Deep Research` 全库零命中；`11-rag-advanced` 停在单次召回质量 | todo |
+
+三条落地纪律（沿用 §5 与 B1 的做法）：
+
+1. 每篇同轮配齐「三件套 + 速答行」：侧边栏注册、`src/data/graphs/ai.json`
+   节点与边、`src/data/quiz/ai.json` 首题（难度 ≥4）、
+   `guide/interview-cheatsheet.md` 的 `## AI 与大模型` 加行；
+2. **不加 `core: true`**（§5 待裁决项 2 未拍板）；
+3. 外部事实一律核官方文档后落地，核不实的数字不写进正文——本批八条
+   API/产品细节多（事件名、内核机制、参数默认值），口述印象一律不进站。
+
+落地进度（2026-12-10）：AG-01/02/03/04/06/07 六篇已成稿并按纪律接线，
+`pnpm build` 763 页、`pnpm verify:docs` 48 项全绿。核不实而**主动不写**的
+内容登记在此，免得下轮又去补：OpenAI `seed` 的逐字口径、 Daytona 关于
+Firecracker 的厂商说法、Anthropic 取消后是否计费、Hugging Face
+OpenEnv/TRL 的实现细节。余 AG-05（工具供应链信任）与 AG-08（检索型
+Agent 全案）两条。

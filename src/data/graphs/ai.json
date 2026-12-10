@@ -334,6 +334,42 @@
       "label": "评测与对齐",
       "href": "/ai/advanced/eval/01-evaluation-align/",
       "group": "应用"
+    },
+    {
+      "id": "serving",
+      "label": "Agent 服务化",
+      "href": "/ai/advanced/agent/13-agent-serving/",
+      "group": "应用"
+    },
+    {
+      "id": "a2a",
+      "label": "A2A 互操作",
+      "href": "/ai/advanced/agent/15-agent-interop-a2a/",
+      "group": "应用"
+    },
+    {
+      "id": "posttrain",
+      "label": "Agentic 后训练",
+      "href": "/ai/advanced/eval/02-agentic-post-training/",
+      "group": "进阶"
+    },
+    {
+      "id": "sandbox",
+      "label": "工具执行沙箱",
+      "href": "/ai/advanced/agent/12-tool-sandbox/",
+      "group": "应用"
+    },
+    {
+      "id": "agenttest",
+      "label": "Agent 可测试性",
+      "href": "/ai/intermediate/agent/18-agent-testing/",
+      "group": "应用"
+    },
+    {
+      "id": "stream",
+      "label": "流式与中断",
+      "href": "/ai/intermediate/agent/17-streaming-interrupt/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -669,6 +705,121 @@
       "source": "halluc",
       "target": "semcache",
       "label": "降低重复调用的幻觉暴露"
+    },
+    {
+      "source": "comprehensive",
+      "target": "serving",
+      "label": "从单机到多人"
+    },
+    {
+      "source": "guardrails",
+      "target": "serving",
+      "label": "硬上限搬上服务端"
+    },
+    {
+      "source": "tokencost",
+      "target": "serving",
+      "label": "预算账本"
+    },
+    {
+      "source": "serving",
+      "target": "frameworks",
+      "label": "生产外围自查"
+    },
+    {
+      "source": "mcp",
+      "target": "a2a",
+      "label": "一竖一横"
+    },
+    {
+      "source": "multiagent",
+      "target": "a2a",
+      "label": "跨组织版本"
+    },
+    {
+      "source": "serving",
+      "target": "a2a",
+      "label": "长任务与待人工态"
+    },
+    {
+      "source": "eval",
+      "target": "posttrain",
+      "label": "从评模型到练模型"
+    },
+    {
+      "source": "lora",
+      "target": "posttrain",
+      "label": "SFT 阶段的低成本路线"
+    },
+    {
+      "source": "serving",
+      "target": "posttrain",
+      "label": "环境即 rollout 集群"
+    },
+    {
+      "source": "ageval",
+      "target": "posttrain",
+      "label": "pass^k 一致性"
+    },
+    {
+      "source": "guardrails",
+      "target": "sandbox",
+      "label": "防线里那层隔离"
+    },
+    {
+      "source": "permission",
+      "target": "sandbox",
+      "label": "闸门管意图 沙箱管半径"
+    },
+    {
+      "source": "worktree",
+      "target": "sandbox",
+      "label": "从目录到内核边界"
+    },
+    {
+      "source": "sandbox",
+      "target": "serving",
+      "label": "执行隔离线"
+    },
+    {
+      "source": "ageval",
+      "target": "agenttest",
+      "label": "快闸与慢闸"
+    },
+    {
+      "source": "comprehensive",
+      "target": "agenttest",
+      "label": "机制逐个验"
+    },
+    {
+      "source": "agenttest",
+      "target": "posttrain",
+      "label": "pass^k 与缓存"
+    },
+    {
+      "source": "agenttest",
+      "target": "sandbox",
+      "label": "一次性现场"
+    },
+    {
+      "source": "agentloop",
+      "target": "stream",
+      "label": "一次回答的形状"
+    },
+    {
+      "source": "permission",
+      "target": "stream",
+      "label": "人在环挂起"
+    },
+    {
+      "source": "recovery",
+      "target": "stream",
+      "label": "断流续写"
+    },
+    {
+      "source": "stream",
+      "target": "serving",
+      "label": "事件序号与续传"
     }
   ]
 }
