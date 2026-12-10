@@ -234,7 +234,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | 阶段 | 读者要能做到 | 现有覆盖 | 缺口 |
 | --- | --- | --- | --- |
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
-| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；**本层 19 篇已全部配上本篇卷**（第十六/十七轮收掉最后四篇：13 视觉、18 可测试性、01 待办规划、19 检索型全案），本层配卷面缺口清空，余量转到 L3 协作层的 12 篇未配卷（`advanced/agent/01~11` 与 `15`） |
+| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；**本层 19 篇已全部配上本篇卷**（第十六/十七轮收掉最后四篇：13 视觉、18 可测试性、01 待办规划、19 检索型全案），本层配卷面缺口清空，余量转到 L3 协作层（第十八~二十轮已收 6 篇，现余 **6 篇**未配卷：`advanced/agent/04`、`05`、`06`、`07`、`08`、`09`） |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补）+ 第十一轮 `20-multi-agent-eval`（**多 Agent 的评测与失败模式**已成稿，AG-14 销号） | 本层下一处可勘察的缺口：**跨 Agent 的知识与记忆共享**（`shared memory`/`知识共享`/`scratchpad` 在 `ai` 方向零命中，`05-agent-teams` 只给了「协调不需要共享内存，异步消息就够了」这句立场，没展开何时该共享）→ 未立候选，待勘察 |
 | L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget`、`19-agent-identity` | 四条（沙箱 / 服务化 / 供应链 / 身份）已齐，**本层缺口清空**；余量转为「每篇配本篇卷」 |
 | L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）、可验证奖励最小实现已落（AG-15）；本层余量转为 `advanced/eval/01` 与 `advanced/eval/02` 两篇未配本篇卷 |
@@ -583,3 +583,45 @@ OpenClaw 个人 AI 助理 / A2A 协议：Agent 之间怎么互相发现与委托
 `06-team-protocols` 232、`02-task-system` 264、`03-background-tasks` 265、
 `07-autonomous-agents` 270、`04-cron-scheduler` 272）与 L5 的 `advanced/eval/01`、`02` 两篇；
 新知侧仍未立案的那条是「跨 Agent 的知识与记忆共享」。
+
+第二十轮（纯出题轮，L3 再收二）：`tsk-p01~p08` 挂 `advanced/agent/02-task-system`、
+`bgt-p01~p08` 挂 `advanced/agent/03-background-tasks`，L3 未配卷由 8 篇减为 **6 篇**。
+relate 各 1 题、全挂既有边（`subagent → tasksystem`「目标变任务图」、
+`background → cron`「定时触发」），未新增图谱边。本轮现算出一处新形状并据此定处置：
+`02` 与 `03` **互为邻居**（`tasksystem → background` 那条边），若两卷各引对方一次，
+同一对笔记就会出两条镜像题，故各卷只取自己那条**方向唯一**的边（tsk 卷引上游 subagent、
+bgt 卷引下游 cron），把 task↔background 这条边留作后续可挂的余量。两题都取「说反分工」
+的判断口径：owner 记的是谁在做、不是给子任务换干净上下文；后台化只挪走等待、
+不产生按时间表自己工作的能力。
+
+判红一条如实记：`bgt-p05` 首版把正文原句「每种有自己的注册、生命周期和通知机制」
+**同时**当引文与多选正确项，被第 6 项判「正确项[1]照抄引文」红——修法不是换引文，
+而是把该事实改写进干扰项的反命题（「七种各写一套注册、生命周期与通知，而不是共用一个通道」），
+原句只留作引文。这是第十八轮那条口径的第二种触发形状：**多选的正确项最容易顺手抄原句**。
+
+小节侧沿用上一轮定的取向：宿主标题含 `\_` 转义记号的一律不选（02 篇四个工具小节
+`create_task`/`can_start`/`claim_task`/`complete_task`、03 篇三个函数小节
+`should_run_background`/`start_background_task`/`collect_background_results`），
+只取无记号标题，避开第 268 轮那条「section 逐字命中 vs 纯文本渲染」未裁决口径；
+代价是两篇 37 个小节标题里有 7 个被绕开（约五分之一），取点集中在数据结构、状态机、
+锁机制、线程模型、看门狗、并发限制、七种类型与要点备忘。
+
+三清单复算读数（照 `quiz/*.json` + `papers/*.json` + `interview/*.json` 现算）：
+全局题库已有 `ai-task-014`、`ai-claimlock-032`、`ai-bg-015`、`ai-bgjudge-033` 四题
+压在两篇的「相对 TodoWrite 升级」「防重复认领」「tool_use 配对」「怎么判断该不该丢后台」
+四个面上，本轮十六题的题面一律不撞（第 8 项 762 题比对 0 命中）。**但「整面首次被考」
+只在 03 篇成立**：`停滞`/`看门狗`/`七种`/`monitor_mcp`/`MAX_TOOL_USE_CONCURRENCY`/`fs.watch`
+六个串在 ai 方向三处题目字段里现算 0 命中，属站内首次被任何题考到；02 篇侧则要更正一句
+——`高水位`/`TOCTOU`/`unassign` 三个串已在 `ai-claimlock-032` 的字段里出现过、
+`isTodoV2Enabled` 已在 `ai-todoccv2-056` 出现过，故 `tsk-p03`/`p04`/`p05` 不是首次吃到，
+只是把这三条从「附在别的题的字段里」变成「独立成题并有自己的小节与引文」。
+另两条整面留空不碰：`tool_use` 配对与后台判断主路径（各已被一题全局题吃下）。
+
+现算收尾读数：`src/data/papers/ai.json` 39→**41 卷/331 题**，全站本篇卷 58→**60 卷/472 题**。
+验证：`pnpm build` 772 页 exit 0、`pnpm verify:docs` 48 项全绿 exit 0（第 2 项 472 个题 id、
+第 8 项 762 题参与比对、空转守卫「方向 33｜已有卷 4｜存量待补 29」不变）；
+`git diff --stat` 对 `src/data/papers/ai.json` 纯增 303 行 0 删除。他人未提交的 linux/python
+两篇与 java testcontainers 新篇全程未 stage。下一轮最近可取：L3 余 6 篇
+（`05-agent-teams` 218、`08-worktree-isolation` 215、`09-comprehensive-agent` 219、
+`06-team-protocols` 232、`07-autonomous-agents` 270、`04-cron-scheduler` 272）与 L5 的
+`advanced/eval/01`、`02` 两篇；新知侧「跨 Agent 的知识与记忆共享」仍未立案。
