@@ -660,7 +660,7 @@ Claude Code 的 memory/sub-agents/sessions、LangGraph persistence 与 memory、
 CrewAI memory、AutoGen teams 六处官方原句已取到），下一轮按四处同步立案成稿。
 
 第二十二轮（新知立案成稿 + L3 再收一）：`advanced/agent/21-shared-knowledge.md` 落稿
-247 行 / 14,199 字节 / 2,827 汉字 / 12 个小节，把 `05-agent-teams` 那句「协调不需要共享内存」
+246 行 / 14,199 字节 / 2,827 汉字 / 12 个小节，把 `05-agent-teams` 那句「协调不需要共享内存」
 的立场展开成可回答的工程问题——两条通道（指令向下广播、经验不向下广播）、四类载体按时间尺度
 分工（消息收件箱 / 产出物加引用 / 语义库 / 协议层 Task-Artifact）、共享对话历史 ≠ 共享语义记忆、
 黑板架构 1986 年踩过的三条老代价与对应防线（写冲突→归属单写者、无主膨胀→索引与正文分离、
