@@ -1,0 +1,29 @@
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_f5743c1a507505 599-602
+  s_8b4a2a9f7f4e67::t_1b02d71c985f7c 598
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_b3255ce8e657ff 280
+  s_8b4a2a9f7f4e67::t_5b479c044e7476 237
+  s_8b4a2a9f7f4e67::t_2afe447a7cdbdb 293-300
+  s_8b4a2a9f7f4e67::t_a9d05e17e7aa8a 283-285
+  s_8b4a2a9f7f4e67::t_78d7423aee11ab 302
+  s_8b4a2a9f7f4e67::t_fb1572351ff2ef 333-334
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_06f1f79b1e5d81 3124-3427
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "59af5f676443f268091dbc81664a325164ef6972",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
