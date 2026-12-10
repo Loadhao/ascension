@@ -436,6 +436,18 @@
       "label": "变更上线与回滚",
       "href": "/ai/advanced/agent/22-agent-rollout/",
       "group": "应用"
+    },
+    {
+      "id": "durable",
+      "label": "可恢复执行",
+      "href": "/ai/advanced/agent/23-durable-execution/",
+      "group": "应用"
+    },
+    {
+      "id": "hitl",
+      "label": "人在环路审批流",
+      "href": "/ai/advanced/agent/24-human-in-the-loop/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -1151,6 +1163,66 @@
       "source": "rollout",
       "target": "budget",
       "label": "影子跑先算成本账"
+    },
+    {
+      "source": "serving",
+      "target": "durable",
+      "label": "检查点背后的执行模型"
+    },
+    {
+      "source": "background",
+      "target": "durable",
+      "label": "后台任务崩了要能接管"
+    },
+    {
+      "source": "tasksystem",
+      "target": "durable",
+      "label": "恢复靠持久状态不靠内存"
+    },
+    {
+      "source": "sharedmem",
+      "target": "durable",
+      "label": "历史只留引用才不膨胀"
+    },
+    {
+      "source": "durable",
+      "target": "hitl",
+      "label": "最长的一次等待是等人"
+    },
+    {
+      "source": "permission",
+      "target": "hitl",
+      "label": "从该不该问到问完之后"
+    },
+    {
+      "source": "guardrails",
+      "target": "hitl",
+      "label": "审批卡片也是注入落点"
+    },
+    {
+      "source": "hitl",
+      "target": "rollout",
+      "label": "批了还要能撤能回滚"
+    },
+    {
+      "source": "budget",
+      "target": "durable",
+      "label": "重放只重跑代码不重付模型钱"
+    },
+    {
+      "source": "rollout",
+      "target": "durable",
+      "label": "在途长跑任务的回滚点"
+    },
+    {
+      "source": "rollout",
+      "target": "hitl",
+      "label": "回滚时挂起中的审批要作废"
+    },
+    {
+      "source": "sandbox",
+      "target": "hitl",
+      "label": "卡片依据由执行器实测"
     }
   ]
 }

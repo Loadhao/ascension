@@ -234,6 +234,12 @@ Opus for the most complex reasoning"）、实现提示缓存、批量走 batch�
 - **「能拿 SDK 返回的 cost 字段给用户结算吗？」** 不能，Anthropic 明文那是
   client-side estimate 并禁止据此做财务决策；OpenAI 的 usage 也标着
   "not a final bill"。要结算就对自己的账单系统。
+- **「换个小模型能省多少？」** 单价差当场可算，但省下的钱要用回归结果换结论——
+  模型是变更面里退路最薄的一条（不带日期的别名会随退役一起撤走），
+  放量单位与回滚口径见[变更上线与回滚](/ai/advanced/agent/22-agent-rollout/)。
+- **「重放一次是不是又付一遍钱？」** 重放只重跑编排代码，已完成的活动与工具
+  直接取历史记录里的结果，不再调用模型；真正多付的是「已发出但结果未知」
+  那一段的补发，见[可恢复执行](/ai/advanced/agent/23-durable-execution/)。
 
 ## 小结
 

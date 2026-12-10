@@ -500,6 +500,8 @@ Docker、Nginx、Git 等全站方向。
 | [多 Agent 系统该怎么判分](/ai/advanced/agent/20-multi-agent-eval/) | 三处一起换：指标从 pass@1 换成 pass^k 趋势（无偏估计是组合数之比 `C(c,k)/C(n,k)`，不是成功率的 k 次方），判分从逐轮打分换成末态比对，归因换成有名字的失败分类（MAST 三类 14 种，前三名全是结构性问题）；协调分会骗人——CS 75.00 配 TS 0.21 |
 | [几个 Agent 之间到底共享什么](/ai/advanced/agent/21-shared-knowledge/) | 共享的是双方都能读的外部介质，不是彼此的上下文窗口：规矩进指令文件（默认向下广播）、经验进共享层（默认不广播）、大产出落文件只回传引用；共享对话历史 ≠ 共享语义记忆，黑板的老代价（写冲突/无主膨胀/注入面）一条没少 |
 | [Agent 的变更怎么安全上线](/ai/advanced/agent/22-agent-rollout/) | 先把变更面列全（模型快照、API 版本、第三方 server 这三类不受你控制），再过三道闸：固定回归集 + 影子跑（硬禁副作用）+ 按会话放量、观察窗按任务时长取；回滚目标有到期日——Retired 就是请求失败，不带日期的别名随同名一起退役 |
+| [跑四十分钟的 Agent 崩了该接在哪](/ai/advanced/agent/23-durable-execution/) | 三条纪律：事实外置（append-only 事件）、决策可重放（同输入发同样的调用序列）、副作用外推——Temporal 原话把 LLM/AI 调用直接列为非确定操作，必须放进 Activity；恢复重放的是事实不是代码，所以副作用要挪到中断点之后（LangGraph 恢复时节点从头重跑）；durable ≠ exactly-once，历史还有 51,200 事件 / 50 MB / 单 payload 2 MB 三道墙，长会话靠 Continue-As-New、大内容靠 Claim Check |
+| [Agent 问人一句之后要管什么](/ai/advanced/agent/24-human-in-the-loop/) | 审批是状态机不是回调：PENDING / APPROVED / REJECTED / ESCALATED + 截止 + 依据快照，才扛得住进程重启；Temporal 原话「Signal handler 只能改状态、不能返回值」对应三种接口（异步审批用 Signal、同步决策用 Update、看待批用 Query），默认超时是拒绝不是放行；疲劳本身是安全缺陷——同轮聚合成一张卡、放权带 scope+ttl 且可见可撤销、不可逆动作永不批量；`subject_hash` 用来判「批过的是不是现在这个」 |
 | [Spring AI 2.0 配什么 Boot](/spring-ai/basic/foundation/01-what-is-spring-ai/) | 2.0.x 只支持 Boot 4.0.x/4.1.x（Java 基线仍 17）；Boot 3.x 存量项目接不进 2.0，得连列车一起升 |
 | [ChatClient 与 ChatModel 谁管什么](/spring-ai/basic/foundation/02-chatclient-api/) | ChatModel 是可移植模型抽象，ChatClient 是门面（流式 API + Advisor 链 + `entity()`）；2.0 起工具循环只在 ChatClient 上自动跑 |
 | [Advisor 的 order 怎么算先后](/spring-ai/intermediate/advisor/01-advisor-chain/) | 值小者先执行、值大者优先级低；但链是栈——order 最小的最先处理请求，也最后处理响应 |

@@ -2257,6 +2257,8 @@ export default defineConfig({
                         { label: '多 Agent 评测与失败模式', link: '/ai/advanced/agent/20-multi-agent-eval/' },
                         { label: '知识与记忆共享', link: '/ai/advanced/agent/21-shared-knowledge/' },
                         { label: '变更上线与回滚', link: '/ai/advanced/agent/22-agent-rollout/' },
+                        { label: '可恢复执行', link: '/ai/advanced/agent/23-durable-execution/' },
+                        { label: '人在环路审批流', link: '/ai/advanced/agent/24-human-in-the-loop/' },
                       ],
                     },
                   ],
