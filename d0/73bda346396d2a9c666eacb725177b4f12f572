@@ -1,0 +1,22 @@
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_f45c87950e1f99 274-277
+  s_8b4a2a9f7f4e67::t_68742c409f127b 278-279
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_090b71137c722a 1615-1912
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "d073bda346396d2a9c666eacb725177b4f12f572",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
