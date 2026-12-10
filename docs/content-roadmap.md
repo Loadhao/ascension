@@ -271,11 +271,12 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 并按纪律接线。落点按「目录内第一个空号」定，与计划编号有三处差异：AG-12 由
 `18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
 `17-voice-agent-runtime`，AG-10/AG-11 的计划落点随之顺延为 18/19。本批
-`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 10 卷 80 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **11 卷/87 题**），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
-L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档）；
-每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用、supply 与 perm
-两卷各带 1 道 multiple；引文全部现算为本篇连续原文，`stream-pXX` 因与 js 方向同前缀撞号已改
+`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 12 卷 96 题（`src/data/papers/ai.json`
+由 1 卷/7 题增至 **13 卷/103 题**，分三轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
+L5 生产层的 `12-tool-sandbox`、`13-agent-serving` 亦各有 8 题；
+每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用、vllm/supply/perm/hook/sbx/srv
+六卷各带 1 道 multiple；引文全部现算为本篇连续原文，`stream-pXX` 因与 js 方向同前缀撞号已改
 `intpt-pXX`——题 id 是全站唯一，出题前须跨 `src/data/papers/*.json` 现算前缀。核不实而**主动不写**的内容登记在
 此，免得下轮又去补：OpenAI `seed` 的逐字口径、Daytona 关于 Firecracker 的厂商
 说法、Anthropic 取消后是否计费、Hugging Face OpenEnv/TRL 的实现细节、OpenAI
