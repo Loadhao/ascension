@@ -424,6 +424,12 @@
       "label": "多 Agent 评测与失败模式",
       "href": "/ai/advanced/agent/20-multi-agent-eval/",
       "group": "应用"
+    },
+    {
+      "id": "sharedmem",
+      "label": "知识与记忆共享",
+      "href": "/ai/advanced/agent/21-shared-knowledge/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -1089,6 +1095,31 @@
       "source": "rlvr",
       "target": "agentobs",
       "label": "判分故障要留日志"
+    },
+    {
+      "source": "memory",
+      "target": "sharedmem",
+      "label": "单体记忆到跨体"
+    },
+    {
+      "source": "teams",
+      "target": "sharedmem",
+      "label": "隔离讲完讲共享"
+    },
+    {
+      "source": "worktree",
+      "target": "sharedmem",
+      "label": "目录隔开记忆共用"
+    },
+    {
+      "source": "a2a",
+      "target": "sharedmem",
+      "label": "不共享内存共享什么"
+    },
+    {
+      "source": "sharedmem",
+      "target": "maseval",
+      "label": "共享要能被验证"
     }
   ]
 }

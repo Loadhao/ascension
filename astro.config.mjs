@@ -2255,6 +2255,7 @@ export default defineConfig({
                         { label: '延迟与成本账', link: '/ai/advanced/agent/18-agent-latency-budget/' },
                         { label: '委托身份与授权', link: '/ai/advanced/agent/19-agent-identity/' },
                         { label: '多 Agent 评测与失败模式', link: '/ai/advanced/agent/20-multi-agent-eval/' },
+                        { label: '知识与记忆共享', link: '/ai/advanced/agent/21-shared-knowledge/' },
                       ],
                     },
                   ],
