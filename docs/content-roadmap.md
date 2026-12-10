@@ -279,12 +279,12 @@ AG-15 仍未落笔。落点按「目录内第一个空号」定，
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **28 卷/223 题**，分十三轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+由 1 卷/7 题增至 **30 卷/239 题**，分十四轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
-三篇亦各有 8 题，L2 能力层十三篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
+三篇亦各有 8 题，L2 能力层十五篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
 `03-context-engineering`、`09-subagent`、`16-tool-design`、`04-memory`、`02-system-prompt`、
-`07-error-recovery`、`08-mcp`、`05-skill-loading`、第十二轮加 `10-agent-evaluation`、`06-rag`、第十三轮加 `14-agent-observability`、`15-knowledge-base`）；`16-tool-design` 的 relate 需先补图谱边
+`07-error-recovery`、`08-mcp`、`05-skill-loading`、第十二轮加 `10-agent-evaluation`、`06-rag`、第十三轮加 `14-agent-observability`、`15-knowledge-base`、第十四轮加 `12-structured-output`、`11-rag-advanced`）；`16-tool-design` 的 relate 需先补图谱边
 `tooldesign → recovery`（「错误分类触发不同恢复」，依据即本篇「不同类型触发不同行为
 （错误恢复篇）」那句），是本批第一次为出题而补边；
 第九轮的 `sp`（`02-system-prompt`）与 `rec`（`07-error-recovery`）两卷各 8 题，relate 都直接挂既有边
@@ -305,7 +305,7 @@ multiple」是按首批读数，23 卷现算已是 **16 卷各带 1 道 multiple
 第十一轮后现算 **24 卷里 17 卷带 multiple**：16 卷各 1 道、本轮 `mae` 卷带 2 道，余 7 卷仍只用
 单选/判断；第十二轮 `eval`/`rag` 两卷各带 2 道（recall 多选 + diverge 多选）后，现算 **26 卷里 19 卷带 multiple**
 （16 卷各 1 道、3 卷各 2 道），余 7 卷只用单选/判断；第十三轮 `obs` 卷带 2 道、`kb` 卷带 1 道后，
-现算 **28 卷里 21 卷带 multiple**（17 卷各 1 道、4 卷各 2 道），仍余 7 卷只用单选/判断。同段那句「每卷 5 recall + 1 diverge + 1 interview + 1 relate」也是首批形状，本轮
+现算 **28 卷里 21 卷带 multiple**（17 卷各 1 道、4 卷各 2 道），仍余 7 卷只用单选/判断；第十四轮 `struct` 卷带 2 道、`ragadv` 卷带 1 道后，现算 **30 卷里 23 卷带 multiple**（18 卷各 1 道、5 卷各 2 道），余 7 卷只用单选/判断。同段那句「每卷 5 recall + 1 diverge + 1 interview + 1 relate」也是首批形状，本轮
 `mae` 卷是 4 recall + 1 diverge + 2 relate + 1 interview（relate 顶掉一题 recall 以挂两条既有邻居边），
 sp 与 rec 两卷的多选同形（三个正确项 + 两个被正文否掉的口径），引文全部现算为本篇连续原文（`norm()` 只剥 `**` 与空白，正文里 `*「英文原句」*`
 这种**单星号斜体**会连星号一起留下，取引文时须绕开或整段照抄），`stream-pXX` 因与 js 方向同前缀撞号已改
@@ -337,8 +337,8 @@ DWD 与 service account `subject` 三条取文通道全失败、OpenAI 无任何
 ——DCR 从 06-18 的 SHOULD 降到 11-25 的 MAY，引用协议必须带版本号，这条已写成
 正文第八节。**待复算**同 AG-11 一条：AWS 那两个 MCP 条件键与 Anthropic 的
 Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-15
-一条新立候选（AG-14 已于第十一轮成稿），与 L2「19 篇仅 13 篇配卷、余 6 篇」（未配：01 待办规划、
-11 RAG 进阶、12 结构化输出、13 computer use、18 可测试性、19 检索型全案）。
+一条新立候选（AG-14 已于第十一轮成稿），与 L2「19 篇仅 15 篇配卷、余 4 篇」（未配：01 待办规划、
+13 computer use、18 可测试性、19 检索型全案）。
 
 第十一轮（AG-14 成稿）落 `ai/advanced/agent/20-multi-agent-eval.md`：365 行 / 14 个二级小节，
 三件套 + 速答行 + 本篇卷 `mae-p01~p08` 同轮配齐，落点即候选表拟定的 20 号（无空号顺延）。
@@ -422,3 +422,30 @@ Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺
 下一轮最近可取：L2 余 6 篇里 `12-structured-output`（72 行）、`11-rag-advanced`（77 行）、
 `13-computer-use`（80 行）三篇宿主最短；`01-todo-planning`（188）/`18-agent-testing`（183）/
 `19-deep-research-agent`（164）三篇长，出题成本高一档；`AG-15` 仍需先有取证材料才动笔。
+
+第十四轮（纯出题轮，L2 缺口再收二、余 4 篇）：`struct-p01~p08` 挂 `12-structured-output`、
+`ragadv-p01~p08` 挂 `11-rag-advanced`，两卷形状沿上一轮（4 recall 分属四节 + 1 diverge +
+2 relate + 1 interview），但**多选配比刻意不同形**：`struct` 卷把 recall 多选做成四正确项
+（四层防线整表），`ragadv` 卷的两道多选各只取两项（RRF 特点、cross-encoder 为何不能扫全库），
+免得整站本篇卷的清一色「三对一错」形状。relate 仍零新边：`struct` 卷挂
+`tooldesign → structout` 一侧之外的两条既有出边 `structout → ageval`「校验重试后回归」与
+`structout → compuse`「动作格式约束」，后者把 `13-computer-use` 正文那句「结构化输出篇的受限
+解码在这里是刚需」反向写成题面，是站内第一次让这两篇互为考点；`ragadv` 卷挂
+`rag → ragadv`「检索质量进阶」与 `ragadv → kb`「技术装配成场景」，后者正是第十三轮刚出题那篇。
+
+引文侧再登记一条：宿主正文大量用直双引号包短语（「偶发失败」「事后补救」「必须包含」等），
+本篇卷的引文一律绕开这些片段，改取同段不含引号的连续串——`struct-p02` 不取解析容错那句、
+改取受限解码那句，`struct-p05` 不取「打架」那句、改取重复循环那句，皆为此。另记 `section`
+字段可含直双引号（`为什么"说清楚就行"不够` 必须逐字命中才能过第 4 项），它与 `quote` 的
+渲染路径不同，前者走小节徽标、后者走引文块，不构成同一条卫生约束。`struct`/`ragadv` 前缀
+跨 `src/data/papers/*.json` 现算 0 撞号（`ragadv` 与既有 `rag` 是不同 id 串，非同一卷），
+16 题题面与 761 题全局题库 0 重合。
+
+现算收尾读数：`src/data/papers/ai.json` 28→**30 卷/239 题**，全站本篇卷 47→**49 卷/380 题**，
+`intermediate/agent` 已配卷宿主 13→**15 篇**、余 **4 篇**。验证：`pnpm build` 771 页 exit 0，
+`pnpm verify:docs` 48 项全绿 exit 0（第 1 项 4 文件/49 卷、第 2 项 380 个题 id、第 8 项 761 题
+参与比对、空转守卫仍「方向 33｜已有卷 4｜存量待补 29」）。他人未提交的 linux/python 两篇与
+java testcontainers 新篇仍未 stage。下一轮最近可取：L2 余 4 篇全是最长的一档
+（`13-computer-use` 80 行、`19-deep-research-agent` 164 行、`18-agent-testing` 183 行、
+`01-todo-planning` 188 行且是 `.mdx`），出题成本高一档但仍是纯出题轮；若要回到「补新知」这条
+主线，得先有 `AG-15` 的取证材料，或立「跨 Agent 的知识与记忆共享」那条未立案候选。
