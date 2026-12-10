@@ -1,0 +1,24 @@
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_762837b8a30a79 240
+  s_8b4a2a9f7f4e67::t_949f91eeff2f38 237
+  s_8b4a2a9f7f4e67::t_2fc31151b1b94e 531
+  s_8b4a2a9f7f4e67::t_7bd06ccf65bae1 501-530,532-537
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_74de9ccc567205 4970-5355
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "74b4d5caac80d8cb0a1f39fbd018074926db092e",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
