@@ -1,0 +1,35 @@
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_3ab5e2716eeeae 427-432
+  s_8b4a2a9f7f4e67::t_c7bd2771385639 1098-1122
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_3ce928fb6b0531 237
+  s_8b4a2a9f7f4e67::t_af801620e6706d 238
+  s_8b4a2a9f7f4e67::t_97ee164158d596 674-676
+  s_8b4a2a9f7f4e67::t_bd73029f724db5 661-673,677-704
+  s_8b4a2a9f7f4e67::t_8786f0e1a046d7 240
+src/content/docs/ai/advanced/agent/21-shared-knowledge.md
+  s_8b4a2a9f7f4e67::t_42fb6975b99b13 69-77
+  s_8b4a2a9f7f4e67::t_5d6f550085c0f8 112,114-119
+  s_8b4a2a9f7f4e67::t_86513551cc990f 1-68,78-111,113,120-187,190,201-202,207-246
+  s_8b4a2a9f7f4e67::t_c515933b517ad7 188-189,191-200,203-206
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_6dd306c4571f81 2258
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_f7740ef2142346 6596-6895
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "bc3e4f159272f156a3e333ff0ec03d741554d7df",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
