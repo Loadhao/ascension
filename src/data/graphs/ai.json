@@ -550,6 +550,11 @@
       "label": "动作格式约束"
     },
     {
+      "source": "tooldesign",
+      "target": "recovery",
+      "label": "错误分类触发不同恢复"
+    },
+    {
       "source": "permission",
       "target": "hooks",
       "label": "检查挂上钩子"
