@@ -2666,6 +2666,157 @@
           "why": "两篇是同一问题的两半：窗口内的组织与压缩归上下文工程，跨压缩跨会话的持久性归记忆层。只做一个，另一个缺口还在。"
         }
       ]
+    },
+    {
+      "noteId": "ai/advanced/agent/19-agent-identity",
+      "title": "委托身份与授权 · 本篇测一下",
+      "questions": [
+        {
+          "id": "idt-p01",
+          "kind": "recall",
+          "type": "single",
+          "section": "二、硬规矩：代理自己再换一个令牌，别把用户给的令牌交出去",
+          "q": "MCP server 拿到用户给的令牌后还要去调上游 API，规范的要求是什么？",
+          "options": [
+            "用上游授权服务器另外签发的一张令牌，客户端那张禁止透传",
+            "原样带上即可，只要上游也认这个签发方就省事",
+            "由 MCP server 自签一张同范围令牌，无需上游参与",
+            "让客户端绕过中间层直连上游，server 只做协议转换"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "The access token used at the upstream API is a separate token, issued by the upstream authorization server",
+          "why": "同节三条 MUST 连读：客户端只发本 server 签的令牌、授权服务器只认自己资源上有效的令牌、服务端 MUST NOT accept or transit any other tokens。透传会让权限沿调用链往上叠。"
+        },
+        {
+          "id": "idt-p02",
+          "kind": "recall",
+          "type": "judge",
+          "section": "三、受众绑定：光有「一张令牌」不够，要绑到给谁用",
+          "q": "令牌属于同一逻辑会话时，可以省略请求头、改把令牌放进 URI 查询串——对吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            1
+          ],
+          "quote": "Access tokens MUST NOT be included in the URI query string",
+          "why": "规范反而要求 authorization 出现在每一个 HTTP 请求里，即使它们属于同一逻辑会话；受众则由 resource 参数在授权请求与令牌请求两处都带上，服务端每请求校验。"
+        },
+        {
+          "id": "idt-p03",
+          "kind": "recall",
+          "type": "multiple",
+          "section": "四、权限怎么收：起手要最小集，缺了再 step-up",
+          "q": "关于 scope 的起手选择与运行时补足，本篇引了哪些规范口径？",
+          "options": [
+            "优先用 401 响应头里给出的 scope，取不到才用 scopes_supported",
+            "scopes_supported 代表基本功能所需的最小集，其余增量申请",
+            "运行时缺范围应回 403，并在头里列出所需的 scope",
+            "初始握手就该一次申请全部 scope，免得运行时打断用户",
+            "替用户与替自己跑的客户端在补足这一步的档位完全相同"
+          ],
+          "answer": [
+            0,
+            1,
+            2
+          ],
+          "quote": "the minimal set of scopes necessary for basic functionality",
+          "why": "补足走 step-up，而规范在档位上区分了主体：acting on behalf of a user 是 SHOULD，client_credentials 自己跑是 MAY 或直接放弃——因为没有人可问。"
+        },
+        {
+          "id": "idt-p04",
+          "kind": "recall",
+          "type": "single",
+          "section": "五、跨厂商对照：三家在不同层做同一件事",
+          "q": "三家收窄委托的层各不相同，下列对应关系哪一项与本篇一致？",
+          "options": [
+            "AWS 用角色链 1 小时封顶压暴露窗口，即使把时长参数给到 12 小时也失败",
+            "Entra 的 OBO 可以把用户身份沿任意多跳继续往下传",
+            "Anthropic 联合令牌的寿命只由规则值决定，与上游 JWT 无关",
+            "三家的共同做法是让会话策略去放大角色策略"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "会话压到\"maximum of one hour\"，即使 `DurationSeconds` 给到 43200 秒",
+          "why": "另两条口径本篇都引了反方向的原文：Entra 明写 OBO 只对 user principal 生效且中间层不能再换、Anthropic 取 min(规则值, 2 × 上游 JWT 剩余) 且不小于 60 秒，AWS 的会话策略只能取交集不能放大。"
+        },
+        {
+          "id": "idt-p05",
+          "kind": "recall",
+          "type": "single",
+          "section": "六、事后归因：字段清单和它的能力边界",
+          "q": "关于归因面能查到什么、查不到什么，下列哪一项与本篇核实结果一致？",
+          "options": [
+            "能查「以谁的名义」，但某条活动记成用户主体并不等于用户亲手做的",
+            "用户主体类活动一定代表用户本人操作，可直接作为行为主体",
+            "只要启用合规接口，历史活动会被回填，追溯不留空白",
+            "OpenAI 已把终端用户定义为授权主体，用 user 字段即可归因"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "Activities are queryable within 1 minute of occurring",
+          "why": "同页三条限制本篇都列了：保留 6 年、启用时才记录且 Earlier activity is not backfilled、以及那句关键边界——Anthropic 代用户跑的流程也会记成 user_actor。已 Deprecated 的 user 字段只做归因而非授权主体。"
+        },
+        {
+          "id": "idt-p06",
+          "kind": "diverge",
+          "type": "single",
+          "section": "七、客户端侧：令牌存在哪、撤销为什么不算撤完",
+          "q": "为什么「把这台机器上的那个 server 配置删掉」不等于「它的访问被撤销」？",
+          "options": [
+            "删的是本机配置，令牌在签发方那边仍然有效，要走显式撤销",
+            "因为删除配置会连带撤销全部令牌，风险反而更大",
+            "因为授权服务器不记录已签发令牌的状态，无从撤销",
+            "因为协议禁止客户端主动断开已经注册的 server"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "Claude Code doesn't revoke the tokens at the authorization server that issued them.",
+          "why": "本篇把这条不对称列成通用规律：登出同理，Anthropic 的登出会撤本组织签发的 OAuth 令牌但不终止 API key，且令牌最长一小时才停。处置手册要写成两步，而不是一句「删掉接入」。"
+        },
+        {
+          "id": "idt-p07",
+          "kind": "interview",
+          "type": "single",
+          "section": "九、设计清单：四个问题按顺序答",
+          "q": "面试官问「你们 Agent 调第三方时身份是怎么设计的」，按本篇开口第一句该说什么？",
+          "options": [
+            "先分清三种主体：替人、替工作负载、谁也不替，再谈受众与透传",
+            "先报用了哪家的 SDK，身份问题由 SDK 兜住不用设计",
+            "先说 scope 越多越省事，缺了运行时再补 403 处理",
+            "先说日志采集方案，身份归属等出事后再按需要区分"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "三种身份必须分开：替人（delegated scope）、替工作负载（有名无人的身份）、谁也不替",
+          "why": "清单的顺序本身就是答案的形状：替谁 → 受众 → 在哪层收窄 → 能否分开人与机器。最后一问最容易被砍，本篇给的理由是它的收益要等到出事故才看得见。"
+        },
+        {
+          "id": "idt-p08",
+          "kind": "relate",
+          "type": "judge",
+          "section": "二、硬规矩：代理自己再换一个令牌，别把用户给的令牌交出去",
+          "neighborId": "ai/advanced/agent/14-tool-supply-chain",
+          "neighborTitle": "工具供应链：装一个第三方 MCP server 到底交出什么",
+          "q": "工具供应链那篇把令牌透传列为 explicitly forbidden，本篇把它展开到报文、策略与日志层——这个分工成立吗？",
+          "options": [
+            "正确",
+            "错误"
+          ],
+          "answer": [
+            0
+          ],
+          "quote": "本篇往下走一步，讲这条禁令在报文、策略和日志里长什么样",
+          "why": "两篇的问法不同：供应链问「这个第三方能不能信、装它交出什么」，本篇问「信它的时候给了哪张牌、牌上写着谁」。版本坑也归属清楚——注册方式怎么变属于协议演进的证据，放在本篇是为了提醒引用必须带版本号。"
+        }
+      ]
     }
   ]
 }

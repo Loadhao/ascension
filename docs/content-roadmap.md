@@ -235,11 +235,11 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | --- | --- | --- | --- |
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
 | L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；缺口变为**本层 19 篇里仅 5 篇配了本篇卷**（17 流式、03 上下文、09 子智能体、16 工具设计、04 记忆），其余 14 篇的考点还没吃到能成套做题 |
-| L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对） |
-| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget` | **委托身份与授权**（AG-10，唯一未落条） |
-| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** |
+| L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对）→ 已立 **AG-14** |
+| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget`、`19-agent-identity` | 四条（沙箱 / 服务化 / 供应链 / 身份）已齐，**本层缺口清空**；余量转为「每篇配本篇卷」 |
+| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** → 已立 **AG-15** |
 
-**AG 批次（当前 13 条，优先级自上而下）**。证据为 2026-12-10 现算：
+**AG 批次（当前 15 条，优先级自上而下）**。证据为 2026-12-10 现算：
 在 `src/content/docs` 全库对关键词做大小写不敏感检索，「零命中」即全站无专篇专节。
 
 | ID | 方向 · 落点 | 轴 | 教学问题 | 证据（现算关键词） | 状态 |
@@ -253,7 +253,9 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | **AG-07** | ai · `ai/advanced/eval/02-agentic-post-training.md` | 广度 | 拿自家 Agent 的成功轨迹去练模型，最小可行路线是什么、什么时候根本不该练 | `GRPO`/`后训练`/`agentic RL` 全库零命中；`04-lora` 只到原理、`eval/01` 只到 RLHF 概念 | done 2026-12-10 · `ai/advanced/eval/02-agentic-post-training.md`（三件套 + 速答行齐） |
 | **AG-08** | ai · `ai/intermediate/agent/19-deep-research-agent.md` | 均衡 | 一个「查资料写到能引用」的 Agent 是怎么把检索、分支、汇总、引用缝起来的 | `Deep Research` 全库零命中；`11-rag-advanced` 停在单次召回质量 | done 2026-12-10 · `ai/intermediate/agent/19-deep-research-agent.md`（三件套 + 速答行齐）|
 | **AG-09** | ai · `ai/basic/agent/00-when-not-to-agent.md` | 广度 | 拿到一个需求，先判它该做成单次调用、固定 workflow，还是真需要自主循环 | 「什么时候不用」全库零命中；`10-agent-frameworks` 只讲框架选型、不讲任务该不该自主 | done 2026-12-10 · `ai/basic/agent/00-when-not-to-agent.md`（三件套 + 速答行齐）|
-| **AG-10** | ai · `ai/advanced/agent/18-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | todo |
+| **AG-10** | ai · `ai/advanced/agent/19-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | done 2026-12-10 · `ai/advanced/agent/19-agent-identity.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 18 顺延为 19）|
+| **AG-14** | ai · `ai/advanced/agent/20-multi-agent-eval.md`（拟） | 深度 | 多 Agent 系统怎么判「搭得对不对」：单 Agent 指标为什么不够、协作失败有哪些可命名的类别 | `tau-bench`/`τ²-bench` 全库零命中；「失败模式」在 `ai` 方向只有 `advanced/agent/01-multi-agent` 一句转述（引书第 10 章，无评测口径）；`intermediate/agent/10-agent-evaluation` 停在单次任务评估 | todo |
+| **AG-15** | ai · `ai/advanced/eval/03-rlvr-minimal.md`（拟） | 深度 | 可验证奖励的最小可跑实现：verifier 怎么写、奖励怎么防 hack、单机能不能跑通一步 | `RLVR`/`可验证奖励` 只在 `eval/02-agentic-post-training` 出现（概念与取舍，无可跑实现）；`GRPO` 同篇只到「为什么省掉 value model」 | todo |
 | **AG-11** | ai · `ai/advanced/agent/18-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | done 2026-12-10 · `ai/advanced/agent/18-agent-latency-budget.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 19 提前到 18，AG-10 随之顺延为 19）|
 | **AG-12** | ai · `ai/advanced/agent/16-coding-agent.md` | 均衡 | 一个会改代码的 Agent，怎么拿上下文、怎么落补丁、怎么靠反馈闭环收敛 | `SWE-bench` 全库零命中；`intermediate/agent/13-computer-use` 讲的是看屏幕操作 GUI | done 2026-12-10 · `ai/advanced/agent/16-coding-agent.md`（三件套 + 速答行齐）|
 | **AG-13** | ai · `ai/advanced/agent/17-voice-agent-runtime.md` | 广度 | 语音 Agent 的运行时契约：实时传输、服务端 VAD、打断时挂起的工具调用怎么收 | `实时语音` 全库零命中；`intermediate/llm/09-voice` 讲三段流水线与延迟账，不含事件流与工具交错 | done 2026-12-10 · `ai/advanced/agent/17-voice-agent-runtime.md`（三件套 + 速答行齐；落点由计划的 19 改为 17，AG-10/AG-11 顺延 18/19）|
@@ -267,14 +269,15 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 3. 外部事实一律核官方文档后落地，核不实的数字不写进正文——本批八条
    API/产品细节多（事件名、内核机制、参数默认值），口述印象一律不进站。
 
-落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-09、AG-11～AG-13 共 13 条已成稿
-并按纪律接线。落点按「目录内第一个空号」定，与计划编号有四处差异：AG-12 由
+落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-13 共 14 条已成稿
+并按纪律接线（AG-14/AG-15 本轮新立，尚未落笔）。落点按「目录内第一个空号」定，
+与计划编号有四处差异：AG-12 由
 `18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
 `17-voice-agent-runtime`，AG-11 由 `19-agent-latency-budget` 提前为
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **18 卷/143 题**，分七轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+由 1 卷/7 题增至 **19 卷/151 题**，分八轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
 三篇亦各有 8 题，L2 能力层四篇成套（`03-context-engineering`、`09-subagent`、
@@ -300,4 +303,16 @@ Codex 的仓库上下文机制（只写「未见公开说明」）、反馈闭�
 `DEFAULT_MAX_TURNS = 10` 与 LangGraph 的 10,007/10,000）。另记一条**待复算**：AG-13 的 Gemini Live 条目是经文档镜像核对
 的（本网络直连 ai.google.dev 超时），落地后应点开原页复算字段名；AG-11 引的
 Anthropic 多 Agent 工程页 dateModified 为 2026-10-09，其 4×/15× 属**漂移档**，
-后续引用前重看原页。余 AG-10（委托身份）一条。
+后续引用前重看原页。AG-10 单独记三条**取证结论**，免得下轮重做：① 本篇正文里所有英文原句都经
+2026-12-10 逐字核对（MCP 规范 2025-06-18 / 2025-11-25 两版、RFC 9700、Entra
+OBO、AWS STS 与全局条件键、Anthropic API keys / WIF / Compliance Activity Feed /
+Claude Code MCP、OpenAI Responses 与 Audit Logs），访问日期未写进正文但取证口径
+是当日；② 六项**主动不写**已同时在笔记末「本篇不写的东西」小节落字（RFC 8693 的
+`act` 声明与 `subject_token`/`actor_token` 逐字定义未取得、Google Workspace 的
+DWD 与 service account `subject` 三条取文通道全失败、OpenAI 无任何委托身份规范性
+条款只找到归因字段、MCP security best practices 细则页本机不可达、没有厂商给过
+「Agent 会话建议 TTL」、AWS 的 agent 条件键仍是 Preview）；③ **版本档位会改口**
+——DCR 从 06-18 的 SHOULD 降到 11-25 的 MAY，引用协议必须带版本号，这条已写成
+正文第八节。**待复算**同 AG-11 一条：AWS 那两个 MCP 条件键与 Anthropic 的
+Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-14/AG-15
+两条新立候选，与 L2「19 篇仅 5 篇配卷、余 14 篇」。

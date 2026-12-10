@@ -406,6 +406,12 @@
       "label": "延迟与成本账",
       "href": "/ai/advanced/agent/18-agent-latency-budget/",
       "group": "应用"
+    },
+    {
+      "id": "identity",
+      "label": "委托身份与授权",
+      "href": "/ai/advanced/agent/19-agent-identity/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -1006,6 +1012,26 @@
       "source": "multiagent",
       "target": "budget",
       "label": "并行砍的是串行等待"
+    },
+    {
+      "source": "permission",
+      "target": "identity",
+      "label": "闸门之外还要管对外身份"
+    },
+    {
+      "source": "supply",
+      "target": "identity",
+      "label": "透传禁令落到报文与策略"
+    },
+    {
+      "source": "serving",
+      "target": "identity",
+      "label": "租户三条线之外的身份线"
+    },
+    {
+      "source": "identity",
+      "target": "agentobs",
+      "label": "以谁的名义要打进日志"
     }
   ]
 }

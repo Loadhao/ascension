@@ -1190,6 +1190,23 @@
         0
       ],
       "hint": "第 1 项正确：OpenAI Agents API 明文 session/turn 的 usage 是 best-effort、可为 null，且「These counts are not a final bill」，同页还说明这些字段不单独暴露 cache-write 计数；Anthropic 的 Claude Agent SDK 成本页直说 total_cost_usd 与 costUSD 是 client-side estimates、禁止据此结算或触发财务决策。两家都没有 duration/latency 字段，所以耗时与账本必须自己按轮次记录。第 2 项把经验值当计费规则：4 倍/15 倍出自 Anthropic 多 Agent 工程页的内部研究类评测，同句自带「multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance」的前提，OpenAI 与 Google 没有给出可比倍数。第 3 项方向相反：OpenAI 写明「Summarization, compaction, or context truncation can change the prefix and reset cache reuse」，Anthropic 的 context editing 同样说明清理工具结果会作废已缓存前缀、要「clear enough tokens to make the cache invalidation worthwhile」，其默认触发线是 100,000 input tokens、保留 3 个 tool use，所以每轮微调式裁剪最坏。第 4 项无统一默认：OpenAI Agents SDK 的 max_turns 取源码常量 DEFAULT_MAX_TURNS=10，LangGraph 1.1.4 起是 10,007 个 super-step（1.0.6~1.1.3 为 10,000），差三个数量级；社区流传的「默认 25」在一手文档里核不到出处，本篇不采信。"
+    },
+    {
+      "id": "ai-identity-070",
+      "noteId": "ai/advanced/agent/19-agent-identity",
+      "type": "single",
+      "difficulty": 5,
+      "q": "Agent 经 MCP server 去调上游 API 时，关于「带哪张令牌」，下列哪一项符合本篇核实的规范口径？",
+      "options": [
+        "上游要用另一张上游签发的令牌，客户端那张不许透传，且每请求校验受众",
+        "把用户授权的 access token 直接转发给上游即可，省掉一次换票往返",
+        "只要全程走 HTTPS，令牌给哪一层用都等效，resource 受众可以留空",
+        "把令牌放进 URI query string，方便网关侧统一缓存与重试"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：MCP 规范「Access Token Privilege Restriction」一句是 The MCP server MUST NOT pass through the token it received from the MCP client，并说明上游用的是 separate token, issued by the upstream authorization server；Token Handling 另两条是客户端 MUST NOT send tokens other than ones issued by the MCP server's authorization server、服务端 MUST NOT accept or transit any other tokens，服务端还 MUST validate that access tokens were issued specifically for them as the intended audience（RFC 8707 的 resource 参数，且 MUST be included in both authorization requests and token requests）。第 2 项正是被禁的透传：权限会沿调用链往上叠。第 3 项把传输层加密当成受众约束——RFC 9700 §2.3 要求 every resource server is obliged to verify, for every request, whether the access token sent with that request was meant to be used for that particular resource server；Entra 的 OBO 文档同口径：Applications can't redeem a token for a different app，客户端送来一张 meant for Microsoft Graph 的令牌，中间层只能拒绝。第 4 项违反 Access tokens MUST NOT be included in the URI query string；顺带一条常见误解：本机删配置也不等于撤销，Claude Code 文档明写它 doesn't revoke the tokens at the authorization server that issued them，要支持撤销的签发方得先跑 claude mcp logout 再 remove。"
     }
   ]
 }
