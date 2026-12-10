@@ -557,3 +557,29 @@ diverge 承接判断题型；② 第 5 项引文下限 12 字会卡掉表格里�
 两篇与 java testcontainers 新篇仍未 stage。下一轮最近可取：L3 余 10 篇里
 `11-openclaw`（158 行）、`15-agent-interop-a2a`（164 行）最短，`02/03/04/07` 四篇均在
 260 行以上、出题成本高一档。
+
+第十九轮（纯出题轮，L3 再收二）：`oclaw-p01~p08` 挂 `advanced/agent/11-openclaw`、
+`a2a-p01~p08` 挂 `advanced/agent/15-agent-interop-a2a`，L3 未配卷由 10 篇减为 **8 篇**。
+relate 共 3 题、全挂既有边（`frameworks → openclaw`、`mcp → a2a`），本轮未新增图谱边；
+`openclaw` 卷只挂得出 1 条——按 `href` 现算它在图谱里只有 `frameworks` 一个 note↔note 邻居，
+是上一轮那条形状的镜像（**邻居数决定 relate 上限，不为凑题补边**）。四题的
+`neighborTitle` 逐条回读邻居 frontmatter 标题核过（MCP 协议 / Agent 框架版图 /
+OpenClaw 个人 AI 助理 / A2A 协议：Agent 之间怎么互相发现与委托）。
+
+引文与防判红三条读数：① 表格单元格含反引号时整串不可作引文
+（`断线要能 GetTask 兜底` 那格被绕开），改取同节正文无标识符的句子
+「A2A 传的是任务状态与产物，不是对方模型的原始输出流」；② 跨软换行且跨过粗体边界的
+取法再次通过第 5 项（openclaw 首段「…个人 AI」+「助理**。」规范化后连续）；
+③ 第 6 项「正确项不被引文命中」卡的正是**把整句结论同时写成引文与正确选项**这种搭配，
+故本轮预先分开：`a2a-p02` 的引文取表内另一格「委托一个目标，对方自己规划步骤」，
+判断口径那句只留给 `a2a-p07` 当引文，两题各得其所。
+
+现算收尾读数：`src/data/papers/ai.json` 37→**39 卷/315 题**，全站本篇卷 56→**58 卷/456 题**。
+验证：`pnpm build` 772 页 exit 0、`pnpm verify:docs` 48 项全绿 exit 0（第 2 项 456 个题 id、
+第 8 项 762 题参与比对、空转守卫「方向 33｜已有卷 4｜存量待补 29」不变）；
+`git diff --stat` 对 `src/data/papers/ai.json` 纯增 0 删除。他人未提交的 linux/python
+两篇与 java testcontainers 新篇仍未 stage。下一轮最近可取：L3 余 8 篇
+（`05-agent-teams` 218、`08-worktree-isolation` 215、`09-comprehensive-agent` 219、
+`06-team-protocols` 232、`02-task-system` 264、`03-background-tasks` 265、
+`07-autonomous-agents` 270、`04-cron-scheduler` 272）与 L5 的 `advanced/eval/01`、`02` 两篇；
+新知侧仍未立案的那条是「跨 Agent 的知识与记忆共享」。
