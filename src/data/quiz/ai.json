@@ -1207,6 +1207,23 @@
         0
       ],
       "hint": "第 1 项正确：MCP 规范「Access Token Privilege Restriction」一句是 The MCP server MUST NOT pass through the token it received from the MCP client，并说明上游用的是 separate token, issued by the upstream authorization server；Token Handling 另两条是客户端 MUST NOT send tokens other than ones issued by the MCP server's authorization server、服务端 MUST NOT accept or transit any other tokens，服务端还 MUST validate that access tokens were issued specifically for them as the intended audience（RFC 8707 的 resource 参数，且 MUST be included in both authorization requests and token requests）。第 2 项正是被禁的透传：权限会沿调用链往上叠。第 3 项把传输层加密当成受众约束——RFC 9700 §2.3 要求 every resource server is obliged to verify, for every request, whether the access token sent with that request was meant to be used for that particular resource server；Entra 的 OBO 文档同口径：Applications can't redeem a token for a different app，客户端送来一张 meant for Microsoft Graph 的令牌，中间层只能拒绝。第 4 项违反 Access tokens MUST NOT be included in the URI query string；顺带一条常见误解：本机删配置也不等于撤销，Claude Code 文档明写它 doesn't revoke the tokens at the authorization server that issued them，要支持撤销的签发方得先跑 claude mcp logout 再 remove。"
-    }
+    },
+    {
+    "id": "ai-maseval-071",
+    "noteId": "ai/advanced/agent/20-multi-agent-eval",
+    "type": "single",
+    "difficulty": 5,
+    "q": "关于多 Agent 系统的评测口径，下列哪一项与本篇核实的一手论文一致？",
+    "options": [
+      "pass^k 的无偏估计是组合数之比 C(c,k)/C(n,k) 再对任务取均值，不是成功率的 k 次方",
+      "两者只是写法不同，都衡量 k 次尝试里至少一次命中的概率，因此多 Agent 沿用 pass@k 即可",
+      "MAST 归纳的 14 种失败模式是穷尽清单，其占比图可直接用于给开源多 Agent 系统排名次",
+      "协调与沟通分越高说明架构越可靠，MultiAgentBench 里协调分与任务完成分始终同向变化"
+    ],
+    "answer": [
+      0
+    ],
+    "hint": "第 1 项正确：τ-bench 原文把 pass^k 定义为 the chance that all k i.i.d. task trials are successful, averaged across tasks，与 pass@k 的 at least one out of k 方向相反；估计量用的是组合数之比而非幂，十次中八次取 k=8 约 2.2%，误按 0.8 的八次方算会得到 16.8%。同节给出 pass^1 = pass@1 = E[r] = E[c/n]，即第 1 次两者才是同一个数。第 2 项方向错：论文提出 pass^k 正是为暴露可靠性与一致性，gpt-4o 在 retail 平均成功率超过 60% 而 pass^8 掉到 25% 以下。第 3 项两处越界：14 种是作者从 150 条专家标注轨迹（一致性 κ 达 0.88）归纳的模式、不宣称穷尽；占比图的原文定位是 illustrate system-specific failure profiles rather than to serve as a performance comparison across MAS，且分母是 1642 条轨迹，与摘要的 1600+ 不是同一口径。第 4 项被现算数据否定：MultiAgentBench 报出协调分 75.00 而任务分 0.21，作者结论句是 although coordination contributes to performance, it does not compensate for inherent deficiencies in task execution capabilities，另需注意其表格分数有乘 20 的处理，不能与百分比混读。"
+  }
   ]
 }

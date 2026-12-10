@@ -2253,6 +2253,7 @@ export default defineConfig({
                         { label: '语音 Agent 运行时', link: '/ai/advanced/agent/17-voice-agent-runtime/' },
                         { label: '延迟与成本账', link: '/ai/advanced/agent/18-agent-latency-budget/' },
                         { label: '委托身份与授权', link: '/ai/advanced/agent/19-agent-identity/' },
+                        { label: '多 Agent 评测与失败模式', link: '/ai/advanced/agent/20-multi-agent-eval/' },
                       ],
                     },
                   ],

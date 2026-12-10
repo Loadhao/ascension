@@ -235,7 +235,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | --- | --- | --- | --- |
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
 | L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；缺口收敛为**本层 19 篇里 9 篇配了本篇卷**（17 流式、03 上下文、09 子智能体、16 工具设计、04 记忆、02 系统提示、07 错误恢复、08 MCP、05 技能加载），其余 10 篇的考点还没吃到能成套做题 |
-| L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对）→ 已立 **AG-14** |
+| L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补）+ 第十一轮 `20-multi-agent-eval`（**多 Agent 的评测与失败模式**已成稿，AG-14 销号） | 本层下一处可勘察的缺口：**跨 Agent 的知识与记忆共享**（`shared memory`/`知识共享`/`scratchpad` 在 `ai` 方向零命中，`05-agent-teams` 只给了「协调不需要共享内存，异步消息就够了」这句立场，没展开何时该共享）→ 未立候选，待勘察 |
 | L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget`、`19-agent-identity` | 四条（沙箱 / 服务化 / 供应链 / 身份）已齐，**本层缺口清空**；余量转为「每篇配本篇卷」 |
 | L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** → 已立 **AG-15** |
 
@@ -254,7 +254,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | **AG-08** | ai · `ai/intermediate/agent/19-deep-research-agent.md` | 均衡 | 一个「查资料写到能引用」的 Agent 是怎么把检索、分支、汇总、引用缝起来的 | `Deep Research` 全库零命中；`11-rag-advanced` 停在单次召回质量 | done 2026-12-10 · `ai/intermediate/agent/19-deep-research-agent.md`（三件套 + 速答行齐）|
 | **AG-09** | ai · `ai/basic/agent/00-when-not-to-agent.md` | 广度 | 拿到一个需求，先判它该做成单次调用、固定 workflow，还是真需要自主循环 | 「什么时候不用」全库零命中；`10-agent-frameworks` 只讲框架选型、不讲任务该不该自主 | done 2026-12-10 · `ai/basic/agent/00-when-not-to-agent.md`（三件套 + 速答行齐）|
 | **AG-10** | ai · `ai/advanced/agent/19-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | done 2026-12-10 · `ai/advanced/agent/19-agent-identity.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 18 顺延为 19）|
-| **AG-14** | ai · `ai/advanced/agent/20-multi-agent-eval.md`（拟） | 深度 | 多 Agent 系统怎么判「搭得对不对」：单 Agent 指标为什么不够、协作失败有哪些可命名的类别 | `tau-bench`/`τ²-bench` 全库零命中；「失败模式」在 `ai` 方向只有 `advanced/agent/01-multi-agent` 一句转述（引书第 10 章，无评测口径）；`intermediate/agent/10-agent-evaluation` 停在单次任务评估 | todo |
+| **AG-14** | ai · `ai/advanced/agent/20-multi-agent-eval.md`（拟） | 深度 | 多 Agent 系统怎么判「搭得对不对」：单 Agent 指标为什么不够、协作失败有哪些可命名的类别 | `tau-bench`/`τ²-bench` 全库零命中；「失败模式」在 `ai` 方向只有 `advanced/agent/01-multi-agent` 一句转述（引书第 10 章，无评测口径）；`intermediate/agent/10-agent-evaluation` 停在单次任务评估 | done 2026-12-10 · `ai/advanced/agent/20-multi-agent-eval.md`（三件套 + 速答行 + 本篇卷齐；落点即拟定的 20 号）|
 | **AG-15** | ai · `ai/advanced/eval/03-rlvr-minimal.md`（拟） | 深度 | 可验证奖励的最小可跑实现：verifier 怎么写、奖励怎么防 hack、单机能不能跑通一步 | `RLVR`/`可验证奖励` 只在 `eval/02-agentic-post-training` 出现（概念与取舍，无可跑实现）；`GRPO` 同篇只到「为什么省掉 value model」 | todo |
 | **AG-11** | ai · `ai/advanced/agent/18-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | done 2026-12-10 · `ai/advanced/agent/18-agent-latency-budget.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 19 提前到 18，AG-10 随之顺延为 19）|
 | **AG-12** | ai · `ai/advanced/agent/16-coding-agent.md` | 均衡 | 一个会改代码的 Agent，怎么拿上下文、怎么落补丁、怎么靠反馈闭环收敛 | `SWE-bench` 全库零命中；`intermediate/agent/13-computer-use` 讲的是看屏幕操作 GUI | done 2026-12-10 · `ai/advanced/agent/16-coding-agent.md`（三件套 + 速答行齐）|
@@ -270,14 +270,16 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
    API/产品细节多（事件名、内核机制、参数默认值），口述印象一律不进站。
 
 落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-13 共 14 条已成稿
-并按纪律接线（AG-14/AG-15 本轮新立，尚未落笔）。落点按「目录内第一个空号」定，
+并按纪律接线（本句枚举的是 13 条，写下时候选表 `done` 行亦为 13，「共 14 条」多算一条，
+读数差登记在此、不改旧句以免重写既有措辞；AG-14 已于第十一轮落笔成稿，表内 `done` 现算为 14）。
+AG-15 仍未落笔。落点按「目录内第一个空号」定，
 与计划编号有四处差异：AG-12 由
 `18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
 `17-voice-agent-runtime`，AG-11 由 `19-agent-latency-budget` 提前为
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **23 卷/183 题**，分十轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+由 1 卷/7 题增至 **24 卷/191 题**，分十一轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
 三篇亦各有 8 题，L2 能力层九篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
@@ -300,6 +302,9 @@ L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budge
 现算 0 撞号，题面与全局题库 0 重合，`git diff` 两文件纯增 309 行 0 删除；
 每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用；本段原写「六卷各带 1 道
 multiple」是按首批读数，23 卷现算已是 **16 卷各带 1 道 multiple**（余 7 卷只用单选/判断），
+第十一轮后现算 **24 卷里 17 卷带 multiple**：16 卷各 1 道、本轮 `mae` 卷带 2 道，余 7 卷仍只用
+单选/判断。同段那句「每卷 5 recall + 1 diverge + 1 interview + 1 relate」也是首批形状，本轮
+`mae` 卷是 4 recall + 1 diverge + 2 relate + 1 interview（relate 顶掉一题 recall 以挂两条既有邻居边），
 sp 与 rec 两卷的多选同形（三个正确项 + 两个被正文否掉的口径），引文全部现算为本篇连续原文（`norm()` 只剥 `**` 与空白，正文里 `*「英文原句」*`
 这种**单星号斜体**会连星号一起留下，取引文时须绕开或整段照抄），`stream-pXX` 因与 js 方向同前缀撞号已改
 `intpt-pXX`——题 id 是全站唯一，出题前须跨 `src/data/papers/*.json` 现算前缀。核不实而**主动不写**的内容登记在
@@ -329,7 +334,41 @@ DWD 与 service account `subject` 三条取文通道全失败、OpenAI 无任何
 「Agent 会话建议 TTL」、AWS 的 agent 条件键仍是 Preview）；③ **版本档位会改口**
 ——DCR 从 06-18 的 SHOULD 降到 11-25 的 MAY，引用协议必须带版本号，这条已写成
 正文第八节。**待复算**同 AG-11 一条：AWS 那两个 MCP 条件键与 Anthropic 的
-Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-14/AG-15
-两条新立候选，与 L2「19 篇仅 9 篇配卷、余 10 篇」（未配：01 待办规划、06 RAG、10 评测、
+Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-15
+一条新立候选（AG-14 已于第十一轮成稿），与 L2「19 篇仅 9 篇配卷、余 10 篇」（未配：01 待办规划、06 RAG、10 评测、
 11 RAG 进阶、12 结构化输出、13 computer use、14 可观测、15 知识库、
 18 可测试性、19 检索型全案）。
+
+第十一轮（AG-14 成稿）落 `ai/advanced/agent/20-multi-agent-eval.md`：365 行 / 14 个二级小节，
+三件套 + 速答行 + 本篇卷 `mae-p01~p08` 同轮配齐，落点即候选表拟定的 20 号（无空号顺延）。
+图谱现算节点 69→70、边 126→130：新节点 `maseval` 一次挂四条既有语义的边——
+`multiagent → maseval`「编排要靠判据定夺」、`ageval → maseval`「指标要升级为 pass^k」、
+`maseval → agentobs`「失败归因要有整条轨迹」、`maseval → budget`「方差八成来自 token 用量」；
+这是本批第一次成稿即补齐四边，未出现「先出笔记、邻居待补」的中间态。题库 `src/data/quiz/ai.json`
+69→70 题，首题 `ai-maseval-071` 难度 5，出题前现算该 `noteId` 在全局题库命中 0 条。
+本篇卷侧：`mae` 前缀跨 `src/data/papers/*.json` 现算 0 撞号，八题题面与全局题库 0 重合，
+字段侧 0 反引号 0 星号 0 直双引号，引文全部现算为本篇连续原文。
+
+取证口径：正文数字与英文原句逐字取自当日抓取的六份一手页面（τ-bench 2406.12045v1、
+τ²-bench 2506.07982v1、MAST 2503.13657v3、MultiAgentBench 2503.01935v1、Anthropic 多 Agent
+工程页、OpenAI 评测最佳实践页），版本与日期写进正文表格，无发布日期的活文档统一写「访问于」。
+站内第一例形状：`pass^k` 的**估计量是组合数之比而非幂**此前只出现在
+`posttrain` 相关题的讲解里（方向正确、与本轮一致），幂误算这一具体坑（0.8^8 = 16.8% 对
+2.2%）全站首次拆开算，并配一段可跑校验的 `comb` 代码。另记两条渲染/取文坑，比上一轮登记的
+单星号斜体更硬：① 正文里 `**` 若落在行末、下一行才接正文，CommonMark 判它不是左 flanking，
+星号会原样打出来——初稿「…兑现它。**↵improving…」即此形状，已改为开标记与正文同行；
+② `norm()` 只剥 `**` 与空白，块引用行首的 `>` 仍是非空白字符，跨行摘引文时若中间隔了
+`>` 前缀就不再是连续串，本轮引文一律取同一段内不含 `>` 的行。
+主动不写（同时落字在笔记末「本篇不写的东西」）：不给任何当前榜首/SOTA 分（四份材料均未找到
+官方 leaderboard 页）；不给「X% 的多 Agent 项目会失败」这类单一总数（唯一可指认区间是 MAST 的
+41%–86.7%，且限定在它测的 7 个开源系统）；MAST 附录 A 十四条定义全文、Anthropic 的 last-mile
+段、τ² 的 persona 三档本轮未逐字抄到，一律不写；`openai.github.io/openai-agents-python/eval/`
+本机不可达、一次也没读到正文，永不引用；τ-bench Table 2 与 Table 3 的 airline gpt-4o 基线
+35.2/33.2 冲突不引该组数；τ 与 τ² 的 retail 工具数口径不一致（7 write/8 non-write 对
+7 write/6 read）不做加总；τ-bench 一处失败占比字符串在 arXiv HTML 渲染损坏，不采信不猜测。
+**待复算**两条：MultiAgentBench 全部数字只取自 v1，v2 已于 2026-11-18 发布且全文体积变化明显，
+后续引用前须按 v2 重算；Anthropic 工程页的 4×/15× 与 90.2% 沿用 AG-11 已登记的**漂移档**口径
+（90.2% 的限定语 `on our internal research eval` 不可删）。
+验证：`pnpm build` 771 页 exit 0，`pnpm verify:docs` 48 项全绿 exit 0（本篇卷 42→43 卷/
+324→332 题、参与比对题库 760→761 题、空转守卫读数仍「方向 33｜已有卷 4｜存量待补 29」）；
+本轮改动全部落在自有文件，他人未提交的 linux/python 两篇与 java testcontainers 新篇未 stage。

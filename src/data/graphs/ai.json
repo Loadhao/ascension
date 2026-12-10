@@ -412,6 +412,12 @@
       "label": "委托身份与授权",
       "href": "/ai/advanced/agent/19-agent-identity/",
       "group": "应用"
+    },
+    {
+      "id": "maseval",
+      "label": "多 Agent 评测与失败模式",
+      "href": "/ai/advanced/agent/20-multi-agent-eval/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -1037,6 +1043,26 @@
       "source": "identity",
       "target": "agentobs",
       "label": "以谁的名义要打进日志"
+    },
+    {
+      "source": "multiagent",
+      "target": "maseval",
+      "label": "编排要靠判据定夺"
+    },
+    {
+      "source": "ageval",
+      "target": "maseval",
+      "label": "指标要升级为 pass^k"
+    },
+    {
+      "source": "maseval",
+      "target": "agentobs",
+      "label": "失败归因要有整条轨迹"
+    },
+    {
+      "source": "maseval",
+      "target": "budget",
+      "label": "方差八成来自 token 用量"
     }
   ]
 }
