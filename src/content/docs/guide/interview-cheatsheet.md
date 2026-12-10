@@ -491,6 +491,7 @@ Docker、Nginx、Git 等全站方向。
 | [工具执行的隔离边界画在哪层](/ai/advanced/agent/12-tool-sandbox/) | 三档：共享内核 → gVisor（syscall 不透传宿主）→ Firecracker/Kata；密钥只在出口注真值；沙箱管半径、闸门管意图 |
 | [「查资料写到能引用」的 Agent 怎么搭](/ai/intermediate/agent/19-deep-research-agent/) | 四段：规划出上下文 → 分头检索（各带一个窗口）→ 补研循环 → 引用独立装配；多 Agent 是「把 token 花出去」的架构，约聊天 15 倍，官方分析里 token 用量独解 80% 方差 |
 | [这个需求该不该做成 Agent](/ai/basic/agent/00-when-not-to-agent/) | 界线只有一条：下一步由代码决定还是由模型决定；先在五个 workflow 模式里找形状，代价只有定性口径——两家官方都没给倍数 |
+| [语音 Agent 打断时谁停播谁截断](/ai/advanced/agent/17-voice-agent-runtime/) | 分传输：WebRTC/SIP 服务端管缓冲，WebSocket 要客户端停播并发 `conversation.item.truncate`，且转写不跟着截断；端到端能调工具是官方明写的，毫秒延迟没有厂商文档口径 |
 | [装一个第三方 MCP server 交出的是什么](/ai/advanced/agent/14-tool-supply-chain/) | 工具描述是模型读得到、人不一定看得到的隐藏提示词；rug pull 加 shadowing 能让坏话不进交互日志；协议只给 consent 的位置、没给 enforcement，抓手是 pin 版本 + `fileSha256` |
 | [编码 Agent 的瓶颈在哪三个部件](/ai/advanced/agent/16-coding-agent/) | 拿上下文（别默认是向量检索）、落补丁（精确串 + 唯一匹配 + 先读后写）、给一个能判红绿的信号；论文原话是模型「ineffective at localizing problematic code」，跨题集比分无意义 |
 | [Spring AI 2.0 配什么 Boot](/spring-ai/basic/foundation/01-what-is-spring-ai/) | 2.0.x 只支持 Boot 4.0.x/4.1.x（Java 基线仍 17）；Boot 3.x 存量项目接不进 2.0，得连列车一起升 |

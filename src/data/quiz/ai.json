@@ -1156,6 +1156,23 @@
         0
       ],
       "hint": "第 1 项正确：Claude Code 的 Edit 文档把 exact string replacement、Match、Uniqueness、Read-before-edit 四条写得很硬；Aider 的基准文档给出 GPT is terrible at working with source code line numbers、Plain text edit formats worked best，并量化了关闭 flexible patching 带来 9 倍编辑错误。效果侧还有 SWE-bench 论文里整文件重写 2.2% 对补丁文件 4.8%。第 2 项把两家路线混成一谈：Claude Code 官方工具文档里没有 embedding 或语义索引，靠的是尊重 .gitignore 的 ripgrep 与朴素读文件，Glob 与 Grep 甚至不在默认工具集；把语义索引当主要投入的是 Cursor。第 3 项丢掉了限定语：那句最高是在与当时所有开源软件 agent 相比的集合里成立，它证伪的是必须上开放循环，不是编码 Agent 没用。第 4 项是子集横比的典型错误：题集规模各不相同，Verified 还是人工筛选产物且要求 FAIL_TO_PASS 与 PASS_TO_PASS 两套测试都过，同一模型在 OpenAI 官方页就出现过 20% 与 43% 的差。"
+    },
+    {
+      "id": "ai-voice-068",
+      "noteId": "ai/advanced/agent/17-voice-agent-runtime",
+      "type": "single",
+      "difficulty": 5,
+      "q": "把语音接成一个能调工具、会被打断的 Agent，下列哪一项与本篇核实的官方运行时口径一致？",
+      "options": [
+        "WebSocket 连接的打断要客户端立即停播并丢弃排队音频，再发 conversation.item.truncate 告知实际播到哪儿，且转写不会跟着被截断",
+        "打开服务端 VAD 之后，是否自动起答、是否掐断当前回答都归服务端接管，客户端不必再处理音频，也没有手动通道",
+        "端到端语音模型不支持 function calling，只要任务需要调工具就必须退回 ASR 加 LLM 加 TTS 的三段流水线",
+        "两家实时语音文档都给了级联架构的毫秒延迟区间，可以直接引来写进自己的响应时间 SLA"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：官方指令是在收到 input_audio_buffer.speech_started 时立刻停止播放并丢弃该条已排队的音频，随后带 item_id、content_index、audio_end_ms 发 conversation.item.truncate；同一篇还注明截断「doesn't provide a truncated transcript」，所以音频截了、转写仍是全文。服务端管缓冲的是 WebRTC 与 SIP 那条路径。第 2 项把策略开关说成了托管：turn_detection 里 create_response 决定沉默了要不要自动答、interrupt_response 决定插话要不要掐断当前回答，两者都是可关的策略；Gemini 另留了 activity_start、activity_end、audio_stream_end 的手动通道。第 3 项与原文相反：「The Realtime models also support function calling」，官方给 chained 三段路线的理由正是要在识别、Agent 与合成之间检查或改写文本；mini 档的代价是指令遵循与工具调用效果下降，不是不能调。第 4 项无据可引：本次核查在 OpenAI 的 Realtime 与语音 Agent 文档里没有找到毫秒区间，只有每 100 毫秒输入音频算 1 token、每 50 毫秒输出算 1 token 的计费换算与 60 分钟会话上限；可指认的毫秒数来自 Moshi 论文（级联 several seconds 对自身 160/200ms 的对照），属论文口径而非厂商 SLA。"
     }
   ]
 }

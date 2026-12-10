@@ -394,6 +394,12 @@
       "label": "编码 Agent 全案",
       "href": "/ai/advanced/agent/16-coding-agent/",
       "group": "应用"
+    },
+    {
+      "id": "voicerun",
+      "label": "语音 Agent 运行时",
+      "href": "/ai/advanced/agent/17-voice-agent-runtime/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -944,6 +950,26 @@
       "source": "ageval",
       "target": "coding",
       "label": "分数要会读"
+    },
+    {
+      "source": "voice",
+      "target": "voicerun",
+      "label": "从延迟账到运行时契约"
+    },
+    {
+      "source": "stream",
+      "target": "voicerun",
+      "label": "事件流纪律原样适用"
+    },
+    {
+      "source": "serving",
+      "target": "voicerun",
+      "label": "60 分钟上限靠日志续接"
+    },
+    {
+      "source": "tools",
+      "target": "voicerun",
+      "label": "打断时挂起的调用要收"
     }
   ]
 }

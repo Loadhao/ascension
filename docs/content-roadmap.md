@@ -223,8 +223,8 @@ K8s×JVM 之后的容量与弹性联动、单元化落地细节。
 ## 7. Agent 开发能力地图与 AG 批次（用户 2026-12-10 定向）
 
 用户定向「补充更多 Agent 开发知识库，从小白到大神之路」，故为本方向另开一批。
-开批前 `ai` 方向 53 篇；本批落地后现算 **64 篇**（2026-12-10：foundation 8 ·
-basic/agent 6 · llm 13 · intermediate/agent 19 · advanced/agent 16 ·
+开批前 `ai` 方向 53 篇；本批落地后现算 **65 篇**（2026-12-10：foundation 8 ·
+basic/agent 6 · llm 13 · intermediate/agent 19 · advanced/agent 17 ·
 advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/权限/规划/
 上下文/记忆/RAG/MCP/子代理/团队）已相当厚**，本批不重复；缺口集中在
 **把 Agent 当成一个软件系统来交付**的那几条线。
@@ -236,7 +236,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套 |
 | L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | **多轮任务的成本与延迟账**（与 L4 那条同源，尚无专篇） |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对） |
-| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a` | **委托身份与授权**、**延迟与成本的轮次账**、**实时语音运行时** |
+| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime` | **委托身份与授权**、**延迟与成本的轮次账** |
 | L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01` | **Agentic 后训练（SFT traces → 可验证奖励 RL）** |
 
 **AG 批次（当前 13 条，优先级自上而下）**。证据为 2026-12-10 现算：
@@ -253,10 +253,10 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | **AG-07** | ai · `ai/advanced/eval/02-agentic-post-training.md` | 广度 | 拿自家 Agent 的成功轨迹去练模型，最小可行路线是什么、什么时候根本不该练 | `GRPO`/`后训练`/`agentic RL` 全库零命中；`04-lora` 只到原理、`eval/01` 只到 RLHF 概念 | done 2026-12-10 · `ai/advanced/eval/02-agentic-post-training.md`（三件套 + 速答行齐） |
 | **AG-08** | ai · `ai/intermediate/agent/19-deep-research-agent.md` | 均衡 | 一个「查资料写到能引用」的 Agent 是怎么把检索、分支、汇总、引用缝起来的 | `Deep Research` 全库零命中；`11-rag-advanced` 停在单次召回质量 | done 2026-12-10 · `ai/intermediate/agent/19-deep-research-agent.md`（三件套 + 速答行齐）|
 | **AG-09** | ai · `ai/basic/agent/00-when-not-to-agent.md` | 广度 | 拿到一个需求，先判它该做成单次调用、固定 workflow，还是真需要自主循环 | 「什么时候不用」全库零命中；`10-agent-frameworks` 只讲框架选型、不讲任务该不该自主 | done 2026-12-10 · `ai/basic/agent/00-when-not-to-agent.md`（三件套 + 速答行齐）|
-| **AG-10** | ai · `ai/advanced/agent/17-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | todo |
-| **AG-11** | ai · `ai/advanced/agent/18-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | todo |
+| **AG-10** | ai · `ai/advanced/agent/18-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | todo |
+| **AG-11** | ai · `ai/advanced/agent/19-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | todo |
 | **AG-12** | ai · `ai/advanced/agent/16-coding-agent.md` | 均衡 | 一个会改代码的 Agent，怎么拿上下文、怎么落补丁、怎么靠反馈闭环收敛 | `SWE-bench` 全库零命中；`intermediate/agent/13-computer-use` 讲的是看屏幕操作 GUI | done 2026-12-10 · `ai/advanced/agent/16-coding-agent.md`（三件套 + 速答行齐）|
-| **AG-13** | ai · `ai/advanced/agent/19-voice-agent-runtime.md` | 广度 | 语音 Agent 的运行时契约：实时传输、服务端 VAD、打断时挂起的工具调用怎么收 | `实时语音` 全库零命中；`intermediate/llm/09-voice` 讲三段流水线与延迟账，不含事件流与工具交错 | todo |
+| **AG-13** | ai · `ai/advanced/agent/17-voice-agent-runtime.md` | 广度 | 语音 Agent 的运行时契约：实时传输、服务端 VAD、打断时挂起的工具调用怎么收 | `实时语音` 全库零命中；`intermediate/llm/09-voice` 讲三段流水线与延迟账，不含事件流与工具交错 | done 2026-12-10 · `ai/advanced/agent/17-voice-agent-runtime.md`（三件套 + 速答行齐；落点由计划的 19 改为 17，AG-10/AG-11 顺延 18/19）|
 
 三条落地纪律（沿用 §5 与 B1 的做法）：
 
@@ -267,13 +267,17 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 3. 外部事实一律核官方文档后落地，核不实的数字不写进正文——本批八条
    API/产品细节多（事件名、内核机制、参数默认值），口述印象一律不进站。
 
-落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-09、AG-12 共 11 条已成稿并按
-纪律接线（AG-12 落点从计划的 `18-coding-agent` 改为 `16-coding-agent`，因为
-`advanced/agent` 目录里 16 是第一个空号；AG-10/AG-11 的计划落点随之顺延为
-17/18）。本批 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。核不实而**主动不写**
-的内容登记在此，免得下轮又去补：OpenAI `seed` 的逐字口径、Daytona 关于
-Firecracker 的厂商说法、Anthropic 取消后是否计费、Hugging Face OpenEnv/TRL 的
-实现细节、OpenAI Codex 的仓库上下文机制（只写「未见公开说明」）、反馈闭环收益
-的论文级受控实验（只引官方工程文档与工具自带对照）、社区流传的恶意技能批量入库
-数字（1100+ 与 341 两种口径互相冲突、一手来源不可达，一律不采信）。余 AG-10
-（委托身份）、AG-11（延迟与成本账）、AG-13（实时语音运行时）三条。
+落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-09、AG-12、AG-13 共 12 条已成稿
+并按纪律接线。落点按「目录内第一个空号」定，与计划编号有三处差异：AG-12 由
+`18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
+`17-voice-agent-runtime`，AG-10/AG-11 的计划落点随之顺延为 18/19。本批
+`pnpm build` 与 `pnpm verify:docs` 48 项全绿。核不实而**主动不写**的内容登记在
+此，免得下轮又去补：OpenAI `seed` 的逐字口径、Daytona 关于 Firecracker 的厂商
+说法、Anthropic 取消后是否计费、Hugging Face OpenEnv/TRL 的实现细节、OpenAI
+Codex 的仓库上下文机制（只写「未见公开说明」）、反馈闭环收益的论文级受控实验
+（只引官方工程文档与工具自带对照）、社区流传的恶意技能批量入库数字（1100+ 与
+341 两种口径互相冲突、一手来源不可达，一律不采信）、实时语音的毫秒级延迟区间
+（OpenAI 文档只给 60 分钟会话上限与 token↔毫秒计费比，毫秒数只引 Moshi 论文并
+标明是论文口径）。另记一条**待复算**：AG-13 的 Gemini Live 条目是经文档镜像核对
+的（本网络直连 ai.google.dev 超时），落地后应点开原页复算字段名。余 AG-10
+（委托身份）与 AG-11（延迟与成本账）两条。
