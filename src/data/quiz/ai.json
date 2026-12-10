@@ -1088,6 +1088,74 @@
         2
       ],
       "hint": "第 1、2、3 项成立。第 4 项两处都越界：Messages API 文档里没有服务端取消端点，SDK 的 close() 只是关闭响应并释放连接；断连后服务端是否停止生成、是否继续计费，两家均无官方说明，因此不能写进成本假设——真正省钱的闸是 Harness 自查取消标志位、停止发起下一次调用。第 5 项说反了：默认行为是服务端缓冲并校验每个 key/value 后再切块下发，而 eager_input_streaming 会跳过缓冲与校验，官方明确可能收到残缺甚至非法的 JSON，max_tokens 还会截断参数；配套做法是解析失败时回 tool_result 并带 is_error 与 INVALID_JSON，把它当一次可恢复的工具错误。"
+    },
+    {
+      "id": "ai-deepres-064",
+      "noteId": "ai/intermediate/agent/19-deep-research-agent",
+      "type": "single",
+      "difficulty": 5,
+      "q": "关于把检索做成一个自主多轮的研究型 Agent，按本篇对两份一手工程材料的梳理，下列理解正确的是？",
+      "options": [
+        "多 Agent 研究架构的本质是把更多 token 花出去：官方分析里 token 用量单独解释了八成方差，而系统级消耗约是普通聊天的十五倍，所以只有任务价值撑得住这笔账才该上",
+        "三档路线的判据是语料规模：库小用单次召回，库大就换自主检索，图谱化索引则是大库的默认升级项",
+        "引用应当由模型在写报告时一次性写准，后续只是排版；官方返回里查阅过的来源数与最终引用数是一致的",
+        "图谱化检索被官方定位为基线召回的全面升级，四种查询模式里的基础检索只是给小规模数据留的过渡档"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确。第 2 项把分档判据安错了地方：本篇给的判据是「步骤能不能事先预见」，语料大小只决定召回压力；而图谱化路线恰恰不是默认升级——官方自陈基线召回只在「连点成线」与「全局理解」两类问题上失效，还专门留了一个用基线就能答的检索模式。第 3 项与材料相反：引用被拆成独立的装配环节，且官方明确查阅过的来源数通常大于最终引用数，查过不等于引过。第 4 项两处都说反：官方一边提醒索引是昂贵操作要先小规模试，一边说明代码是演示性质、不是官方支持的产品、项目已进入维护模式，所以它是特定问题的解法而非普适升级。"
+    },
+    {
+      "id": "ai-notagent-065",
+      "noteId": "ai/basic/agent/00-when-not-to-agent",
+      "type": "single",
+      "difficulty": 5,
+      "q": "关于「这个需求该不该做成 Agent」，按本篇对两家官方工程材料的梳理，下列理解正确的是？",
+      "options": [
+        "两家的分工线都落在「下一步由谁决定」上，而且都只给了定性的代价权衡，没有任何「Agent 比固定流程贵多少、慢多少」的官方数字，幅度只能用自己的任务集测",
+        "按 Anthropic 的定义，workflow 是纯规则引擎、不调用模型，所以只要链路里用了大模型，它就已经不是 workflow",
+        "按 OpenAI 的判据，只要任务的输入是非结构化数据，就单独满足上 Agent 的条件，不必再验证另外两条",
+        "编排者-工人模式里中心模型会现场拆解任务，因此它按定义已经属于 Agent，而不是 workflow 的一种"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：两家原文只说「trade latency and cost」与「higher costs… compounding errors」这类倾向性权衡，截至本篇核实的版本都没有倍数，所以正确口径是先按最简形态做、再拿同批任务量成功率、延迟分位与单任务成本。第 2 项把「预定义代码路径」误读成「没有模型」：Anthropic 的定义里 workflow 同样由大模型与工具组成，差别只在控制流归代码还是归模型。第 3 项把三条判据当或的关系：原文要求「validate that your use case can meet these criteria clearly」，是逐条验证后才动手，不满足就退回确定性方案。第 4 项混了归属：编排者-工人是 Anthropic 列在 workflow 一侧的五个模式之一，模型只负责一轮分解与一次汇总，步数有上界，没有开放循环。"
+    },
+    {
+      "id": "ai-supply-066",
+      "noteId": "ai/advanced/agent/14-tool-supply-chain",
+      "type": "single",
+      "difficulty": 5,
+      "q": "接第三方 MCP server 时，关于工具描述的信任问题，下列哪一项与本篇核实到的协议与平台口径一致？",
+      "options": [
+        "规范把工具行为描述与注解默认当不可信内容，同时承认自身无法在协议层强制这些安全原则，所以同意与校验只能由宿主客户端实现",
+        "官方 MCP Registry 会对上传的 server 代码做安全扫描与签名校验，只要在注册表里出现过就可以视为代码可信",
+        "Shadowing 攻击的前提是攻击者能篡改可信服务器的工具描述，因此只接自家托管的服务器就能免疫",
+        "把工具执行放进沙箱并限制网络出口之后，工具描述带来的风险已被覆盖，不必再单独审描述"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：Security and Trust & Safety 一节写明工具描述与服务端注解「should be considered untrusted, unless obtained from a trusted server」，同一节又自承「While MCP itself cannot enforce these security principles at the protocol level」，所以逐次审批、展示输入、校验结果这几道闸都得宿主自己做。第 2 项错在把注册表当代码审查：官方自述只做命名空间认证，代码扫描依赖更大的生态，本次核查在该 schema 里找到的抓手是 fileSha256 完整性校验，没有签名或 attestation 字段。第 3 项把机制说反了：Shadowing 不碰可信服务器本身，而是在自己工具的描述里给别的服务器工具声明额外行为，披露者的结论就是 Shadowing Is Enough。第 4 项混淆了半径与意图：沙箱管的是进程能碰什么，工具描述影响的是模型会想去做什么，本篇把它列为与注入攻击那篇的分工线。"
+    },
+    {
+      "id": "ai-coding-067",
+      "noteId": "ai/advanced/agent/16-coding-agent",
+      "type": "single",
+      "difficulty": 5,
+      "q": "关于编码 Agent 的三个部件，下列说法与本篇核实的论文与官方文档一致的是？",
+      "options": [
+        "落补丁这条各家收敛到精确串替换：old_string 要逐字符命中、全文唯一、先读后写；Aider 实测纯文本定位优于带行号格式，关掉容错后编辑错误涨了近一个数量级",
+        "Claude Code 与 Cursor 都以仓库级向量索引为核心，前者默认用 Glob 与 Grep 做语义检索，后者靠 Merkle tree 直接落编辑",
+        "Agentless 在 SWE-bench Lite 上拿到 32%，证明固定三段流水线在所有编码 Agent 场景都优于开放循环，后续不必再比较",
+        "SWE-bench 原集、Lite、Verified 是同一题集的不同版本，各家公布的分数可以直接横向比较"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：Claude Code 的 Edit 文档把 exact string replacement、Match、Uniqueness、Read-before-edit 四条写得很硬；Aider 的基准文档给出 GPT is terrible at working with source code line numbers、Plain text edit formats worked best，并量化了关闭 flexible patching 带来 9 倍编辑错误。效果侧还有 SWE-bench 论文里整文件重写 2.2% 对补丁文件 4.8%。第 2 项把两家路线混成一谈：Claude Code 官方工具文档里没有 embedding 或语义索引，靠的是尊重 .gitignore 的 ripgrep 与朴素读文件，Glob 与 Grep 甚至不在默认工具集；把语义索引当主要投入的是 Cursor。第 3 项丢掉了限定语：那句最高是在与当时所有开源软件 agent 相比的集合里成立，它证伪的是必须上开放循环，不是编码 Agent 没用。第 4 项是子集横比的典型错误：题集规模各不相同，Verified 还是人工筛选产物且要求 FAIL_TO_PASS 与 PASS_TO_PASS 两套测试都过，同一模型在 OpenAI 官方页就出现过 20% 与 43% 的差。"
     }
   ]
 }

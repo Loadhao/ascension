@@ -370,6 +370,30 @@
       "label": "流式与中断",
       "href": "/ai/intermediate/agent/17-streaming-interrupt/",
       "group": "应用"
+    },
+    {
+      "id": "deepres",
+      "label": "检索型 Agent",
+      "href": "/ai/intermediate/agent/19-deep-research-agent/",
+      "group": "应用"
+    },
+    {
+      "id": "notagent",
+      "label": "该不该做成 Agent",
+      "href": "/ai/basic/agent/00-when-not-to-agent/",
+      "group": "应用"
+    },
+    {
+      "id": "supply",
+      "label": "工具供应链信任",
+      "href": "/ai/advanced/agent/14-tool-supply-chain/",
+      "group": "应用"
+    },
+    {
+      "id": "coding",
+      "label": "编码 Agent 全案",
+      "href": "/ai/advanced/agent/16-coding-agent/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -820,6 +844,106 @@
       "source": "stream",
       "target": "serving",
       "label": "事件序号与续传"
+    },
+    {
+      "source": "rag",
+      "target": "deepres",
+      "label": "单次召回→自主多轮"
+    },
+    {
+      "source": "ragadv",
+      "target": "deepres",
+      "label": "召回质量是底座"
+    },
+    {
+      "source": "subagent",
+      "target": "deepres",
+      "label": "分头检索的执行体"
+    },
+    {
+      "source": "deepres",
+      "target": "multiagent",
+      "label": "领队-工人编排范式"
+    },
+    {
+      "source": "kb",
+      "target": "deepres",
+      "label": "要不要上图谱"
+    },
+    {
+      "source": "ageval",
+      "target": "deepres",
+      "label": "终态评测与判分器"
+    },
+    {
+      "source": "deepres",
+      "target": "serving",
+      "label": "长任务的检查点"
+    },
+    {
+      "source": "agent",
+      "target": "notagent",
+      "label": "第一问"
+    },
+    {
+      "source": "notagent",
+      "target": "agentloop",
+      "label": "判完再写循环"
+    },
+    {
+      "source": "notagent",
+      "target": "guardrails",
+      "label": "自主度换护栏"
+    },
+    {
+      "source": "notagent",
+      "target": "deepres",
+      "label": "形态判据的实战样本"
+    },
+    {
+      "source": "mcp",
+      "target": "supply",
+      "label": "工具描述就是攻击面"
+    },
+    {
+      "source": "sandbox",
+      "target": "supply",
+      "label": "半径管不住意图"
+    },
+    {
+      "source": "guardrails",
+      "target": "supply",
+      "label": "内容层之后是信任层"
+    },
+    {
+      "source": "permission",
+      "target": "supply",
+      "label": "授权要跟着描述重问"
+    },
+    {
+      "source": "agentloop",
+      "target": "coding",
+      "label": "机制收在一个场景上"
+    },
+    {
+      "source": "tooldesign",
+      "target": "coding",
+      "label": "ACI 是编码 Agent 的地基"
+    },
+    {
+      "source": "context",
+      "target": "coding",
+      "label": "上下文喂法决定上限"
+    },
+    {
+      "source": "agenttest",
+      "target": "coding",
+      "label": "反馈闭环靠可测试性"
+    },
+    {
+      "source": "ageval",
+      "target": "coding",
+      "label": "分数要会读"
     }
   ]
 }

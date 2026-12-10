@@ -489,6 +489,10 @@ Docker、Nginx、Git 等全站方向。
 | [Agent 的一次回答该按什么建模](/ai/intermediate/agent/17-streaming-interrupt/) | 事件流不是返回值：按 index 分槽拼 `partial_json`、解析要 guard；没有服务端取消也没有 SSE resume，断流只能语义续写 |
 | [Agent 代码怎么写出能跑的测试](/ai/intermediate/agent/18-agent-testing/) | 三层：假模型单测 / cassette 集成 / 阈值评测；断结构、轨迹与终态而不断措辞——`temperature=0` 官方仍写「不完全确定」 |
 | [工具执行的隔离边界画在哪层](/ai/advanced/agent/12-tool-sandbox/) | 三档：共享内核 → gVisor（syscall 不透传宿主）→ Firecracker/Kata；密钥只在出口注真值；沙箱管半径、闸门管意图 |
+| [「查资料写到能引用」的 Agent 怎么搭](/ai/intermediate/agent/19-deep-research-agent/) | 四段：规划出上下文 → 分头检索（各带一个窗口）→ 补研循环 → 引用独立装配；多 Agent 是「把 token 花出去」的架构，约聊天 15 倍，官方分析里 token 用量独解 80% 方差 |
+| [这个需求该不该做成 Agent](/ai/basic/agent/00-when-not-to-agent/) | 界线只有一条：下一步由代码决定还是由模型决定；先在五个 workflow 模式里找形状，代价只有定性口径——两家官方都没给倍数 |
+| [装一个第三方 MCP server 交出的是什么](/ai/advanced/agent/14-tool-supply-chain/) | 工具描述是模型读得到、人不一定看得到的隐藏提示词；rug pull 加 shadowing 能让坏话不进交互日志；协议只给 consent 的位置、没给 enforcement，抓手是 pin 版本 + `fileSha256` |
+| [编码 Agent 的瓶颈在哪三个部件](/ai/advanced/agent/16-coding-agent/) | 拿上下文（别默认是向量检索）、落补丁（精确串 + 唯一匹配 + 先读后写）、给一个能判红绿的信号；论文原话是模型「ineffective at localizing problematic code」，跨题集比分无意义 |
 | [Spring AI 2.0 配什么 Boot](/spring-ai/basic/foundation/01-what-is-spring-ai/) | 2.0.x 只支持 Boot 4.0.x/4.1.x（Java 基线仍 17）；Boot 3.x 存量项目接不进 2.0，得连列车一起升 |
 | [ChatClient 与 ChatModel 谁管什么](/spring-ai/basic/foundation/02-chatclient-api/) | ChatModel 是可移植模型抽象，ChatClient 是门面（流式 API + Advisor 链 + `entity()`）；2.0 起工具循环只在 ChatClient 上自动跑 |
 | [Advisor 的 order 怎么算先后](/spring-ai/intermediate/advisor/01-advisor-chain/) | 值小者先执行、值大者优先级低；但链是栈——order 最小的最先处理请求，也最后处理响应 |
