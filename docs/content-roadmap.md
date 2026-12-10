@@ -279,12 +279,12 @@ AG-15 仍未落笔。落点按「目录内第一个空号」定，
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **24 卷/191 题**，分十一轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+由 1 卷/7 题增至 **26 卷/207 题**，分十二轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
-三篇亦各有 8 题，L2 能力层九篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
+三篇亦各有 8 题，L2 能力层十一篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
 `03-context-engineering`、`09-subagent`、`16-tool-design`、`04-memory`、`02-system-prompt`、
-`07-error-recovery`、`08-mcp`、`05-skill-loading`）；`16-tool-design` 的 relate 需先补图谱边
+`07-error-recovery`、`08-mcp`、`05-skill-loading`、第十二轮加 `10-agent-evaluation`、`06-rag`）；`16-tool-design` 的 relate 需先补图谱边
 `tooldesign → recovery`（「错误分类触发不同恢复」，依据即本篇「不同类型触发不同行为
 （错误恢复篇）」那句），是本批第一次为出题而补边；
 第九轮的 `sp`（`02-system-prompt`）与 `rec`（`07-error-recovery`）两卷各 8 题，relate 都直接挂既有边
@@ -303,7 +303,8 @@ L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budge
 每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用；本段原写「六卷各带 1 道
 multiple」是按首批读数，23 卷现算已是 **16 卷各带 1 道 multiple**（余 7 卷只用单选/判断），
 第十一轮后现算 **24 卷里 17 卷带 multiple**：16 卷各 1 道、本轮 `mae` 卷带 2 道，余 7 卷仍只用
-单选/判断。同段那句「每卷 5 recall + 1 diverge + 1 interview + 1 relate」也是首批形状，本轮
+单选/判断；第十二轮 `eval`/`rag` 两卷各带 2 道（recall 多选 + diverge 多选）后，现算 **26 卷里 19 卷带 multiple**
+（16 卷各 1 道、3 卷各 2 道），余 7 卷只用单选/判断。同段那句「每卷 5 recall + 1 diverge + 1 interview + 1 relate」也是首批形状，本轮
 `mae` 卷是 4 recall + 1 diverge + 2 relate + 1 interview（relate 顶掉一题 recall 以挂两条既有邻居边），
 sp 与 rec 两卷的多选同形（三个正确项 + 两个被正文否掉的口径），引文全部现算为本篇连续原文（`norm()` 只剥 `**` 与空白，正文里 `*「英文原句」*`
 这种**单星号斜体**会连星号一起留下，取引文时须绕开或整段照抄），`stream-pXX` 因与 js 方向同前缀撞号已改
@@ -335,7 +336,7 @@ DWD 与 service account `subject` 三条取文通道全失败、OpenAI 无任何
 ——DCR 从 06-18 的 SHOULD 降到 11-25 的 MAY，引用协议必须带版本号，这条已写成
 正文第八节。**待复算**同 AG-11 一条：AWS 那两个 MCP 条件键与 Anthropic 的
 Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-15
-一条新立候选（AG-14 已于第十一轮成稿），与 L2「19 篇仅 9 篇配卷、余 10 篇」（未配：01 待办规划、06 RAG、10 评测、
+一条新立候选（AG-14 已于第十一轮成稿），与 L2「19 篇仅 11 篇配卷、余 8 篇」（未配：01 待办规划、
 11 RAG 进阶、12 结构化输出、13 computer use、14 可观测、15 知识库、
 18 可测试性、19 检索型全案）。
 
@@ -372,3 +373,24 @@ Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺
 验证：`pnpm build` 771 页 exit 0，`pnpm verify:docs` 48 项全绿 exit 0（本篇卷 42→43 卷/
 324→332 题、参与比对题库 760→761 题、空转守卫读数仍「方向 33｜已有卷 4｜存量待补 29」）；
 本轮改动全部落在自有文件，他人未提交的 linux/python 两篇与 java testcontainers 新篇未 stage。
+
+第十二轮（纯出题轮，L2 缺口收二）：`eval-p01~p08` 挂 `10-agent-evaluation`、`rag-p01~p08` 挂
+`06-rag`，两卷各 8 题，形状同为 3 recall 分属三节 + 1 道 recall 判断 + 1 diverge + 2 relate +
+1 interview。relate 全部挂既有边、本轮**未新增任何图谱边**：`eval` 卷第一次把第十一轮新立的
+`20-multi-agent-eval` 当邻居用上（即本轮刚加的 `ageval → maseval`「指标要升级为 pass^k」），
+另一条挂 `agentobs → ageval`「坏 case 回流评测」；`rag` 卷挂 `rag → ageval` 与 `rag → emb`，
+后者把「入门层讲向量怎么来、本篇讲检索侧怎么用」的分工写进题面。`eval`/`rag` 前缀跨
+`src/data/papers/*.json` 现算 0 撞号（js 侧占的是 `stream`/`emitter`/`memleak`），16 题题面与
+761 题全局题库 0 重合，字段侧 0 反引号 0 星号 0 直双引号。
+
+再记一条引文纪律，比上一轮的 `>` 教训更阴：初稿把带 `**` 的原句整段抄进 `quote`，`norm()` 剥星号
+所以校验放行，但作答页按纯文本渲染会把星号露出来——本轮已在入库前把两处 `quote` 改成去星号版本
+（正文原样不动）。同理，带直双引号的句子不作引文：`06-rag` 首段「把文档全塞给大模型」、
+`10-agent-evaluation` 开头两处「感觉挺准的」「感觉这版更好」都因此被绕开，引文改取同节其他连续串。
+
+现算收尾读数：`src/data/papers/ai.json` 26 卷/207 题（自本段起点 19 卷/151 题净增 7 卷/56 题，
+逐卷 8 题逐笔可对；本段之前如何从台账早先写的「15 卷 120 题」涨到 19 卷未回头复核，含并行轮次的
+补卷，登记不追）。全站本篇卷 43→45 卷/332→348 题。验证：`pnpm build` 771 页 exit 0，
+`pnpm verify:docs` 48 项全绿 exit 0，空转守卫读数仍「方向 33｜已有卷 4｜存量待补 29」。
+下一轮最近可取：L2 余 8 篇里 `14-agent-observability`（67 行）、`15-knowledge-base`（65 行）、
+`12-structured-output`（71 行）三篇宿主最短、出题成本最低；`AG-15` 仍需先有取证材料才动笔。
