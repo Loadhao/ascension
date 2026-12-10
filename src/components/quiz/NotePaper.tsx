@@ -56,10 +56,14 @@ export default function NotePaper({ paper, slugs }: Props) {
   const q = qs[Math.min(index, qs.length - 1)]!;
   const isLast = index === qs.length - 1;
 
+  // 题库里的 section 存的是 Markdown 原文，标题带转义下划线（consume\_lead\_inbox）时
+  // 与 Starlight 渲染后的 headings[].text 不同形：锚点会静默落空、徽标还会露出反斜杠
+  const pretty = (name: string) => name.replace(/\\([_*`\[\]~])/g, '$1');
+
   const sectionHref = (name: string) => {
     // 与包装层同口径：先按原样找，再按「去强调/反引号与空白」找——
     // Starlight 的 headings[].text 会剥掉行内 code 标记，正文标题里带 `x` 时两者不同形
-    const alt = name.replace(/[*`]/g, '').replace(/[\s　]/g, '');
+    const alt = pretty(name).replace(/[*`]/g, '').replace(/[\s　]/g, '');
     const slug = slugs[name] ?? slugs[alt];
     return slug ? withBase(`/${paper.noteId}/`) + `#${slug}` : null;
   };
@@ -167,7 +171,7 @@ export default function NotePaper({ paper, slugs }: Props) {
         </span>
         <span className="quiz-chip">{KIND_LABEL[q.kind]}</span>
         <span className="quiz-chip">{q.type === 'multiple' ? '多选' : q.type === 'judge' ? '判断' : '单选'}</span>
-        <span className="np-section-chip">{q.section}</span>
+        <span className="np-section-chip">{pretty(q.section)}</span>
       </div>
 
       <h2 className="quiz-question">{q.q}</h2>
@@ -233,7 +237,7 @@ export default function NotePaper({ paper, slugs }: Props) {
           </p>
           <p>{q.why}</p>
           <p className="np-source">
-            依据 · {q.section}
+            依据 · {pretty(q.section)}
             {sectionHref(q.section) && (
               <>
                 {' —— '}
