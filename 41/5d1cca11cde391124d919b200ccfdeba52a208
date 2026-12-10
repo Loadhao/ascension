@@ -1,0 +1,47 @@
+src/content/docs/ai/advanced/agent/12-tool-sandbox.md
+  s_8b4a2a9f7f4e67::t_5aa3f25c31b306 171-173
+src/content/docs/ai/advanced/agent/22-agent-rollout.md
+  s_8b4a2a9f7f4e67::t_46ff603244e566 143-144
+  s_8b4a2a9f7f4e67::t_b6c726cab7b9fa 197-199
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_329c4942f6ede1 2260-2261
+src/content/docs/guide/interview-cheatsheet.md
+  s_8b4a2a9f7f4e67::t_bba631d1c97bd3 503-504
+src/content/docs/ai/advanced/agent/13-agent-serving.md
+  s_8b4a2a9f7f4e67::t_60ed9046ccd1f9 91-92,97-98
+  s_8b4a2a9f7f4e67::t_c46d63590cdfdd 160-162
+src/content/docs/ai/advanced/agent/24-human-in-the-loop.md
+  s_8b4a2a9f7f4e67::t_4f5bea25f1381b 1-19,21-242
+  s_8b4a2a9f7f4e67::t_cd4cb78d27a903 20
+src/content/docs/ai/advanced/agent/23-durable-execution.md
+  s_8b4a2a9f7f4e67::t_bb03976a440a87 1-281
+src/content/docs/ai/advanced/agent/21-shared-knowledge.md
+  s_8b4a2a9f7f4e67::t_d5b9645d0e24bd 161-163
+src/content/docs/ai/advanced/agent/18-agent-latency-budget.md
+  s_8b4a2a9f7f4e67::t_86f3092ac0a4c3 237-242
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_59e39881c5d92c 1206-1210
+  s_8b4a2a9f7f4e67::t_5535ddae626da6 439-450
+  s_8b4a2a9f7f4e67::t_25af1be45ab32f 1166-1205
+  s_8b4a2a9f7f4e67::t_bf07882fa2633e 1211-1225
+src/data/papers/ai.json
+  s_8b4a2a9f7f4e67::t_f69e7b84c25aae 7795-8134
+src/data/quiz/ai.json
+  s_8b4a2a9f7f4e67::t_7e2fbdbc43f564 1329-1400
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "415d1cca11cde391124d919b200ccfdeba52a208",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
