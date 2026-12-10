@@ -233,11 +233,11 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 
 | 阶段 | 读者要能做到 | 现有覆盖 | 缺口 |
 | --- | --- | --- | --- |
-| L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套 |
+| L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
 | L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | **多轮任务的成本与延迟账**（与 L4 那条同源，尚无专篇） |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对） |
 | L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime` | **委托身份与授权**、**延迟与成本的轮次账** |
-| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01` | **Agentic 后训练（SFT traces → 可验证奖励 RL）** |
+| L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** |
 
 **AG 批次（当前 13 条，优先级自上而下）**。证据为 2026-12-10 现算：
 在 `src/content/docs` 全库对关键词做大小写不敏感检索，「零命中」即全站无专篇专节。
@@ -271,10 +271,11 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 并按纪律接线。落点按「目录内第一个空号」定，与计划编号有三处差异：AG-12 由
 `18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
 `17-voice-agent-runtime`，AG-10/AG-11 的计划落点随之顺延为 18/19。本批
-`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 5 卷 40 题（`src/data/papers/ai.json`
-由 1 卷增至 6 卷）：形态分档、流式与中断、编码 Agent、工具供应链、语音运行时各一卷，
-每卷 5 recall + 1 diverge + 1 interview + 1 relate、single/judge 混用（供应链卷带 1 道
-multiple）；引文全部现算为本篇连续原文，`stream-pXX` 因与 js 方向同前缀撞号已改
+`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 10 卷 80 题（`src/data/papers/ai.json`
+由 1 卷/7 题增至 **11 卷/87 题**），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档）；
+每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用、supply 与 perm
+两卷各带 1 道 multiple；引文全部现算为本篇连续原文，`stream-pXX` 因与 js 方向同前缀撞号已改
 `intpt-pXX`——题 id 是全站唯一，出题前须跨 `src/data/papers/*.json` 现算前缀。核不实而**主动不写**的内容登记在
 此，免得下轮又去补：OpenAI `seed` 的逐字口径、Daytona 关于 Firecracker 的厂商
 说法、Anthropic 取消后是否计费、Hugging Face OpenEnv/TRL 的实现细节、OpenAI
