@@ -234,9 +234,9 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | 阶段 | 读者要能做到 | 现有覆盖 | 缺口 |
 | --- | --- | --- | --- |
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
-| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | **多轮任务的成本与延迟账**（与 L4 那条同源，尚无专篇） |
+| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；缺口变为**本层 19 篇里仅 3 篇配了本篇卷**（17 流式、03 上下文、09 子智能体），其余 16 篇的考点还没吃到能成套做题 |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对） |
-| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime` | **委托身份与授权**、**延迟与成本的轮次账** |
+| L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget` | **委托身份与授权**（AG-10，唯一未落条） |
 | L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** |
 
 **AG 批次（当前 13 条，优先级自上而下）**。证据为 2026-12-10 现算：
@@ -273,11 +273,11 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 `17-voice-agent-runtime`，AG-11 由 `19-agent-latency-budget` 提前为
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
-`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 13 卷 104 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **14 卷/111 题**，分四轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
+由 1 卷/7 题增至 **16 卷/127 题**，分五轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
-三篇亦各有 8 题；
+三篇亦各有 8 题，L2 能力层起步两篇（`03-context-engineering`、`09-subagent`）成套；
 每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用、vllm/supply/perm/hook/sbx/srv
 六卷各带 1 道 multiple；引文全部现算为本篇连续原文（`norm()` 只剥 `**` 与空白，正文里 `*「英文原句」*`
 这种**单星号斜体**会连星号一起留下，取引文时须绕开或整段照抄），`stream-pXX` 因与 js 方向同前缀撞号已改
