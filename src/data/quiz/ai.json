@@ -1173,6 +1173,23 @@
         0
       ],
       "hint": "第 1 项正确：官方指令是在收到 input_audio_buffer.speech_started 时立刻停止播放并丢弃该条已排队的音频，随后带 item_id、content_index、audio_end_ms 发 conversation.item.truncate；同一篇还注明截断「doesn't provide a truncated transcript」，所以音频截了、转写仍是全文。服务端管缓冲的是 WebRTC 与 SIP 那条路径。第 2 项把策略开关说成了托管：turn_detection 里 create_response 决定沉默了要不要自动答、interrupt_response 决定插话要不要掐断当前回答，两者都是可关的策略；Gemini 另留了 activity_start、activity_end、audio_stream_end 的手动通道。第 3 项与原文相反：「The Realtime models also support function calling」，官方给 chained 三段路线的理由正是要在识别、Agent 与合成之间检查或改写文本；mini 档的代价是指令遵循与工具调用效果下降，不是不能调。第 4 项无据可引：本次核查在 OpenAI 的 Realtime 与语音 Agent 文档里没有找到毫秒区间，只有每 100 毫秒输入音频算 1 token、每 50 毫秒输出算 1 token 的计费换算与 60 分钟会话上限；可指认的毫秒数来自 Moshi 论文（级联 several seconds 对自身 160/200ms 的对照），属论文口径而非厂商 SLA。"
+    },
+    {
+      "id": "ai-budget-069",
+      "noteId": "ai/advanced/agent/18-agent-latency-budget",
+      "type": "single",
+      "difficulty": 5,
+      "q": "关于一次 Agent 任务的延迟与成本账，下列哪一项与本篇核实的官方口径一致？",
+      "options": [
+        "官方用量字段是 best-effort 且没有耗时字段，所以轮次、耗时与四类 token 要自己逐轮打点累加",
+        "Anthropic 给的约 4 倍与 15 倍是 API 计费口径，任何 Agent 任务都可以按 15 倍预算报价",
+        "上下文压缩总是省钱：清掉旧工具结果减少输入，提示缓存的折扣会跟着一起生效",
+        "迭代上限有跨框架的行业默认值，两家主流框架都按同一数字兜住失控循环"
+      ],
+      "answer": [
+        0
+      ],
+      "hint": "第 1 项正确：OpenAI Agents API 明文 session/turn 的 usage 是 best-effort、可为 null，且「These counts are not a final bill」，同页还说明这些字段不单独暴露 cache-write 计数；Anthropic 的 Claude Agent SDK 成本页直说 total_cost_usd 与 costUSD 是 client-side estimates、禁止据此结算或触发财务决策。两家都没有 duration/latency 字段，所以耗时与账本必须自己按轮次记录。第 2 项把经验值当计费规则：4 倍/15 倍出自 Anthropic 多 Agent 工程页的内部研究类评测，同句自带「multi-agent systems require tasks where the value of the task is high enough to pay for the increased performance」的前提，OpenAI 与 Google 没有给出可比倍数。第 3 项方向相反：OpenAI 写明「Summarization, compaction, or context truncation can change the prefix and reset cache reuse」，Anthropic 的 context editing 同样说明清理工具结果会作废已缓存前缀、要「clear enough tokens to make the cache invalidation worthwhile」，其默认触发线是 100,000 input tokens、保留 3 个 tool use，所以每轮微调式裁剪最坏。第 4 项无统一默认：OpenAI Agents SDK 的 max_turns 取源码常量 DEFAULT_MAX_TURNS=10，LangGraph 1.1.4 起是 10,007 个 super-step（1.0.6~1.1.3 为 10,000），差三个数量级；社区流传的「默认 25」在一手文档里核不到出处，本篇不采信。"
     }
   ]
 }

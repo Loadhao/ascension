@@ -2251,6 +2251,7 @@ export default defineConfig({
                         { label: 'A2A 互操作', link: '/ai/advanced/agent/15-agent-interop-a2a/' },
                         { label: '编码 Agent 全案', link: '/ai/advanced/agent/16-coding-agent/' },
                         { label: '语音 Agent 运行时', link: '/ai/advanced/agent/17-voice-agent-runtime/' },
+                        { label: '延迟与成本账', link: '/ai/advanced/agent/18-agent-latency-budget/' },
                       ],
                     },
                   ],

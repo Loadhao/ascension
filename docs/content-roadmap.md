@@ -254,7 +254,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | **AG-08** | ai · `ai/intermediate/agent/19-deep-research-agent.md` | 均衡 | 一个「查资料写到能引用」的 Agent 是怎么把检索、分支、汇总、引用缝起来的 | `Deep Research` 全库零命中；`11-rag-advanced` 停在单次召回质量 | done 2026-12-10 · `ai/intermediate/agent/19-deep-research-agent.md`（三件套 + 速答行齐）|
 | **AG-09** | ai · `ai/basic/agent/00-when-not-to-agent.md` | 广度 | 拿到一个需求，先判它该做成单次调用、固定 workflow，还是真需要自主循环 | 「什么时候不用」全库零命中；`10-agent-frameworks` 只讲框架选型、不讲任务该不该自主 | done 2026-12-10 · `ai/basic/agent/00-when-not-to-agent.md`（三件套 + 速答行齐）|
 | **AG-10** | ai · `ai/advanced/agent/18-agent-identity.md` | 广度 | Agent 代替用户去调第三方系统，身份怎么带、权限怎么收、事后怎么归因 | `on-behalf`/`委托身份` 全库零命中；`basic/agent/03-permission` 讲的是本机工具放行闸门，不是对外身份 | todo |
-| **AG-11** | ai · `ai/advanced/agent/19-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | todo |
+| **AG-11** | ai · `ai/advanced/agent/18-agent-latency-budget.md` | 深度 | 一次 Agent 任务为什么跑 8 分钟、钱花在哪，怎么把账算出来再优化 | 「延迟预算」全库零命中；`llm/05-token-cost` 只算单次调用的账，不含轮次与工具串行 | done 2026-12-10 · `ai/advanced/agent/18-agent-latency-budget.md`（三件套 + 速答行 + 本篇卷齐；落点由计划的 19 提前到 18，AG-10 随之顺延为 19）|
 | **AG-12** | ai · `ai/advanced/agent/16-coding-agent.md` | 均衡 | 一个会改代码的 Agent，怎么拿上下文、怎么落补丁、怎么靠反馈闭环收敛 | `SWE-bench` 全库零命中；`intermediate/agent/13-computer-use` 讲的是看屏幕操作 GUI | done 2026-12-10 · `ai/advanced/agent/16-coding-agent.md`（三件套 + 速答行齐）|
 | **AG-13** | ai · `ai/advanced/agent/17-voice-agent-runtime.md` | 广度 | 语音 Agent 的运行时契约：实时传输、服务端 VAD、打断时挂起的工具调用怎么收 | `实时语音` 全库零命中；`intermediate/llm/09-voice` 讲三段流水线与延迟账，不含事件流与工具交错 | done 2026-12-10 · `ai/advanced/agent/17-voice-agent-runtime.md`（三件套 + 速答行齐；落点由计划的 19 改为 17，AG-10/AG-11 顺延 18/19）|
 
@@ -267,16 +267,20 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 3. 外部事实一律核官方文档后落地，核不实的数字不写进正文——本批八条
    API/产品细节多（事件名、内核机制、参数默认值），口述印象一律不进站。
 
-落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-09、AG-12、AG-13 共 12 条已成稿
-并按纪律接线。落点按「目录内第一个空号」定，与计划编号有三处差异：AG-12 由
+落地进度（2026-12-10）：AG-01～AG-05、AG-06～AG-09、AG-11～AG-13 共 13 条已成稿
+并按纪律接线。落点按「目录内第一个空号」定，与计划编号有四处差异：AG-12 由
 `18-coding-agent` 改为 `16-coding-agent`，AG-13 由 `19-voice-agent-runtime` 改为
-`17-voice-agent-runtime`，AG-10/AG-11 的计划落点随之顺延为 18/19。本批
-`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 12 卷 96 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **13 卷/103 题**，分三轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+`17-voice-agent-runtime`，AG-11 由 `19-agent-latency-budget` 提前为
+`18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
+顺延为 `19-agent-identity`。本批
+`pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 13 卷 104 题（`src/data/papers/ai.json`
+由 1 卷/7 题增至 **14 卷/111 题**，分四轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
-L5 生产层的 `12-tool-sandbox`、`13-agent-serving` 亦各有 8 题；
+L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
+三篇亦各有 8 题；
 每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用、vllm/supply/perm/hook/sbx/srv
-六卷各带 1 道 multiple；引文全部现算为本篇连续原文，`stream-pXX` 因与 js 方向同前缀撞号已改
+六卷各带 1 道 multiple；引文全部现算为本篇连续原文（`norm()` 只剥 `**` 与空白，正文里 `*「英文原句」*`
+这种**单星号斜体**会连星号一起留下，取引文时须绕开或整段照抄），`stream-pXX` 因与 js 方向同前缀撞号已改
 `intpt-pXX`——题 id 是全站唯一，出题前须跨 `src/data/papers/*.json` 现算前缀。核不实而**主动不写**的内容登记在
 此，免得下轮又去补：OpenAI `seed` 的逐字口径、Daytona 关于 Firecracker 的厂商
 说法、Anthropic 取消后是否计费、Hugging Face OpenEnv/TRL 的实现细节、OpenAI
@@ -284,6 +288,13 @@ Codex 的仓库上下文机制（只写「未见公开说明」）、反馈闭�
 （只引官方工程文档与工具自带对照）、社区流传的恶意技能批量入库数字（1100+ 与
 341 两种口径互相冲突、一手来源不可达，一律不采信）、实时语音的毫秒级延迟区间
 （OpenAI 文档只给 60 分钟会话上限与 token↔毫秒计费比，毫秒数只引 Moshi 论文并
-标明是论文口径）。另记一条**待复算**：AG-13 的 Gemini Live 条目是经文档镜像核对
-的（本网络直连 ai.google.dev 超时），落地后应点开原页复算字段名。余 AG-10
-（委托身份）与 AG-11（延迟与成本账）两条。
+标明是论文口径）、AG-11 侧的六项：任何「一次任务 = X 元 / X 分钟」的结论（型号
+名与单价随版本漂移，且两家官方**都没有** duration/latency 字段）、Deep Research
+类产品的官方典型耗时区间（未找到一手）、Gemini 的缓存折扣/存储价/TTL（四个官方
+域名均不可达，只剩搜索摘要，一律不采信）、各型号「一份工具定义多少 token」
+（定价页随版本变动项）、OpenAI `discounted up to 95%` 的适用条件（上下文不全，
+宁可不写）、社区流传的「迭代上限默认 25」（一手文档核不到出处，只写能指认的
+`DEFAULT_MAX_TURNS = 10` 与 LangGraph 的 10,007/10,000）。另记一条**待复算**：AG-13 的 Gemini Live 条目是经文档镜像核对
+的（本网络直连 ai.google.dev 超时），落地后应点开原页复算字段名；AG-11 引的
+Anthropic 多 Agent 工程页 dateModified 为 2026-10-09，其 4×/15× 属**漂移档**，
+后续引用前重看原页。余 AG-10（委托身份）一条。
