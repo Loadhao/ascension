@@ -498,6 +498,8 @@ Docker、Nginx、Git 等全站方向。
 | [一次 Agent 任务的钱和时间花在哪](/ai/advanced/agent/18-agent-latency-budget/) | 账是「轮次 × 被重放的全量上下文」，输入侧带平方，所以砍轮次优先；倍数只有 4×/15× 一个可指认口径且自带「任务价值要够」前提；两家官方都标 usage 是 best-effort、没有耗时字段——账本和闸门都得自己做 |
 | [Agent 调第三方时带着谁的身份](/ai/advanced/agent/19-agent-identity/) | 三条硬边界：代理不许透传客户端给的令牌（上游另换一张）、`resource`/`aud` 把令牌绑到受众、起手只要最小 scope 缺了再 step-up；归因字段答「以谁的名义」，答不了「是不是他干的」 |
 | [多 Agent 系统该怎么判分](/ai/advanced/agent/20-multi-agent-eval/) | 三处一起换：指标从 pass@1 换成 pass^k 趋势（无偏估计是组合数之比 `C(c,k)/C(n,k)`，不是成功率的 k 次方），判分从逐轮打分换成末态比对，归因换成有名字的失败分类（MAST 三类 14 种，前三名全是结构性问题）；协调分会骗人——CS 75.00 配 TS 0.21 |
+| [几个 Agent 之间到底共享什么](/ai/advanced/agent/21-shared-knowledge/) | 共享的是双方都能读的外部介质，不是彼此的上下文窗口：规矩进指令文件（默认向下广播）、经验进共享层（默认不广播）、大产出落文件只回传引用；共享对话历史 ≠ 共享语义记忆，黑板的老代价（写冲突/无主膨胀/注入面）一条没少 |
+| [Agent 的变更怎么安全上线](/ai/advanced/agent/22-agent-rollout/) | 先把变更面列全（模型快照、API 版本、第三方 server 这三类不受你控制），再过三道闸：固定回归集 + 影子跑（硬禁副作用）+ 按会话放量、观察窗按任务时长取；回滚目标有到期日——Retired 就是请求失败，不带日期的别名随同名一起退役 |
 | [Spring AI 2.0 配什么 Boot](/spring-ai/basic/foundation/01-what-is-spring-ai/) | 2.0.x 只支持 Boot 4.0.x/4.1.x（Java 基线仍 17）；Boot 3.x 存量项目接不进 2.0，得连列车一起升 |
 | [ChatClient 与 ChatModel 谁管什么](/spring-ai/basic/foundation/02-chatclient-api/) | ChatModel 是可移植模型抽象，ChatClient 是门面（流式 API + Advisor 链 + `entity()`）；2.0 起工具循环只在 ChatClient 上自动跑 |
 | [Advisor 的 order 怎么算先后](/spring-ai/intermediate/advisor/01-advisor-chain/) | 值小者先执行、值大者优先级低；但链是栈——order 最小的最先处理请求，也最后处理响应 |

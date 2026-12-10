@@ -1241,6 +1241,23 @@
             0
       ],
       "hint": "第 1 项正确，第 2/3/4 项错。第 1 项：DeepSeekMath 训练段写的是「We construct the training set of reward models ... We train our initial reward model based on the DeepSeekMath-Base 7B」，它贡献的是 GRPO 这个省掉 value model 的算法，而「accuracy + format 的规则奖励」出自 DeepSeek-R1，Tülu 3 则说「replaces the reward model with a verification function」——算法与奖励来源是两回事。第 2 项错在把两者混为一谈：RLVR 换掉的是 reward model，Tülu 3 仍用 PPO 所以要养 value model，原文还有「Initializing RLVR's Value Function from a General RM Works Best」；GRPO 省 value model 的代价是必须同题采一组。第 3 项错在把两种分支合并：标准答案不可解析时确实 return None 跳过，但 TRL 的判分进程超时那条是「scores 0 and the grading process was restarted」，即判 0 分并重启进程。第 4 项与原文相反：「Do Not Use the Scores from RM ... using only the verifiable rewards outperforms using scores from the reward model. Training with verifiable rewards with the scores from RM seems to introduce more noise」。"
-}
+},
+    {
+      "id": "ai-rollout-073",
+      "noteId": "ai/advanced/agent/22-agent-rollout",
+      "type": "single",
+      "difficulty": 5,
+      "q": "按本篇核到的官方口径，哪种「给 Agent 变更留退路」的做法真站得住？",
+      "options": [
+            "钉住带日期的模型快照，上线前核对该快照的状态与退役日期，不带日期的别名不算退路",
+            "把回滚目标定成已退役的旧模型——官方承诺保留权重，因此随时能调回来",
+            "只钉住 anthropic-version 的日期，就认定同一版本内上游不会带来任何行为变化",
+            "代码里用不带日期的模型别名，切换与回滚都让上游指路，省掉一次发版"
+      ],
+      "answer": [
+            0
+      ],
+      "hint": "第 1 项正确，第 2/3/4 项错。第 1 项：官方 Model deprecations 页把模型分成 Active / Legacy / Deprecated / Retired 四态，Retired 的定义就是不再可用、对它的请求失败（Claude API 返回 404 not_found_error），退役前对公开模型至少给 60 天通知——所以可执行的退路是把变更钉在带日期的快照上，并在上线前查它当前状态与退役日期。第 2 项错在把承诺读过头：官方承诺的是保留权重并出具 post-deployment report，「希望将来某天重新公开」是有期表述，Retired 当下仍然请求失败；权重被留着不等于接口还开着。第 3 项错在兼容承诺的范围：官方说同一日期版本内保留已有的输入与输出参数，但明确会新增可选输入、新增输出值、改变部分错误类型的触发条件、给枚举型输出加新变体；跨版本才是破坏性变更，例如 API 版本 2026-10-21 移除 temperature、top_p、top_k，带上就返回 400。第 4 项正是本篇要拦的写法：官方退役公告写明「This retirement includes claude-opus-4-5, the same model's ID without a date」，别名随同名一起退役，把别名当退路等于把回滚入口交给别人的发布日历。"
+    }
   ]
 }

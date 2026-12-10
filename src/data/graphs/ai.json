@@ -430,6 +430,12 @@
       "label": "知识与记忆共享",
       "href": "/ai/advanced/agent/21-shared-knowledge/",
       "group": "应用"
+    },
+    {
+      "id": "rollout",
+      "label": "变更上线与回滚",
+      "href": "/ai/advanced/agent/22-agent-rollout/",
+      "group": "应用"
     }
   ],
   "edges": [
@@ -1120,6 +1126,31 @@
       "source": "sharedmem",
       "target": "maseval",
       "label": "共享要能被验证"
+    },
+    {
+      "source": "ageval",
+      "target": "rollout",
+      "label": "从评什么到怎么放"
+    },
+    {
+      "source": "serving",
+      "target": "rollout",
+      "label": "会话状态接上线闸门"
+    },
+    {
+      "source": "supply",
+      "target": "rollout",
+      "label": "上游版本会变退路有到期日"
+    },
+    {
+      "source": "sharedmem",
+      "target": "rollout",
+      "label": "语料与索引也是变更面"
+    },
+    {
+      "source": "rollout",
+      "target": "budget",
+      "label": "影子跑先算成本账"
     }
   ]
 }

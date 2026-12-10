@@ -2256,6 +2256,7 @@ export default defineConfig({
                         { label: '委托身份与授权', link: '/ai/advanced/agent/19-agent-identity/' },
                         { label: '多 Agent 评测与失败模式', link: '/ai/advanced/agent/20-multi-agent-eval/' },
                         { label: '知识与记忆共享', link: '/ai/advanced/agent/21-shared-knowledge/' },
+                        { label: '变更上线与回滚', link: '/ai/advanced/agent/22-agent-rollout/' },
                       ],
                     },
                   ],
