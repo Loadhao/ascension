@@ -1,0 +1,41 @@
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_65045e391ae534 2230
+src/content/docs/guide/interview-cheatsheet.md
+  s_8b4a2a9f7f4e67::t_cbd3b3c11aa97b 489
+src/content/docs/ai/advanced/eval/03-rlvr-minimal.md
+  s_8b4a2a9f7f4e67::t_ac73bd1e4d1664 1-22,27-82,84-85,90-102,106,124-126,130-140,144,157-161,170-237,239-265,277-323,333-337,343-391,393,396-399,408-409,415-422,424-425
+  s_8b4a2a9f7f4e67::t_084989568585b7 238
+  s_8b4a2a9f7f4e67::t_4c7fccad0ceb7e 83,86-89
+  s_8b4a2a9f7f4e67::t_5070cb24861ed9 103-105,107-123,127-129
+  s_8b4a2a9f7f4e67::t_500d0a6d7bed90 326-332
+  s_8b4a2a9f7f4e67::t_93131ff3198a7b 338-342
+  s_8b4a2a9f7f4e67::t_b77d81e60a0c31 392,394-395
+  s_8b4a2a9f7f4e67::t_f3c5f3fa1ab2ea 400-407
+  s_8b4a2a9f7f4e67::t_a987eeac51a992 266-276
+  s_8b4a2a9f7f4e67::t_d8087549b41977 23-26
+  s_8b4a2a9f7f4e67::t_dd5797b42c0a3a 410-411,414,423
+  s_8b4a2a9f7f4e67::t_76519ccffacd2d 412-413
+  s_8b4a2a9f7f4e67::t_ae8b078336c62b 141-143,145-156,162-169
+  s_8b4a2a9f7f4e67::t_b9fb994a86c052 324-325
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_b84ce3dfb6cbf7 356,1072-1091
+  s_8b4a2a9f7f4e67::t_a29771bf2e4057 357-361
+src/data/quiz/ai.json
+  s_8b4a2a9f7f4e67::t_46f44a4ef10773 1227-1244
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "18ee6ee9067f82b58bc9e46f35d64f3fc63eecb3",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
