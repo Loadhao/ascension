@@ -596,6 +596,11 @@
       "label": "目录常驻"
     },
     {
+      "source": "skill",
+      "target": "context",
+      "label": "少带与丢得掉互补"
+    },
+    {
       "source": "sysprompt",
       "target": "memory",
       "label": "索引常驻"

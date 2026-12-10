@@ -234,7 +234,7 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 | 阶段 | 读者要能做到 | 现有覆盖 | 缺口 |
 | --- | --- | --- | --- |
 | L1 跑通 | 手写最小循环 + 工具 + 权限 + 钩子 | `ai/basic/agent/00~05`（第 00 篇即「先判该不该做成 Agent」） | 无缺口，本层已成套（六篇各有本篇卷） |
-| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；缺口收敛为**本层 19 篇里 7 篇配了本篇卷**（17 流式、03 上下文、09 子智能体、16 工具设计、04 记忆、02 系统提示、07 错误恢复），其余 12 篇的考点还没吃到能成套做题 |
+| L2 做稳 | 规划、上下文、记忆、错误恢复、工具设计 | `ai/intermediate/agent/01~19`（本批补 17 流式与中断、18 可测试性、19 检索型 Agent 全案） | 成本与延迟账已有专篇（AG-11）；缺口收敛为**本层 19 篇里 9 篇配了本篇卷**（17 流式、03 上下文、09 子智能体、16 工具设计、04 记忆、02 系统提示、07 错误恢复、08 MCP、05 技能加载），其余 10 篇的考点还没吃到能成套做题 |
 | L3 协作 | 子代理、团队、协议、worktree、综合 Harness | `ai/advanced/agent/01~11` + 本批 `16-coding-agent`（编码 Agent 全案已补） | **多 Agent 的评测与失败模式**（各篇只讲怎么搭，没讲怎么判搭得对不对）→ 已立 **AG-14** |
 | L4 交付 | 把 Agent 跑在服务端：隔离、并发、成本、安全 | 本批 `12-tool-sandbox`、`13-agent-serving`、`14-tool-supply-chain`、`15-agent-interop-a2a`、`17-voice-agent-runtime`、`18-agent-latency-budget`、`19-agent-identity` | 四条（沙箱 / 服务化 / 供应链 / 身份）已齐，**本层缺口清空**；余量转为「每篇配本篇卷」 |
 | L5 造模型 | 用自家 trace 把模型本身练强 | `foundation/04-lora`、`advanced/eval/01`、本批 `advanced/eval/02-agentic-post-training` | 后训练专篇已落（AG-07）；仍缺**可验证奖励的最小可跑实现** → 已立 **AG-15** |
@@ -277,11 +277,12 @@ advanced/eval 2，方向页与分类页另计），**机制侧（循环/工具/�
 `18-agent-latency-budget`（AG-11 的取证先到位，按空号先落先得），AG-10 的落点随之
 顺延为 `19-agent-identity`。本批
 `pnpm build` 与 `pnpm verify:docs` 48 项全绿。同批另补本篇卷 15 卷 120 题（`src/data/papers/ai.json`
-由 1 卷/7 题增至 **21 卷/167 题**，分九轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
+由 1 卷/7 题增至 **23 卷/183 题**，分十轮提交），至此 **L1 入门层 `basic/agent` 六篇全部有卷**、
 L3/L4 各三篇有卷（流式与中断、编码 Agent、工具供应链、语音运行时 + 形态分档），
 L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budget`
-三篇亦各有 8 题，L2 能力层六篇成套（`03-context-engineering`、`09-subagent`、
-`16-tool-design`、`04-memory`、`02-system-prompt`、`07-error-recovery`）；`16-tool-design` 的 relate 需先补图谱边
+三篇亦各有 8 题，L2 能力层九篇成套（现算 `intermediate/agent` 下已配卷的宿主：`17-streaming-interrupt`、
+`03-context-engineering`、`09-subagent`、`16-tool-design`、`04-memory`、`02-system-prompt`、
+`07-error-recovery`、`08-mcp`、`05-skill-loading`）；`16-tool-design` 的 relate 需先补图谱边
 `tooldesign → recovery`（「错误分类触发不同恢复」，依据即本篇「不同类型触发不同行为
 （错误恢复篇）」那句），是本批第一次为出题而补边；
 第九轮的 `sp`（`02-system-prompt`）与 `rec`（`07-error-recovery`）两卷各 8 题，relate 都直接挂既有边
@@ -289,8 +290,16 @@ L5 生产层的 `12-tool-sandbox`、`13-agent-serving`、`18-agent-latency-budge
 现算读数印证「为出题补边」只在宿主 note↔note 邻居为空时才发生，邻居非空即可挂；两卷的 `sp`/`rec`
 前缀跨 `src/data/papers/*.json` 现算 0 撞号，题面与 760 题全局题库 0 重合，字段侧 0 反引号 0 星号
 0 直双引号，`git diff` 纯增 304 行无删除；
+第十轮的 `mcp`（`08-mcp`）与 `skill`（`05-skill-loading`）两卷各 8 题，`mcp` 的 relate 直接挂既有边
+（`14-tool-supply-chain → mcp`，「工具描述就是攻击面」），`skill` 的 relate 需补图谱边
+`skill → context`（「少带与丢得掉互补」，依据即本篇「这和上下文压缩自然衔接……compact 解决
+该丢的怎么丢」那句）——是本批第二次为出题补边，也补上站内第一次把按需加载与压缩的分工画进图谱。
+顺带记一处读数打架：`17-streaming-interrupt` 在上一段被算进「L3/L4 有卷」，按目录它其实落在
+`intermediate/agent`，本轮新句改为按现算目录列举，不改旧句以免重写他人措辞。两卷 16 题同样
+引文逐字现算、字段 0 反引号 0 星号 0 直双引号，`mcp`/`skill` 前缀跨 `src/data/papers/*.json`
+现算 0 撞号，题面与全局题库 0 重合，`git diff` 两文件纯增 309 行 0 删除；
 每卷 5 recall + 1 diverge + 1 interview + 1 relate，single/judge 混用；本段原写「六卷各带 1 道
-multiple」是按首批读数，21 卷现算已是 **14 卷各带 1 道 multiple**（余 7 卷只用单选/判断），
+multiple」是按首批读数，23 卷现算已是 **16 卷各带 1 道 multiple**（余 7 卷只用单选/判断），
 sp 与 rec 两卷的多选同形（三个正确项 + 两个被正文否掉的口径），引文全部现算为本篇连续原文（`norm()` 只剥 `**` 与空白，正文里 `*「英文原句」*`
 这种**单星号斜体**会连星号一起留下，取引文时须绕开或整段照抄），`stream-pXX` 因与 js 方向同前缀撞号已改
 `intpt-pXX`——题 id 是全站唯一，出题前须跨 `src/data/papers/*.json` 现算前缀。核不实而**主动不写**的内容登记在
@@ -321,6 +330,6 @@ DWD 与 service account `subject` 三条取文通道全失败、OpenAI 无任何
 ——DCR 从 06-18 的 SHOULD 降到 11-25 的 MAY，引用协议必须带版本号，这条已写成
 正文第八节。**待复算**同 AG-11 一条：AWS 那两个 MCP 条件键与 Anthropic 的
 Activity Feed 字段属会漂移面，正文引用前应重看原页。当前缺口收敛为：AG-14/AG-15
-两条新立候选，与 L2「19 篇仅 7 篇配卷、余 12 篇」（未配：01 待办规划、05 技能加载、06 RAG、
-08 MCP、10 评测、11 RAG 进阶、12 结构化输出、13 computer use、14 可观测、15 知识库、
+两条新立候选，与 L2「19 篇仅 9 篇配卷、余 10 篇」（未配：01 待办规划、06 RAG、10 评测、
+11 RAG 进阶、12 结构化输出、13 computer use、14 可观测、15 知识库、
 18 可测试性、19 检索型全案）。
