@@ -535,3 +535,25 @@ exit 0；`pnpm verify:docs` 48 项全绿 exit 0（第 1 项 4 文件/54 卷、�
 linux/python 两篇改动与 java testcontainers 新篇全程未 stage。下一轮最近可取：L3 协作层
 `advanced/agent/01~11` + `15` 共 12 篇未配卷（最短的先出），或按 §1 只登记不做；
 若要再补 L3 新知，仍需先立「跨 Agent 的知识与记忆共享」那条未立案候选。
+
+第十八轮（纯出题轮，首次动 L3 协作层）：`mma-p01~p08` 挂 `advanced/agent/01-multi-agent`、
+`fwk-p01~p08` 挂 `advanced/agent/10-agent-frameworks`（本层最短的两篇：88 行 / 104 行），
+L3 未配卷由 12 篇减为 **10 篇**。relate 各 1 题，全挂既有边 `multiagent → a2a`「跨组织版本」
+与 `frameworks → openclaw`「落地产品」，`neighborTitle` 一律现算取邻居 frontmatter 标题
+（`A2A 协议：Agent 之间怎么互相发现与委托`、`OpenClaw 个人 AI 助理`），本轮仍未新增图谱边。
+
+**两条判红形状登记（此前按「≥3 分属不同小节」理解，实际更严）**：① 第 3 项的
+「recall 小节重合」是**逐题互斥**——首版把 `mma-p02`（定时调度那行）与 `mma-p03`
+（走完九阶段后循环没被换掉）同放「演进路线」即判红，把 `mma-p03` 的 kind 降为
+diverge（题型仍是判断）才过，故一卷内 recall 每题必须占不同小节，配额不够就用
+diverge 承接判断题型；② 第 5 项引文下限 12 字会卡掉表格里的短单元格
+（`纯预处理步骤` 只有 6 字判红），改取同节含破折号的整句
+「每次请求独立路由，无跨轮记忆——纯预处理步骤」即过。
+
+现算收尾读数：`src/data/papers/ai.json` 35→**37 卷/299 题**，全站本篇卷 54→**56 卷/440 题**。
+验证：`pnpm build` 772 页 exit 0、`pnpm verify:docs` 48 项全绿 exit 0（第 2 项 440 个题 id、
+第 8 项 762 题参与比对、空转守卫「方向 33｜已有卷 4｜存量待补 29」不变）；
+`git diff --stat` 对 `src/data/papers/ai.json` 纯增 0 删除。他人未提交的 linux/python
+两篇与 java testcontainers 新篇仍未 stage。下一轮最近可取：L3 余 10 篇里
+`11-openclaw`（158 行）、`15-agent-interop-a2a`（164 行）最短，`02/03/04/07` 四篇均在
+260 行以上、出题成本高一档。
