@@ -1,0 +1,63 @@
+src/content/docs/ai/advanced/agent/15-agent-interop-a2a.md
+  s_8b4a2a9f7f4e67::t_1d0506b30f878e 1-164
+src/content/docs/ai/advanced/eval/02-agentic-post-training.md
+  s_8b4a2a9f7f4e67::t_c0bb6bf97ebbfe 1-164
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_eebcac894d15f3 2247
+  s_8b4a2a9f7f4e67::t_42cab375ab8404 2227
+  s_8b4a2a9f7f4e67::t_9f95d05298600a 2248
+  s_8b4a2a9f7f4e67::t_33690ab23908a1 2246
+  s_8b4a2a9f7f4e67::t_548b215c564d25 2211-2212
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_198e12430c4d5e 222-245,250,253-260,262
+  s_8b4a2a9f7f4e67::t_0fe7cca8d59b76 213-216
+  s_8b4a2a9f7f4e67::t_7fa292a37f69eb 261,263-269
+  s_8b4a2a9f7f4e67::t_62bf66bf694e4e 246-249
+  s_8b4a2a9f7f4e67::t_3cde4957851f06 251-252
+src/content/docs/ai/advanced/agent/12-tool-sandbox.md
+  s_8b4a2a9f7f4e67::t_ac2db43daf317b 1-179
+src/content/docs/ai/advanced/agent/13-agent-serving.md
+  s_8b4a2a9f7f4e67::t_4caaedf9ca4682 1-165
+src/content/docs/ai/intermediate/agent/18-agent-testing.md
+  s_8b4a2a9f7f4e67::t_9f3d03519be0b5 1-182
+src/content/docs/ai/intermediate/agent/index.mdx
+  s_8b4a2a9f7f4e67::t_71ab302e454cf8 3
+  s_8b4a2a9f7f4e67::t_f65a9d159a0f75 8,15-16
+src/content/docs/guide/interview-cheatsheet.md
+  s_8b4a2a9f7f4e67::t_a6c0e5f91cffea 487-488
+  s_8b4a2a9f7f4e67::t_5398d9b176b2cf 486
+  s_8b4a2a9f7f4e67::t_6a77ba5a1054d5 489-491
+src/content/docs/ai/intermediate/agent/17-streaming-interrupt.md
+  s_8b4a2a9f7f4e67::t_cbc09393889409 1-47,49-52,58-61,63,65-203
+  s_8b4a2a9f7f4e67::t_b16554737d154f 48,53-57,62,64
+src/content/docs/ai/advanced/agent/index.mdx
+  s_8b4a2a9f7f4e67::t_45ce1f57606767 3,11-16
+src/data/graphs/ai.json
+  s_82a138bf309e2d::t_a5c6700b037391 337-372,708-822
+src/data/quiz/ai.json
+  s_82a138bf309e2d::t_b9e7d58db91787 982-1090
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "d08b296bc7962fa1b30df601278a693498e5a415",
+  "prompts": {},
+  "sessions": {
+    "s_82a138bf309e2d": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "agent-a268e3ceb23309ce4",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    },
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
