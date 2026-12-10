@@ -1,0 +1,32 @@
+docs/content-roadmap.md
+  s_8b4a2a9f7f4e67::t_1f9b4f8f8c40e7 238-239
+  s_8b4a2a9f7f4e67::t_f760d21e3dfb41 706-764
+  s_8b4a2a9f7f4e67::t_72a19c46725297 705
+astro.config.mjs
+  s_8b4a2a9f7f4e67::t_31c8089e081d1e 2259
+src/content/docs/ai/advanced/agent/22-agent-rollout.md
+  s_8b4a2a9f7f4e67::t_77a4d6069c91b5 1-159,161-220
+  s_8b4a2a9f7f4e67::t_575dd2be7b2d54 160
+src/content/docs/guide/interview-cheatsheet.md
+  s_8b4a2a9f7f4e67::t_d3fdd3803912f9 501-502
+src/data/graphs/ai.json
+  s_8b4a2a9f7f4e67::t_516927cd6cf9a4 433-438,1129-1153
+src/data/quiz/ai.json
+  s_8b4a2a9f7f4e67::t_9599a0660764b9 1244-1261
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.2",
+  "base_commit_sha": "a401c06d149eee965e9b9b7acf66e35749601e3c",
+  "prompts": {},
+  "sessions": {
+    "s_8b4a2a9f7f4e67": {
+      "agent_id": {
+        "tool": "qoder",
+        "id": "a41e06f5-953b-421a-8bec-70a157caf9ee",
+        "model": "unknown"
+      },
+      "human_author": "haohao.zhang <haohao.zhang@ly.com>"
+    }
+  }
+}
